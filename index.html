@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee in Tani — แนะนำคาเฟ่ในเมืองปัตตานี</title>
+  <meta name="description" content="รวบรวมคาเฟ่ในเมืองปัตตานี ค้นหาและกรองตามขนาด ถนน/ซอย และประเภทได้ พร้อมดูเวลาเปิด-ปิด และนำทางด้วย Google Maps">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:title" content="Coffee in Tani — แนะนำคาเฟ่ในเมืองปัตตานี">
+  <meta property="og:description" content="รวบรวมคาเฟ่ในเมืองปัตตานี ค้นหาและกรองตามขนาด ถนน/ซอย และประเภทได้ พร้อมดูเวลาเปิด-ปิด และนำทางด้วย Google Maps">
+  <meta property="og:image" content="images/city/hero-banner.jpg">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- แถบค้นหาและเมนูด้านบน (สร้างจาก site.js) -->
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ===== ส่วนที่ 1: แบนเนอร์มัสยิดกลางปัตตานี ===== -->
+    <section class="banner">
+      <div class="wrap">
+        <div class="banner-inner">
+          <h1 class="banner-title">Coffee in <span>Tani</span></h1>
+          <p class="banner-sub">รวบรวมคาเฟ่ในเมืองปัตตานี ค้นหาและกรอง</p>
+          <p class="banner-sub2">ตาม ขนาด ถนน/ซอย และประเภทได้</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ปุ่มตัวกรองด่วน 3 ปุ่มใต้แบนเนอร์ ===== -->
+    <div class="wrap quick-bar">
+      <div class="quick-filters" id="quickFilters">
+        <div class="qdrop">
+          <button class="qpill" type="button" aria-expanded="false" aria-controls="qRoadMenu">
+            <span>ถนน/ซอย</span>
+            <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+          </button>
+          <div class="qmenu" id="qRoadMenu" role="region" aria-label="เลือกถนน"></div>
+        </div>
+
+        <div class="qdrop">
+          <button class="qpill" type="button" aria-expanded="false" aria-controls="qSizeMenu">
+            <span>ขนาดร้าน</span>
+            <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+          </button>
+          <div class="qmenu" id="qSizeMenu" role="region" aria-label="เลือกขนาดร้าน"></div>
+        </div>
+
+        <div class="qdrop">
+          <button class="qpill" type="button" aria-expanded="false" aria-controls="qCatMenu">
+            <span>ประเภทร้าน</span>
+            <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+          </button>
+          <div class="qmenu" id="qCatMenu" role="region" aria-label="เลือกประเภทร้าน"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ส่วนที่ 2: คาเฟ่แนะนำ (แสดง 3 การ์ดบนสุดเหมือนภาพตัวอย่าง) ===== -->
+    <section class="sec sec-first">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>คาเฟ่แนะนำ</h2>
+          </div>
+          <a class="more" href="cafes.html">ดูทั้งหมด</a>
+        </div>
+        <div class="grid grid-3" id="recommendedGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== ส่วนที่ 3: คาเฟ่ยอดนิยม (เลื่อนลงมา) ===== -->
+    <section class="sec sec-tint">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>คาเฟ่ยอดนิยม</h2>
+            <p>ร้านที่คนในเมืองแนะนำต่อกันบ่อยที่สุด</p>
+          </div>
+          <a class="more" href="cafes.html">ดูทั้งหมด</a>
+        </div>
+        <div class="grid grid-3" id="popularGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== ส่วนที่ 4: เปิดใหม่ ===== -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>เปิดใหม่</h2>
+            <p>ร้านที่เพิ่งเปิดในเมืองปัตตานี</p>
+          </div>
+          <a class="more" href="cafes.html?sort=new">ดูร้านใหม่ทั้งหมด</a>
+        </div>
+        <div class="grid grid-3" id="newGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== ส่วนที่ 5: วัฒนธรรมร้านน้ำชา ===== -->
+    <section class="sec sec-tint">
+      <div class="wrap teahouse">
+        <div>
+          <p class="eyebrow">ก่อนจะมีคาเฟ่</p>
+          <h2>เช้าที่ปัตตานี<br>เริ่มที่ร้านน้ำชา</h2>
+          <p>ร้านน้ำชาเป็นมากกว่าที่กินข้าวเช้า เป็นที่นัดเจอ คุยงาน อ่านข่าว และรู้ความเป็นไปของคนในชุมชน หลายร้านเปิดตั้งแต่เช้ามืด และปิดก่อนเที่ยง</p>
+          <p class="muted">เราจึงรวมร้านน้ำชาไว้เป็นหมวดหนึ่งในคู่มือนี้ ควบคู่กับคาเฟ่รุ่นใหม่</p>
+          <a class="btn btn-line" href="cafes.html?cat=ร้านน้ำชา">ดูร้านน้ำชา <span id="teaCount"></span></a>
+        </div>
+        <ul class="plain tea-menu" aria-label="เมนูที่มักเจอในร้านน้ำชา">
+          <li><b>ชาชัก</b><span>ชาใส่นมข้น ชักจากแก้วสู่แก้วจนขึ้นฟอง</span></li>
+          <li><b>โรตี</b><span>กินกับแกง หรือโรยนมข้นน้ำตาล</span></li>
+          <li><b>ข้าวยำ</b><span>ข้าวคลุกน้ำบูดูกับผักสมุนไพร</span></li>
+          <li><b>นาซิดาแฆ</b><span>ข้าวมันกับแกงปลา อาหารเช้าของคนมลายู</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== ส่วนที่ 6: เลือกตามถนน ===== -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>เลือกตามถนน</h2>
+            <p>อยู่ใกล้ถนนไหน เริ่มจากตรงนั้น</p>
+          </div>
+          <a class="more" href="map.html">เปิดแผนที่</a>
+        </div>
+        <div class="roads" id="roadList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- ลำดับสำคัญ: data.js → site.js → home.js -->
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

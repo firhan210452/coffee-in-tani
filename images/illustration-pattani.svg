@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-labelledby="t">
+  <title id="t">ภาพวาดลายเส้น: มัสยิด ตึกแถวเมืองเก่าอาเนาะรู และเรือกอและบนแม่น้ำปัตตานี</title>
+  <!-- ท้องฟ้า -->
+  <rect width="480" height="600" fill="#EADFC8"/>
+  <!-- ดวงอาทิตย์ยามบ่าย -->
+  <circle cx="352" cy="178" r="44" fill="#D49A2E"/>
+
+  <!-- มัสยิด (ฉากหลัง) -->
+  <g fill="#4A7068">
+    <!-- หออะซานซ้าย -->
+    <rect x="86" y="214" width="14" height="170"/>
+    <path d="M84 214 L93 184 L102 214 Z"/>
+    <rect x="82" y="250" width="22" height="5"/>
+    <!-- หออะซานขวา -->
+    <rect x="300" y="214" width="14" height="170"/>
+    <path d="M298 214 L307 184 L316 214 Z"/>
+    <rect x="296" y="250" width="22" height="5"/>
+    <!-- โดมใหญ่ -->
+    <path d="M140 300 C138 250 176 232 200 196 C224 232 262 250 260 300 Z"/>
+    <rect x="132" y="296" width="136" height="16"/>
+    <!-- โดมเล็กสองข้าง -->
+    <path d="M114 336 C112 314 126 306 134 292 C142 306 156 314 154 336 Z"/>
+    <path d="M246 336 C244 314 258 306 266 292 C274 306 288 314 286 336 Z"/>
+    <!-- ตัวอาคาร -->
+    <rect x="104" y="312" width="192" height="80"/>
+  </g>
+  <!-- ยอดโดมและพระจันทร์เสี้ยว -->
+  <line x1="200" y1="196" x2="200" y2="172" stroke="#4A7068" stroke-width="3"/>
+  <path d="M206 160 a10 10 0 1 0 0 16 a7.5 7.5 0 1 1 0 -16 Z" fill="#4A7068"/>
+  <!-- ซุ้มโค้งของตัวมัสยิด -->
+  <g fill="#3B5D56">
+    <path d="M128 392 V352 a10 10 0 0 1 20 0 V392 Z"/>
+    <path d="M164 392 V352 a10 10 0 0 1 20 0 V392 Z"/>
+    <path d="M216 392 V352 a10 10 0 0 1 20 0 V392 Z"/>
+    <path d="M252 392 V352 a10 10 0 0 1 20 0 V392 Z"/>
+  </g>
+
+  <!-- ตึกแถวเมืองเก่า (ฉากหน้า) -->
+  <!-- ห้องที่ 1 -->
+  <g>
+    <rect x="0" y="372" width="120" height="152" fill="#F3EDE2"/>
+    <rect x="0" y="364" width="120" height="10" fill="#1E211F"/>
+    <path d="M18 440 V404 a12 12 0 0 1 24 0 V440 Z" fill="#2B2F2C"/>
+    <path d="M78 440 V404 a12 12 0 0 1 24 0 V440 Z" fill="#2B2F2C"/>
+    <rect x="0" y="446" width="120" height="4" fill="#1E211F"/>
+    <rect x="14" y="462" width="92" height="62" fill="#8C5A3C"/>
+    <g stroke="#6E4630" stroke-width="2"><line x1="37" y1="462" x2="37" y2="524"/><line x1="60" y1="462" x2="60" y2="524"/><line x1="83" y1="462" x2="83" y2="524"/></g>
+  </g>
+  <!-- ห้องที่ 2 (สูงกว่า มีหน้าจั่ว) -->
+  <g>
+    <path d="M120 352 H240 V524 H120 Z" fill="#B65A44"/>
+    <path d="M150 352 C160 330 200 330 210 352 Z" fill="#B65A44"/>
+    <rect x="120" y="348" width="120" height="8" fill="#1E211F"/>
+    <path d="M140 432 V392 a14 14 0 0 1 28 0 V432 Z" fill="#F3EDE2"/>
+    <path d="M192 432 V392 a14 14 0 0 1 28 0 V432 Z" fill="#F3EDE2"/>
+    <g stroke="#B65A44" stroke-width="2"><line x1="154" y1="380" x2="154" y2="432"/><line x1="206" y1="380" x2="206" y2="432"/></g>
+    <rect x="120" y="446" width="120" height="4" fill="#1E211F"/>
+    <rect x="134" y="462" width="92" height="62" fill="#2B2F2C"/>
+  </g>
+  <!-- ห้องที่ 3 -->
+  <g>
+    <rect x="240" y="380" width="120" height="144" fill="#E2C48F"/>
+    <rect x="240" y="372" width="120" height="10" fill="#1E211F"/>
+    <rect x="258" y="398" width="26" height="40" fill="#2E5E57"/>
+    <rect x="316" y="398" width="26" height="40" fill="#2E5E57"/>
+    <g stroke="#E2C48F" stroke-width="2"><line x1="258" y1="408" x2="284" y2="408"/><line x1="258" y1="418" x2="284" y2="418"/><line x1="258" y1="428" x2="284" y2="428"/><line x1="316" y1="408" x2="342" y2="408"/><line x1="316" y1="418" x2="342" y2="418"/><line x1="316" y1="428" x2="342" y2="428"/></g>
+    <rect x="240" y="446" width="120" height="4" fill="#1E211F"/>
+    <rect x="254" y="462" width="92" height="62" fill="#8C5A3C"/>
+    <g stroke="#6E4630" stroke-width="2"><line x1="277" y1="462" x2="277" y2="524"/><line x1="300" y1="462" x2="300" y2="524"/><line x1="323" y1="462" x2="323" y2="524"/></g>
+  </g>
+  <!-- ห้องที่ 4 -->
+  <g>
+    <rect x="360" y="362" width="120" height="162" fill="#DCD3C2"/>
+    <rect x="360" y="354" width="120" height="10" fill="#1E211F"/>
+    <path d="M380 436 V400 a12 12 0 0 1 24 0 V436 Z" fill="#2B2F2C"/>
+    <path d="M436 436 V400 a12 12 0 0 1 24 0 V436 Z" fill="#2B2F2C"/>
+    <rect x="360" y="446" width="120" height="4" fill="#1E211F"/>
+    <rect x="374" y="462" width="92" height="62" fill="#2B2F2C"/>
+  </g>
+
+  <!-- แม่น้ำ -->
+  <rect x="0" y="524" width="480" height="76" fill="#2C4A6E"/>
+  <g stroke="#4C6A8A" stroke-width="2" stroke-linecap="round">
+    <line x1="24" y1="586" x2="70" y2="586"/>
+    <line x1="300" y1="590" x2="360" y2="590"/>
+    <line x1="420" y1="578" x2="458" y2="578"/>
+    <line x1="140" y1="594" x2="176" y2="594"/>
+  </g>
+
+  <!-- เรือกอและ -->
+  <defs>
+    <clipPath id="hull">
+      <path d="M70 530 Q80 546 104 548 L372 548 Q396 546 408 526 Q392 584 240 582 Q96 584 70 530 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#hull)">
+    <rect x="60" y="520" width="360" height="40" fill="#A9382A"/>
+    <rect x="60" y="558" width="360" height="6" fill="#D49A2E"/>
+    <rect x="60" y="564" width="360" height="24" fill="#2E5E57"/>
+    <g fill="#F3EDE2">
+      <path d="M120 556 l6 -6 l6 6 Z"/><path d="M150 556 l6 -6 l6 6 Z"/><path d="M180 556 l6 -6 l6 6 Z"/>
+      <path d="M210 556 l6 -6 l6 6 Z"/><path d="M240 556 l6 -6 l6 6 Z"/><path d="M270 556 l6 -6 l6 6 Z"/>
+      <path d="M300 556 l6 -6 l6 6 Z"/><path d="M330 556 l6 -6 l6 6 Z"/>
+    </g>
+  </g>
+  <!-- หัวเรือ (บางาว) และท้ายเรือ -->
+  <path d="M404 532 C414 512 420 494 432 482 C440 476 448 480 444 488 C440 494 432 490 434 484" fill="none" stroke="#A9382A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M74 534 C70 520 66 506 60 496" fill="none" stroke="#A9382A" stroke-width="5" stroke-linecap="round"/>
+</svg>

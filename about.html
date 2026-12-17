@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เกี่ยวกับเรา — Coffee in Tani</title>
+  <meta name="description" content="ที่มาของ Coffee in Tani โครงการพัฒนาเว็บไซต์แนะนำร้านคาเฟ่ในจังหวัดปัตตานี และเกณฑ์ที่ใช้จัดหมวดร้าน">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ===== ที่มา ===== -->
+    <section class="wrap about-intro">
+      <div>
+        <p class="eyebrow">เกี่ยวกับเรา</p>
+        <h1>คู่มือคาเฟ่<br>ฉบับคนปัตตานี</h1>
+      </div>
+      <div class="prose">
+        <p class="lead">Coffee in Tani เริ่มจากคำถามง่าย ๆ ว่า "วันนี้ไปนั่งร้านไหนดี" แล้วพบว่าข้อมูลร้านในเมืองกระจายอยู่ตามเพจและกลุ่มต่าง ๆ เวลาเปิด-ปิดก็ไม่ค่อยตรง</p>
+        <p>เราจึงรวบรวมคาเฟ่และร้านน้ำชาในเขตเมืองปัตตานีไว้ในที่เดียว ให้ค้นหา กรองตามถนนหรือขนาดร้าน และกดนำทางได้ทันที</p>
+      </div>
+    </section>
+
+    <!-- รูปเมือง (แสดงเมื่อใส่ไว้ใน SITE.aboutPhotos) -->
+    <section class="wrap about-photos" id="aboutPhotos" hidden></section>
+
+    <!-- ===== เสน่ห์ปัตตานีในงานออกแบบ ===== -->
+    <section class="sec sec-tint">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>สิ่งที่เราหยิบมาจากเมือง</h2>
+            <p>หน้าตาของเว็บนี้ได้แรงบันดาลใจจากสิ่งที่เห็นได้ทุกวันในปัตตานี</p>
+          </div>
+        </div>
+        <div class="motifs">
+          <article class="motif">
+            <div class="swatch" aria-hidden="true">
+              <i class="sw-1"></i><i class="sw-2"></i><i class="sw-3"></i><i class="sw-4"></i>
+            </div>
+            <h3>โทนสีเมืองและมัสยิดกลาง</h3>
+            <p>สีเขียวเข้มและสีครีมหินทรายมาจากโดมมัสยิดกลางปัตตานี ตัดกับสีน้ำตาลทองแบบกาแฟและแสงแดดยามเช้า ส่วนแถบลายท้ายหน้าตัดทอนจากลายหน่อไม้ (Pucuk Rebung)</p>
+          </article>
+          <article class="motif">
+            <svg class="motif-arch" viewBox="0 0 44 56" aria-hidden="true"><path d="M6 54 V22 a16 16 0 0 1 32 0 V54"/><path d="M1 54 H43"/></svg>
+            <h3>ซุ้มโค้งเมืองเก่า</h3>
+            <p>กรอบซุ้มโค้งที่ใช้ในโลโก้และกรอบรอรูปร้าน มาจากหน้าต่างตึกแถวเก่าย่านอาเนาะรู ที่วัฒนธรรมจีนและมลายูอยู่ร่วมกัน และซุ้มประตูมัสยิด</p>
+          </article>
+          <article class="motif">
+            <svg class="motif-arch" viewBox="0 0 44 56" aria-hidden="true"><path d="M8 24 H32 V44 a6 6 0 0 1 -6 6 H14 a6 6 0 0 1 -6 -6 Z"/><path d="M32 30 h4 a5 5 0 0 1 0 10 h-4"/><path d="M15 6 c-3 4 3 8 0 12 M23 6 c-3 4 3 8 0 12"/></svg>
+            <h3>วัฒนธรรมร้านน้ำชา</h3>
+            <p>ก่อนจะมีคาเฟ่ คนปัตตานีนั่งร้านน้ำชากันมานาน เราจึงให้ร้านน้ำชามีที่ทางในคู่มือนี้เท่ากับคาเฟ่รุ่นใหม่</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== เกณฑ์ที่ใช้ ===== -->
+    <section class="sec">
+      <div class="wrap two-col">
+        <div class="prose">
+          <h2>เราเก็บข้อมูลอย่างไร</h2>
+          <p>ข้อมูลทุกร้านมาจากการลงพื้นที่สำรวจและสอบถามข้อมูลจริง แต่ละร้านจะมีวันที่ตรวจสอบล่าสุดกำกับไว้ในหน้ารายละเอียด</p>
+          <p>เวลาเปิด-ปิดของร้านในปัตตานีมักเปลี่ยนในวันศุกร์ เดือนรอมฎอน และช่วงวันหยุดยาว หากจะเดินทางไกล ควรเช็กกับเพจของร้านอีกครั้ง</p>
+          <p class="muted" id="authorNote"></p>
+          <p id="contactLine"></p>
+        </div>
+        <div class="criteria-card">
+          <table class="criteria">
+            <thead><tr><th>หมวด</th><th>เกณฑ์</th></tr></thead>
+            <tbody>
+              <tr><td>ร้านเล็ก (S)</td><td>ไม่เกิน 15 ที่นั่ง หรือเน้นซื้อกลับ</td></tr>
+              <tr><td>ร้านกลาง (M)</td><td>16–40 ที่นั่ง</td></tr>
+              <tr><td>ร้านใหญ่ (L)</td><td>มากกว่า 40 ที่นั่ง หรือมีหลายโซน</td></tr>
+              <tr><td>ราคาอ้างอิง</td><td>คิดจากราคาลาเต้เย็น (หรือชาชักเย็น) เพื่อเทียบระหว่างร้าน</td></tr>
+              <tr><td>นั่งทำงานได้</td><td>มีทั้ง Wi-Fi และปลั๊กไฟให้ใช้</td></tr>
+              <tr><td>เปิดอยู่ตอนนี้</td><td>คำนวณจากเวลาเปิด-ปิดที่ร้านแจ้ง ตามเวลาประเทศไทย</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    document.getElementById("authorNote").textContent = SITE.projectTitle + " · " + SITE.authors;
+
+    if (SITE.aboutPhotos.length) {
+      const box = document.getElementById("aboutPhotos");
+      box.hidden = false;
+      box.innerHTML = `<div class="photo-row">${SITE.aboutPhotos.map(p => `
+        <figure><img src="images/city/${esc(p.file)}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`).join("")}</div>`;
+    }
+
+    const links = [];
+    if (SITE.suggestFormUrl) links.push(`<a href="${esc(SITE.suggestFormUrl)}" target="_blank" rel="noopener">แบบฟอร์มแนะนำร้าน</a>`);
+    if (SITE.contactEmail) links.push(`<a href="mailto:${esc(SITE.contactEmail)}">${esc(SITE.contactEmail)}</a>`);
+    if (links.length) document.getElementById("contactLine").innerHTML = "พบข้อมูลผิด หรืออยากแนะนำร้าน แจ้งเราได้ที่ " + links.join(" หรือ ");
+  </script>
+</body>
+</html>

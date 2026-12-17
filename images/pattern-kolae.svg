@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="14" viewBox="0 0 96 14">
+  <!-- ลายหน่อไม้ (ปูโจะรือบง) ตัดทอนจากลายบนลำเรือกอและ ใช้เป็นแถบตกแต่ง -->
+  <rect width="96" height="14" fill="#F5F1E8"/>
+  <path d="M0 14 L12 0 L24 14 Z" fill="#A9382A"/>
+  <path d="M24 14 L36 0 L48 14 Z" fill="#D49A2E"/>
+  <path d="M48 14 L60 0 L72 14 Z" fill="#2E5E57"/>
+  <path d="M72 14 L84 0 L96 14 Z" fill="#2C4A6E"/>
+  <g fill="#1E211F">
+    <circle cx="24" cy="4" r="1.6"/><circle cx="48" cy="4" r="1.6"/><circle cx="72" cy="4" r="1.6"/><circle cx="0" cy="4" r="1.6"/><circle cx="96" cy="4" r="1.6"/>
+  </g>
+</svg>

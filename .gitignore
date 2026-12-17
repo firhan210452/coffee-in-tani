@@ -1,0 +1,14 @@
+# โฟลเดอร์และไฟล์ต้นฉบับที่อยู่ระดับ root เท่านั้น (ไม่กระทบ images/cafes/a1 และ a2)
+/_old-version/
+/a1/
+/a2/
+*.xlsx
+*.psd
+
+# ไฟล์ระบบและ Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
