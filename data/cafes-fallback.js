@@ -11,8 +11,10 @@ window.COFFEE_IN_TANI_DATA = {
     "authorsTh": "นายฟิรฮาน หะยีสาแม (6721910155) และ นายศุภมาศ สาและอาแร (6721910153) ปวช.3/1",
     "authorsEn": "Firhan Hayisamae (6721910155) & Suphamat Salae-arae (6721910153), Class 3/1",
     "updated": "2026-12",
-    "contactEmail": "coffeeintani.project@example.com",
-    "contactPhone": "073-331-XXX"
+    "contactEmail": "",
+    "contactPhone": "",
+    "suggestFormUrl": "",
+    "myMapsEmbedUrl": ""
   },
   "routes": [
     {

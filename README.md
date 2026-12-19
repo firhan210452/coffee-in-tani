@@ -4,39 +4,48 @@
 โครงงานระดับประกาศนียบัตรวิชาชีพชั้นปีที่ 3 (ปวช.3) สาขาเทคโนโลยีธุรกิจดิจิทัล **วิทยาลัยเทคโนโลยีอาซิซสถานพณิชยการ**
 
 - **เว็บออนไลน์ (GitHub Pages):** https://firhan210452.github.io/coffee-in-tani/
-- **ประเภทเว็บไซต์:** Static Web App (HTML / CSS / Vanilla JS + JSON) ไม่มี build step สามารถอัปโหลดขึ้น GitHub Pages ได้ทันที
+- **สถาปัตยกรรม:** Static Web App (HTML / CSS / Vanilla JS + JSON) ไม่มี build step และไม่มีค่าเซิร์ฟเวอร์ สามารถเผยแพร่บน GitHub Pages ได้โดยตรง
 
 ## โครงสร้างไฟล์หลัก
 
 ```
-index.html               หน้าเว็บหลัก (Sticky Navbar, Hero, 3 เส้นทาง, Spotlight, กริดคาเฟ่, เรื่องเล่า, Footer และ 3 Modals)
-styles.css               ระบบดีไซน์ Cream/Espresso/Caramel/Terracotta (WCAG AA + Desktop/Mobile)
-app.js                   ระบบสลับภาษา TH/EN, ค้นหา, กรอง, เส้นทาง, ถูกใจ, รีวิว, แผนที่ และแนะนำร้านใหม่
-data/cafes.json          ฐานข้อมูลหลัก (73 ร้านคาเฟ่ในปัตตานี, 3 เส้นทางเดินเที่ยว, เรื่องเล่าและข้อมูลโครงการ)
-data/cafes-fallback.js   ข้อมูลสำรองสำหรับเปิดไฟล์ตรงแบบ file:// ในเครื่องโดยไม่ต้องเปิดเซิร์ฟเวอร์
+index.html               หน้าเว็บหลัก (Navbar, Hero, 3 เส้นทาง, Spotlight, กริดคาเฟ่, เรื่องเล่า, Footer และ 3 Modals)
+styles.css               ระบบดีไซน์ Cream/Espresso/Caramel/Terracotta (เน้นความคมชัดและใช้งานสะดวกบนมือถือ)
+app.js                   ระบบสลับภาษา TH/EN, ค้นหา 2 ภาษา, กรองหลายชิป (AND), History API, ScrollSpy และ Modals
+data/cafes.json          ฐานข้อมูลหลัก (73 ร้านคาเฟ่ในปัตตานี, 3 เส้นทาง, เรื่องเล่า และตั้งค่าโครงการ)
+data/cafes-fallback.js   ไฟล์สำรองสำหรับเปิดแบบ file:// (สร้างอัตโนมัติจาก data/cafes.json)
+scripts/sync-fallback.ps1 สคริปต์สร้าง data/cafes-fallback.js จาก data/cafes.json ให้ตรงกันเสมอ
 assets/                  ลายขอบปาเต๊ะ SVG, favicon, ภาพ Hero มัสยิดกลาง, ภาพ 3 เส้นทาง และภาพเรื่องเล่า
 images/cafes/            รูปภาพจริงของร้านคาเฟ่ (ปัจจุบันมีภาพจริงของ a1 และ a2)
 cafes.html, detail.html,
 map.html, about.html     หน้าทางลัด (Redirect) เพื่อให้ลิงก์เดิมทั้งหมดยังใช้งานได้
 ```
 
-## วิธีแก้ไขข้อมูลร้านและรูปภาพ
-1. แก้ไขข้อมูลใน `data/cafes.json` (สามารถเพิ่มร้าน แก้เวลาเปิด-ปิด ขนาด `S/M/L` ราคา หรือสถานะ `halal`)
-2. หากต้องการเปิดทดสอบแบบดับเบิลคลิก `index.html` โดยไม่ผ่านเซิร์ฟเวอร์ ให้อัปเดต `data/cafes-fallback.js` ให้ตรงกับ `data/cafes.json` ด้วย
-3. วางรูปจริงของแต่ละร้านไว้ใน `images/cafes/<id>/` แล้วระบุพาธในช่อง `photos` ของร้านนั้นใน `data/cafes.json`
-4. อัปเดตขึ้น GitHub Pages ด้วยคำสั่ง:
+## วิธีอัปเดตข้อมูลร้านและขึ้นเว็บ
+1. แก้ไขข้อมูลใน `data/cafes.json` (เพิ่ม/แก้ร้าน, เวลาเปิด-ปิด, ขนาด `S/M/L`, ราคา, สถานะ `halal` หรือช่องทางติดต่อใน `meta`)
+2. รันสคริปต์ซิงก์ไฟล์สำรองเพื่อให้ `data/cafes-fallback.js` ตรงกับ `data/cafes.json` เสมอ:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\sync-fallback.ps1
+   ```
+3. อัปโหลดขึ้น GitHub Pages:
    ```powershell
    git add .
-   git commit -m "อัปเดตข้อมูลและรูปร้าน"
+   git commit -m "อัปเดตข้อมูลร้าน"
    git push
    ```
+
+## การตั้งค่าแผนที่รวมทุกจุดและฟอร์มแนะนำร้าน (ใน `data/cafes.json` → `meta`)
+- **แผนที่รวมทุกจุด (`myMapsEmbedUrl`):** สร้างแผนที่ใน [Google My Maps](https://www.google.com/mymaps) ปักหมุดร้านทั้งหมด แล้วกด *Share → Embed on my site* นำ URL `https://www.google.com/maps/d/embed?mid=...` มาใส่ใน `meta.myMapsEmbedUrl` ปุ่ม **"ดูแผนที่รวมทุกจุด"** จะแสดงในหน้าแผนที่อัตโนมัติ
+- **รับคำแนะนำร้านใหม่จากผู้ใช้จริง (`contactEmail` / `suggestFormUrl`):**
+  - ใส่ `meta.suggestFormUrl` (ลิงก์ Google Form หรือ LINE OA) เพื่อให้ผู้ใช้กดส่งข้อมูลถึงทีมงานได้โดยตรง
+  - หรือใส่ `meta.contactEmail` เพื่อให้ฟอร์มในหน้าเว็บสร้างอีเมล (`mailto:`) พร้อมข้อมูลร้านส่งถึงทีมงานทันที
 
 ## เช็กลิสต์ก่อนส่งโครงงานฉบับสมบูรณ์ (Pre-Submission Checklist)
 > [!IMPORTANT]
 > โปรดตรวจสอบและแทนที่รายการชั่วคราวต่อไปนี้ด้วยข้อมูลจริงก่อนส่งอาจารย์และเผยแพร่จริง:
 
-- [ ] **ภาพบรรยากาศชั่วคราว (`assets/`):** ภาพ `assets/hero-mosque.jpg`, `assets/route-oldtown.jpg`, `assets/route-community.jpg`, `assets/route-riverside.jpg` และ `assets/story-local.jpg` เป็นภาพประกอบตัวอย่างเพื่อการออกแบบ — ควรแทนที่ด้วยภาพถ่ายจริงจากพื้นที่ปัตตานีที่ถ่ายเองหรือได้รับอนุญาต
-- [ ] **รูปภาพจริงของร้าน `a3`–`a73`:** ปัจจุบันมีภาพถ่ายจริงครบแล้วสำหรับ `a1` (P.Art.y Gallery Café) และ `a2` (ALL GOOD Cofee & Bakery) ส่วนร้านอื่นยังแสดงกรอบรอภาพจริง ควรขออนุญาตเจ้าของร้านก่อนถ่ายหรือนำภาพมาลง
+- [ ] **ภาพบรรยากาศชั่วคราว (`assets/`):** ภาพ `hero-mosque.jpg`, `route-oldtown.jpg`, `route-community.jpg`, `route-riverside.jpg` และ `story-local.jpg` เป็นภาพประกอบตัวอย่างเพื่อการออกแบบ ควรแทนที่ด้วยภาพถ่ายจริงจากพื้นที่ปัตตานีที่ถ่ายเองหรือได้รับอนุญาต
+- [ ] **รูปภาพจริงของร้าน `a3`–`a73`:** ปัจจุบันมีภาพถ่ายจริงครบแล้วสำหรับ `a1` (P.Art.y Gallery Café) และ `a2` (ALL GOOD Cofee & Bakery) ส่วนร้านอื่นแสดงการ์ดแบบกะทัดรัดด้วยอักษรย่อ ควรขออนุญาตเจ้าของร้านก่อนถ่ายหรือนำภาพมาลง
 - [ ] **คำพูดและเรื่องเล่า (`story` ใน `data/cafes.json`):** แทนที่คำพูดตัวอย่างของ `"ป๊ายุซุฟ"` ด้วยบทสัมภาษณ์จริงจากเจ้าของร้านในปัตตานีพร้อมขออนุญาตลงชื่อและภาพ
-- [ ] **ข้อมูลติดต่อใน Footer (`meta.contactEmail`, `meta.contactPhone`):** เปลี่ยนจากค่าตัวอย่างเป็นอีเมล/ช่องทางติดต่อจริงของทีมผู้จัดทำ
-- [ ] **ข้อมูลขนาดร้าน `S/M/L`, ราคาอ้างอิง และสถานะฮาลาล:** ทยอยเติมให้ครบทุกร้านจากการสำรวจภาคสนาม (แสดงป้ายฮาลาลเฉพาะร้านที่ตรวจสอบยืนยันแล้วเท่านั้น)
+- [ ] **ช่องทางติดต่อ (`meta.contactEmail`, `meta.contactPhone`, `meta.suggestFormUrl`):** กรอกช่องทางติดต่อจริงของทีมงาน (หากเว้นว่างไว้ เว็บจะซ่อนแถวนั้นอัตโนมัติ)
+- [ ] **ข้อมูลขนาดร้าน `S/M/L`, ราคาอ้างอิง และสถานะฮาลาล:** ทยอยเติมให้ครบทุกร้านจากการสำรวจภาคสนาม (ใส่ `halal: true` เฉพาะร้านที่ตรวจสอบยืนยันแล้วเท่านั้น)

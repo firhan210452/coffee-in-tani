@@ -7,9 +7,10 @@
   <meta name="description" content="คู่มือแนะนำคาเฟ่และร้านกาแฟในเมืองปัตตานี ค้นหาและกรองตามถนน ขนาดร้าน ประเภท ฮาลาล พร้อมเส้นทางเดินเที่ยวและแผนที่นำทาง">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="th_TH">
+  <meta property="og:url" content="https://firhan210452.github.io/coffee-in-tani/">
   <meta property="og:title" content="Coffee in Tani | คอฟฟี่อินตานี — คู่มือเที่ยวคาเฟ่เมืองปัตตานี">
-  <meta property="og:description" content="ค้นพบคาเฟ่และร้านกาแฟในเมืองปัตตานี พร้อม 3 เส้นทางเดินเที่ยว รีวิว เวลาเปิด-ปิด และแผนที่นำทาง">
-  <meta property="og:image" content="assets/hero-mosque.jpg">
+  <meta property="og:description" content="ค้นพบคาเฟ่และร้านกาแฟในเมืองปัตตานี พร้อม 3 เส้นทางเดินเที่ยว เวลาเปิด-ปิด และแผนที่นำทาง">
+  <meta property="og:image" content="https://firhan210452.github.io/coffee-in-tani/assets/hero-mosque.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +26,7 @@
   <!-- ===== Sticky Navbar ===== -->
   <header class="site-header" id="top">
     <div class="wrap nav-inner">
-      <button class="icon-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="เปิดเมนู">
+      <button class="icon-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="เปิดเมนู" data-i18n-aria="ariaOpenMenu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
 
@@ -34,8 +35,8 @@
         <span class="brand-text">Coffee in Tani<span class="brand-sep">|</span><span class="brand-th-inline">คอฟฟี่อินตานี</span></span>
       </a>
 
-      <nav class="nav-links" aria-label="เมนูหลัก">
-        <a href="#top" class="is-active" data-nav="home" data-i18n="navHome">หน้าแรก</a>
+      <nav class="nav-links" aria-label="เมนูหลัก" data-i18n-aria="ariaMainNav">
+        <a href="#top" class="is-active" data-nav="top" data-i18n="navHome">หน้าแรก</a>
         <a href="#cafes" data-nav="cafes" data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
         <a href="#routes" data-nav="routes" data-i18n="navRoutes">เส้นทางแนะนำ</a>
         <a href="#map" id="navMapLink" data-nav="map" data-i18n="navMap">แผนที่</a>
@@ -46,12 +47,12 @@
         <form class="nav-search" id="navSearchForm" role="search">
           <label class="sr-only" for="navSearchInput" data-i18n="searchLabel">ค้นหาร้านกาแฟ</label>
           <input id="navSearchInput" type="search" placeholder="ค้นหาร้านกาแฟ..." data-i18n-placeholder="navSearchPlaceholder" autocomplete="off">
-          <button type="submit" aria-label="ค้นหา">
+          <button type="submit" aria-label="ค้นหา" data-i18n-aria="searchBtn">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5" stroke-linecap="round"/></svg>
           </button>
         </form>
 
-        <div class="lang-toggle" role="group" aria-label="สลับภาษา">
+        <div class="lang-toggle" role="group" aria-label="สลับภาษา" data-i18n-aria="ariaSwitchLang">
           <button type="button" data-lang="th" aria-pressed="true">TH</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
@@ -59,7 +60,7 @@
         <button class="btn nav-cta" type="button" data-open-submit data-i18n="addCafeBtn">+ แนะนำร้านใหม่</button>
       </div>
 
-      <button class="icon-btn" id="mobileSearchBtn" type="button" aria-expanded="false" aria-controls="mobileSearchBar" aria-label="ค้นหา">
+      <button class="icon-btn" id="mobileSearchBtn" type="button" aria-expanded="false" aria-controls="mobileSearchBar" aria-label="ค้นหา" data-i18n-aria="searchBtn">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5" stroke-linecap="round"/></svg>
       </button>
     </div>
@@ -75,15 +76,15 @@
 
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer">
-      <nav class="mobile-drawer-links" aria-label="เมนูมือถือ">
-        <a href="#top" class="is-active" data-close-drawer data-i18n="navHome">หน้าแรก</a>
-        <a href="#cafes" data-close-drawer data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
-        <a href="#routes" data-close-drawer data-i18n="navRoutes">เส้นทางแนะนำ</a>
-        <a href="#map" data-open-map data-close-drawer data-i18n="navMap">แผนที่</a>
-        <a href="#about" data-close-drawer data-i18n="navAbout">เกี่ยวกับเรา</a>
+      <nav class="mobile-drawer-links" aria-label="เมนูมือถือ" data-i18n-aria="ariaMobileNav">
+        <a href="#top" class="is-active" data-nav="top" data-close-drawer data-i18n="navHome">หน้าแรก</a>
+        <a href="#cafes" data-nav="cafes" data-close-drawer data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
+        <a href="#routes" data-nav="routes" data-close-drawer data-i18n="navRoutes">เส้นทางแนะนำ</a>
+        <a href="#map" data-nav="map" data-open-map data-close-drawer data-i18n="navMap">แผนที่</a>
+        <a href="#about" data-nav="about" data-close-drawer data-i18n="navAbout">เกี่ยวกับเรา</a>
       </nav>
       <div class="mobile-drawer-actions">
-        <div class="lang-toggle" role="group" aria-label="สลับภาษา">
+        <div class="lang-toggle" role="group" aria-label="สลับภาษา" data-i18n-aria="ariaSwitchLang">
           <button type="button" data-lang="th" aria-pressed="true">TH</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
@@ -115,21 +116,27 @@
             </div>
 
             <div class="hero-selects">
-              <select class="select-field" id="filterRoad" aria-label="เลือกถนน/ซอย"></select>
-              <select class="select-field" id="filterSize" aria-label="ขนาดร้าน"></select>
-              <select class="select-field" id="filterCategory" aria-label="ประเภทร้าน"></select>
+              <select class="select-field" id="filterRoad" aria-label="เลือกถนน/ซอย" data-i18n-aria="allRoadsOpt"></select>
+              <select class="select-field" id="filterSize" aria-label="ขนาดร้าน" data-i18n-aria="allSizesOpt"></select>
+              <select class="select-field" id="filterCategory" aria-label="ประเภทร้าน" data-i18n-aria="allCatsOpt"></select>
               <button class="btn" type="submit" data-i18n="searchBtn">ค้นหา</button>
             </div>
           </form>
 
+          <!-- คำใบ้บนมือถือให้กดปุ่มค้นหามุมขวาบน -->
+          <button class="mobile-search-hint" type="button" id="mobileSearchHintBtn">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5" stroke-linecap="round"/></svg>
+            <span data-i18n="mobileSearchHint">ค้นหาด้วยชื่อร้านหรือเมนู แตะไอคอนค้นหาด้านบน</span>
+          </button>
+
           <!-- Desktop Quick Filter Chips -->
-          <div class="chip-row" id="desktopChips" role="group" aria-label="ตัวกรองด่วน"></div>
+          <div class="chip-row" id="desktopChips" role="group" aria-label="ตัวกรองด่วน" data-i18n-aria="ariaQuickFilters"></div>
         </div>
       </div>
     </section>
 
     <!-- Mobile Horizontal Scrollable Filter Chips -->
-    <div class="mobile-chips-rail" id="mobileChips" role="group" aria-label="ตัวกรองด่วน"></div>
+    <div class="mobile-chips-rail" id="mobileChips" role="group" aria-label="ตัวกรองด่วน" data-i18n-aria="ariaQuickFilters"></div>
 
     <!-- ===== 1) 3 เส้นทางเดินเที่ยวคาเฟ่ ===== -->
     <section class="section" id="routes" aria-labelledby="routesHeading">
@@ -174,7 +181,7 @@
             <span id="resultSummary" aria-live="polite"></span>
             <span class="active-route-pill" id="activeRoutePill" hidden>
               <span id="activeRouteName"></span>
-              <button type="button" id="clearRouteBtn" aria-label="ล้างเส้นทาง">×</button>
+              <button type="button" id="clearRouteBtn" aria-label="ล้างเส้นทาง" data-i18n-aria="ariaClearRoute">×</button>
             </span>
           </div>
           <div class="toolbar-right">
@@ -183,12 +190,14 @@
               <span id="favCountBadge"></span>
             </button>
             <button class="chip" type="button" id="openNowBtn" aria-pressed="false" data-i18n="openNowLabel">เปิดอยู่ตอนนี้</button>
-            <select class="select-field sort-select" id="sortSelect" aria-label="เรียงลำดับร้าน"></select>
+            <select class="select-field sort-select" id="sortSelect" aria-label="เรียงลำดับร้าน" data-i18n-aria="ariaSort"></select>
             <button class="btn btn-ghost btn-sm" type="button" id="resetFiltersBtn" hidden data-i18n="resetFilters">ล้างตัวกรอง</button>
           </div>
         </div>
 
-        <div class="cafe-grid" id="cafeGrid"></div>
+        <div class="cafe-grid" id="cafeGrid">
+          <div class="loading-state" data-i18n="loadingText">กำลังโหลดข้อมูลร้านคาเฟ่...</div>
+        </div>
         <div class="load-more-wrap">
           <button class="btn btn-outline" type="button" id="loadMoreBtn" hidden data-i18n="loadMore">แสดงร้านเพิ่มเติม</button>
         </div>
@@ -236,32 +245,24 @@
         <div class="footer-col">
           <h3 data-i18n="footerCol1">เกี่ยวกับและติดต่อ</h3>
           <ul class="footer-list">
-            <li><span data-i18n="footerEmailLabel">อีเมล:</span> <a id="footerEmail" href="#"></a></li>
-            <li><span data-i18n="footerPhoneLabel">โทรศัพท์:</span> <span id="footerPhone"></span></li>
+            <li id="footerEmailRow" hidden><span data-i18n="footerEmailLabel">อีเมล:</span> <a id="footerEmail" href="#"></a></li>
+            <li id="footerPhoneRow" hidden><span data-i18n="footerPhoneLabel">โทรศัพท์:</span> <span id="footerPhone"></span></li>
+            <li><button type="button" data-open-submit data-i18n="footerSuggest">แนะนำร้านใหม่ให้ทีมงาน</button></li>
             <li><a href="#about" data-i18n="navAbout">เกี่ยวกับเรา</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h3 data-i18n="footerCol2">เมนูลัด</h3>
           <ul class="footer-list">
-            <li><button type="button" data-open-submit data-i18n="footerSuggest">ส่งร้านใหม่เข้าระบบ</button></li>
-            <li><button type="button" data-open-map data-i18n="navMap">แผนที่คาเฟ่</button></li>
-            <li><a href="#routes" data-i18n="navRoutes">เส้นทางเดินเที่ยว</a></li>
+            <li><a href="#routes" data-i18n="navRoutes">เส้นทางแนะนำ</a></li>
             <li><a href="#cafes" data-i18n="navCafes">คาเฟ่ทั้งหมด</a></li>
+            <li><button type="button" data-open-map data-i18n="navMap">แผนที่</button></li>
           </ul>
         </div>
         <div class="footer-col">
           <h3 id="footerSchool">วิทยาลัยเทคโนโลยีอาซิซสถานพณิชยการ</h3>
           <p id="footerDept" class="footer-dept"></p>
           <p id="footerAuthors" class="footer-authors"></p>
-          <div class="social-row" aria-label="ช่องทางโซเชียล">
-            <a class="social-link" href="https://github.com/firhan210452/coffee-in-tani" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-            </a>
-            <a class="social-link" href="#map" data-open-map aria-label="Google Maps">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-            </a>
-          </div>
         </div>
       </div>
       <div class="footer-bottom">
@@ -279,12 +280,12 @@
     </button>
   </div>
 
-  <!-- ===== Modal 1: Cafe Detail & Reviews ===== -->
+  <!-- ===== Modal 1: Cafe Detail & Personal Notes ===== -->
   <dialog class="modal" id="detailModal" aria-labelledby="detailModalTitle">
     <div class="modal-shell">
       <div class="modal-head">
-        <h2 id="detailModalTitle">รายละเอียดร้าน</h2>
-        <button class="modal-close" type="button" data-close-modal aria-label="ปิด">×</button>
+        <h2 id="detailModalTitle" data-i18n="detailBtn">ดูรายละเอียด</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="ปิด" data-i18n-aria="ariaClose">×</button>
       </div>
       <div class="modal-body" id="detailModalBody"></div>
     </div>
@@ -295,13 +296,13 @@
     <div class="modal-shell">
       <div class="modal-head">
         <h2 id="mapModalTitle" data-i18n="mapModalTitle">แผนที่คาเฟ่ในเมืองปัตตานี</h2>
-        <button class="modal-close" type="button" data-close-modal aria-label="ปิด">×</button>
+        <button class="modal-close" type="button" data-close-modal aria-label="ปิด" data-i18n-aria="ariaClose">×</button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body" id="mapModalBody">
         <div class="map-modal-grid">
           <div class="map-sidebar">
             <input class="hero-input map-search-input" id="mapSearchInput" type="search" placeholder="ค้นหาชื่อร้านหรือถนน..." data-i18n-placeholder="mapSearchPlaceholder">
-            <select class="select-field" id="mapRoadSelect" aria-label="กรองตามถนน"></select>
+            <select class="select-field" id="mapRoadSelect" aria-label="กรองตามถนน" data-i18n-aria="allRoadsOpt"></select>
             <div class="map-list" id="mapList"></div>
           </div>
           <div class="map-stage">
@@ -311,6 +312,7 @@
                 <p id="mapActiveSub" class="map-active-sub"></p>
               </div>
               <div class="map-stage-actions">
+                <button class="btn btn-outline btn-sm" id="mapAllPinsBtn" type="button" hidden data-i18n="allPinsBtn">ดูแผนที่รวมทุกจุด</button>
                 <a class="btn btn-sm" id="mapDirBtn" href="#" target="_blank" rel="noopener" data-i18n="navigateBtn">ดูแผนที่นำทาง</a>
                 <a class="btn btn-outline btn-sm" id="mapOpenBtn" href="#" target="_blank" rel="noopener" data-i18n="openGmapsBtn">เปิดในแอปแผนที่</a>
               </div>
@@ -322,15 +324,18 @@
     </div>
   </dialog>
 
-  <!-- ===== Modal 3: + แนะนำร้านใหม่ (Saved to localStorage) ===== -->
+  <!-- ===== Modal 3: + แนะนำร้านใหม่ ===== -->
   <dialog class="modal modal-narrow" id="submitModal" aria-labelledby="submitModalTitle">
     <div class="modal-shell">
       <div class="modal-head">
-        <h2 id="submitModalTitle" data-i18n="submitModalTitle">แนะนำร้านคาเฟ่ใหม่ในปัตตานี</h2>
-        <button class="modal-close" type="button" data-close-modal aria-label="ปิด">×</button>
+        <h2 id="submitModalTitle" data-i18n="submitModalTitle">แนะนำร้านคาเฟ่ใหม่ให้ทีมงาน</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="ปิด" data-i18n-aria="ariaClose">×</button>
       </div>
       <div class="modal-body">
-        <p class="submit-desc" data-i18n="submitModalDesc">กรอกข้อมูลร้านที่อยากให้ทีมงานไปสำรวจเพิ่ม ข้อมูลจะถูกบันทึกเป็นฉบับร่างไว้ในเครื่องของคุณ</p>
+        <p class="submit-desc" id="submitModalDesc" data-i18n="submitModalDesc"></p>
+        <div id="externalSuggestWrap" hidden>
+          <a class="btn" id="externalSuggestLink" href="#" target="_blank" rel="noopener" data-i18n="openFormBtn">เปิดแบบฟอร์มส่งข้อมูลร้านใหม่</a>
+        </div>
         <form id="submitCafeForm" class="form-grid">
           <div class="form-field full">
             <label for="subName" data-i18n="subNameLabel">ชื่อร้านคาเฟ่ *</label>
@@ -342,11 +347,7 @@
           </div>
           <div class="form-field">
             <label for="subSize" data-i18n="subSizeLabel">ขนาดร้าน</label>
-            <select id="subSize">
-              <option value="S">S — ไม่เกิน 15 ที่นั่ง</option>
-              <option value="M" selected>M — 16–40 ที่นั่ง</option>
-              <option value="L">L — มากกว่า 40 ที่นั่ง</option>
-            </select>
+            <select id="subSize"></select>
           </div>
           <div class="form-field">
             <label for="subCategory" data-i18n="subCategoryLabel">ประเภทร้าน</label>
@@ -371,14 +372,13 @@
           </div>
           <div class="form-field full form-actions">
             <button class="btn btn-outline" type="button" data-close-modal data-i18n="cancelBtn">ยกเลิก</button>
-            <button class="btn" type="submit" data-i18n="saveDraftBtn">บันทึกฉบับร่างร้านใหม่</button>
+            <button class="btn" type="submit" id="submitCafeBtn" data-i18n="saveDraftBtn">บันทึกฉบับร่างไว้ในเครื่อง</button>
           </div>
         </form>
 
         <div class="drafts-box" id="draftsBox" hidden>
           <div class="drafts-head">
-            <strong data-i18n="savedDraftsHeading">ฉบับร่างร้านที่บันทึกไว้ในเครื่อง</strong>
-            <button class="btn btn-ghost btn-sm" type="button" id="copyDraftsBtn" data-i18n="copyJsonBtn">คัดลอกข้อมูล</button>
+            <strong data-i18n="savedDraftsHeading">ฉบับร่างร้านที่บันทึกไว้ในเครื่องนี้</strong>
           </div>
           <div id="draftsList"></div>
         </div>
@@ -386,7 +386,8 @@
     </div>
   </dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <!-- Toast แบบ popover เพื่อให้แสดงอยู่บน top layer เหนือ <dialog> เสมอ -->
+  <div class="toast" id="toast" popover="manual" role="status" aria-live="polite" hidden></div>
 
   <!-- Fallback data สำหรับกรณีเปิดไฟล์ตรงแบบ file:// และ app.js หลัก -->
   <script src="data/cafes-fallback.js"></script>
