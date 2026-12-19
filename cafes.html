@@ -2,80 +2,9 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>คาเฟ่ทั้งหมด — Coffee in Tani</title>
-  <meta name="description" content="รายชื่อคาเฟ่และร้านน้ำชาทั้งหมดในเมืองปัตตานี กรองตามถนน ขนาดร้าน ประเภท ร้านที่เปิดอยู่ ร้านที่นั่งทำงานได้ และร้านที่ถูกใจ">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <script>location.replace("index.html" + location.search + "#cafes");</script>
+  <meta http-equiv="refresh" content="0;url=index.html#cafes">
 </head>
-<body>
-  <div id="site-header"></div>
-
-  <main class="wrap">
-    <header class="page-head">
-      <p class="eyebrow">ทั้งหมดในเมืองปัตตานี</p>
-      <h1>คาเฟ่ทั้งหมด</h1>
-      <p class="lead">กรองตามถนนที่อยู่ใกล้ ขนาดร้าน ประเภท หรือร้านที่กดถูกใจไว้</p>
-    </header>
-
-    <!-- ===== กล่องตัวกรอง ===== -->
-    <div class="filter-box">
-      <form class="filters" id="filters" role="search" onsubmit="return false">
-        <div class="field field-search">
-          <label for="fQ">ค้นหา</label>
-          <input class="input" id="fQ" type="search" placeholder="ชื่อร้าน ถนน หรือเมนู" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="fRoad">ถนน/ซอย</label>
-          <select class="select" id="fRoad"><option value="">ทุกถนน</option></select>
-        </div>
-        <div class="field">
-          <label for="fCat">ประเภทร้าน</label>
-          <select class="select" id="fCat"><option value="">ทุกประเภท</option></select>
-        </div>
-        <div class="field">
-          <span class="label" id="sizeLabel">ขนาดร้าน</span>
-          <div class="seg" role="group" aria-labelledby="sizeLabel" id="fSize">
-            <button type="button" data-size="" aria-pressed="true">ทั้งหมด</button>
-            <button type="button" data-size="S" aria-pressed="false" title="ไม่เกิน 15 ที่นั่ง">S</button>
-            <button type="button" data-size="M" aria-pressed="false" title="16–40 ที่นั่ง">M</button>
-            <button type="button" data-size="L" aria-pressed="false" title="มากกว่า 40 ที่นั่ง">L</button>
-          </div>
-        </div>
-      </form>
-      <div class="filters-row2">
-        <button class="chip" type="button" id="fOpen" aria-pressed="false">เปิดอยู่ตอนนี้</button>
-        <button class="chip" type="button" id="fWork" aria-pressed="false">นั่งทำงานได้ (Wi-Fi + ปลั๊ก)</button>
-        <button class="chip" type="button" id="fFav" aria-pressed="false">ร้านที่ถูกใจ<span id="fFavCount"></span></button>
-        <button class="chip chip-reset" type="button" id="fReset" hidden>ล้างตัวกรอง</button>
-      </div>
-    </div>
-
-    <!-- ===== จำนวนผลลัพธ์ + การเรียง ===== -->
-    <div class="result-bar">
-      <p id="resultCount" aria-live="polite"></p>
-      <label>
-        <span class="sr-only">เรียงตาม</span>
-        <select class="select" id="fSort">
-          <option value="name">เรียงตามชื่อ</option>
-          <option value="new">เปิดใหม่ก่อน</option>
-          <option value="price">ราคาน้อยไปมาก</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="grid grid-3" id="cafeGrid"></div>
-    <div class="load-more"><button class="btn btn-line" id="loadMore" type="button" hidden>แสดงเพิ่ม</button></div>
-    <div class="page-spacer" aria-hidden="true"></div>
-  </main>
-
-  <div id="site-footer"></div>
-
-  <script src="js/data.js"></script>
-  <script src="js/site.js"></script>
-  <script src="js/cafes.js"></script>
-</body>
+<body><p>กำลังพาไปยังหน้าคาเฟ่ทั้งหมด... <a href="index.html#cafes">คลิกที่นี่</a></p></body>
 </html>

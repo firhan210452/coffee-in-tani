@@ -2,45 +2,9 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>แผนที่ — Coffee in Tani</title>
-  <meta name="description" content="แผนที่คาเฟ่ในเมืองปัตตานี เลือกร้านเพื่อดูตำแหน่ง แล้วกดนำทางด้วย Google Maps">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <script>location.replace("index.html#map");</script>
+  <meta http-equiv="refresh" content="0;url=index.html#map">
 </head>
-<body>
-  <div id="site-header"></div>
-
-  <main class="map-layout">
-    <!-- ===== ฝั่งซ้าย: รายชื่อร้าน ===== -->
-    <section class="map-side" aria-label="รายชื่อร้าน">
-      <div class="map-side-head">
-        <h1>แผนที่ร้านคาเฟ่</h1>
-        <p class="muted map-side-sub">เลือกร้านเพื่อดูตำแหน่งบน Google Maps</p>
-        <div class="row">
-          <label><span class="sr-only">ค้นหา</span><input class="input" id="mQ" type="search" placeholder="ค้นหาร้าน"></label>
-          <label><span class="sr-only">ถนน</span><select class="select" id="mRoad"><option value="">ทุกถนน</option></select></label>
-        </div>
-      </div>
-      <div class="map-list" id="mapList"></div>
-    </section>
-
-    <!-- ===== ฝั่งขวา: แผนที่ Google Maps ===== -->
-    <section class="map-frame" aria-label="แผนที่">
-      <iframe id="mapFrame" title="แผนที่เมืองปัตตานี" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%B1%E0%B8%95%E0%B8%95%E0%B8%B2%E0%B8%99%E0%B8%B5&z=14&output=embed"></iframe>
-      <div class="map-bar">
-        <p class="map-label" id="mapLabel">เมืองปัตตานี</p>
-        <a class="btn map-open-btn" id="mapOpenBtn" href="https://www.google.com/maps/search/?api=1&query=%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%B1%E0%B8%95%E0%B8%95%E0%B8%B2%E0%B8%99%E0%B8%B5" target="_blank" rel="noopener">เปิดใน Google Maps</a>
-      </div>
-    </section>
-  </main>
-
-  <script src="js/data.js"></script>
-  <script src="js/site.js"></script>
-  <script src="js/map.js"></script>
-</body>
+<body><p>กำลังเปิดแผนที่คาเฟ่... <a href="index.html#map">คลิกที่นี่</a></p></body>
 </html>
