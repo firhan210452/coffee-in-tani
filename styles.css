@@ -355,7 +355,19 @@ p { margin: 0; }
   display: flex; justify-content: space-between; align-items: end;
   gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;
 }
-.section-head h2 { font-size: clamp(1.38rem, 2.5vw, 1.85rem); }
+.section-head h2 { font-size: clamp(1.38rem, 2.5vw, 1.85rem); position: relative; padding-bottom: .4rem; }
+.section-head h2::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 44px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--terracotta), var(--caramel));
+}
+
+/* Reveal เบา ๆ ตอนเลื่อนถึง (ปิดอัตโนมัติเมื่อผู้ใช้ตั้งค่าลดการเคลื่อนไหว) */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}
 .section-sub { color: var(--espresso-2); font-size: .95rem; margin-top: .25rem; }
 
 /* ---------- 7) 3 Walking Routes (Semantic <article> + full-card button) ---------- */
@@ -494,7 +506,7 @@ p { margin: 0; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
-  align-items: start;
+  align-items: stretch;
 }
 .cafe-card {
   display: flex; flex-direction: column;
@@ -520,7 +532,13 @@ p { margin: 0; }
 .cafe-card:hover .cafe-media img { transform: scale(1.03); }
 
 /* Compact header for cafes without photos (monogram + icon, zero repetitive placeholder text) */
-.cafe-card.is-compact { height: auto; align-self: start; }
+.cafe-card.is-compact { position: relative; }
+/* ลายมุมแบบชิโน-โปรตุกีสจาง ๆ ให้การ์ดที่ยังไม่มีรูปไม่ดูโล่ง */
+.cafe-card.is-compact::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: url("assets/batik-border.svg") repeat-x left center / auto 4px;
+  opacity: .55;
+}
 .cafe-compact-head {
   display: flex; align-items: center; justify-content: space-between; gap: .75rem;
   padding: 1rem 1.15rem 0;
@@ -956,7 +974,7 @@ dialog.modal::backdrop { background: rgba(34, 20, 13, .65); backdrop-filter: blu
 
   .mobile-search-hint {
     display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-    margin-top: .75rem; padding: .35rem .85rem; min-height: 40px;
+    margin-top: .75rem; padding: .35rem .85rem; min-height: 44px;
     border: 1px solid rgba(255, 255, 255, .28); border-radius: var(--radius-pill);
     background: rgba(255, 255, 255, .12); color: #FBF5EC;
     font-size: .84rem; cursor: pointer;
@@ -988,6 +1006,12 @@ dialog.modal::backdrop { background: rgba(34, 20, 13, .65); backdrop-filter: blu
 
   .mobile-map-bar { display: block; }
   .toast { inset: auto 1rem calc(5.2rem + env(safe-area-inset-bottom, 0px)) auto; }
+}
+
+/* Small phones (≤ 400px): ให้ตัวเลือกถนนเต็มแถว เพื่อไม่ให้ข้อความ "ขนาดร้าน S/M/L" ถูกตัด */
+@media (max-width: 400px) {
+  .hero-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-selects #filterRoad { grid-column: 1 / -1; }
 }
 
 /* Narrow mobile (< 360px): stack card buttons cleanly so they never overflow */

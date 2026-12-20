@@ -1299,10 +1299,11 @@ function setupScrollSpy() {
     });
   }
 
-  // เลื่อนกลับบนสุดให้ไฮไลต์ "หน้าแรก" เสมอ
+  // เลื่อนกลับบนสุดให้ไฮไลต์ "หน้าแรก" เสมอ (รวมถึงตอนเพิ่งโหลดหน้า)
   window.addEventListener("scroll", () => {
     if (window.scrollY < 80) setActiveNav("top");
   }, { passive: true });
+  if (window.scrollY < 80) setActiveNav("top");
 
   if (!("IntersectionObserver" in window)) return;
   const sections = ["hero", "routes", "cafes", "about"]
@@ -1313,6 +1314,7 @@ function setupScrollSpy() {
     const visible = entries
       .filter(en => en.isIntersecting)
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    if (window.scrollY < 80) { setActiveNav("top"); return; }
     if (visible.length) {
       const targetId = visible[0].target.id;
       setActiveNav(targetId === "hero" ? "top" : targetId);
@@ -1756,6 +1758,42 @@ function handleInitialParams() {
   }
 }
 
+/* ---------- 14) Reveal ตอนเลื่อนถึงแต่ละ section ---------- */
+function setupReveal() {
+  const targets = document.querySelectorAll("#routes .wrap, #spotlight .wrap, #cafes .section-head, #stories .wrap, #about .wrap");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let pending = [];
+  targets.forEach(el => {
+    // ไม่ซ่อนส่วนที่อยู่ในจออยู่แล้วหรืออยู่เหนือจอ (เช่น เข้าจากลิงก์ #about)
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add("reveal");
+    pending.push(el);
+  });
+  if (!pending.length) return;
+
+  // ใช้การเช็กตำแหน่งตอนเลื่อน (ทำงานแน่นอนทุกเบราว์เซอร์) แทนการพึ่ง IntersectionObserver อย่างเดียว
+  let ticking = false;
+  function check() {
+    ticking = false;
+    const limit = window.innerHeight * 0.92;
+    pending = pending.filter(el => {
+      if (el.getBoundingClientRect().top < limit) { el.classList.add("is-visible"); return false; }
+      return true;
+    });
+    if (!pending.length) {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    }
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(check); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  // กันพลาด: ถ้าผ่านไป 4 วินาทีแล้วยังมีส่วนค้างซ่อนอยู่ในจอ ให้แสดงทันที
+  setTimeout(check, 4000);
+}
+
 let eventsBound = false;
 async function init() {
   await loadData();
@@ -1766,6 +1804,10 @@ async function init() {
   }
   applyLanguage();
   handleInitialParams();
+  if (!init.revealDone) {
+    init.revealDone = true;
+    requestAnimationFrame(() => requestAnimationFrame(setupReveal));
+  }
 }
 
 init();
