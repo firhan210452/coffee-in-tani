@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <!-- Subtle Seamless Malay Songket Diamond & 8-Point Star Lattice (80x80) -->
+  <defs>
+    <!-- Malay 8-point star (Bunga Bintang) centered at (0,0) -->
+    <g id="songket-star">
+      <!-- Outer emerald diamond frame -->
+      <polygon points="0,-16 16,0 0,16 -16,0" fill="none" stroke="#1B4D3E" stroke-width="0.7" opacity="0.09"/>
+      <!-- 8-point gold star -->
+      <polygon points="0,-10.5 2.7,-4.2 7.4,-7.4 4.2,-2.7 10.5,0 4.2,2.7 7.4,7.4 2.7,4.2 0,10.5 -2.7,4.2 -7.4,7.4 -4.2,2.7 -10.5,0 -4.2,-2.7 -7.4,-7.4 -2.7,-4.2" fill="none" stroke="#C8963E" stroke-width="0.75" opacity="0.12"/>
+      <!-- Inner emerald center diamond -->
+      <polygon points="0,-3.2 3.2,0 0,3.2 -3.2,0" fill="#1B4D3E" opacity="0.09"/>
+      <!-- Cardinal Pucuk Rebung micro-buds -->
+      <polygon points="0,-20.5 1.8,-17.8 0,-15.5 -1.8,-17.8" fill="#C8963E" opacity="0.10"/>
+      <polygon points="0,20.5 1.8,17.8 0,15.5 -1.8,17.8" fill="#C8963E" opacity="0.10"/>
+      <polygon points="-20.5,0 -17.8,1.8 -15.5,0 -17.8,-1.8" fill="#C8963E" opacity="0.10"/>
+      <polygon points="20.5,0 17.8,1.8 15.5,0 17.8,-1.8" fill="#C8963E" opacity="0.10"/>
+    </g>
+
+    <!-- Woven songket tabur diamond stitch at lattice intersections -->
+    <g id="weave-node">
+      <polygon points="0,-4.5 4.5,0 0,4.5 -4.5,0" fill="none" stroke="#1B4D3E" stroke-width="0.65" opacity="0.09"/>
+      <polygon points="0,-1.8 1.8,0 0,1.8 -1.8,0" fill="#C8963E" opacity="0.11"/>
+    </g>
+  </defs>
+
+  <!-- Primary seamless diagonal gold lattice -->
+  <g fill="none" stroke="#C8963E" stroke-width="0.75" opacity="0.11">
+    <path d="M40 0 L80 40 L40 80 L0 40 Z"/>
+  </g>
+
+  <!-- Secondary double-thread songket loom lines (seamless wrap) -->
+  <g fill="none" stroke="#C8963E" stroke-width="0.45" opacity="0.08">
+    <path d="M40 4 L76 40 L40 76 L4 40 Z"/>
+    <path d="M36 0 L0 36 M44 0 L80 36 M0 44 L36 80 M80 44 L44 80"/>
+  </g>
+
+  <!-- Subtle emerald cross-weave threads -->
+  <g fill="none" stroke="#1B4D3E" stroke-width="0.45" stroke-dasharray="2 3" opacity="0.08">
+    <line x1="0" y1="40" x2="80" y2="40"/>
+    <line x1="40" y1="0" x2="40" y2="80"/>
+  </g>
+
+  <!-- Scattered weave nodes at quarter-points -->
+  <use href="#weave-node" x="20" y="20"/>
+  <use href="#weave-node" x="60" y="20"/>
+  <use href="#weave-node" x="20" y="60"/>
+  <use href="#weave-node" x="60" y="60"/>
+
+  <!-- Central Malay 8-point star -->
+  <use href="#songket-star" x="40" y="40"/>
+
+  <!-- Corner Malay 8-point stars (seamless wrap across all 4 corners) -->
+  <use href="#songket-star" x="0" y="0"/>
+  <use href="#songket-star" x="80" y="0"/>
+  <use href="#songket-star" x="0" y="80"/>
+  <use href="#songket-star" x="80" y="80"/>
+</svg>

@@ -18,7 +18,6 @@ const I18N = {
     skipToMain: "ข้ามไปยังเนื้อหาหลัก",
     navHome: "หน้าแรก",
     navCafes: "คาเฟ่ทั้งหมด",
-    navRoutes: "เส้นทางแนะนำ",
     navMap: "แผนที่",
     navAbout: "เกี่ยวกับเรา",
     searchLabel: "ค้นหาร้านกาแฟ",
@@ -27,7 +26,7 @@ const I18N = {
     mobileSearchHint: "ค้นหาด้วยชื่อร้านหรือเมนู แตะไอคอนค้นหาด้านบน",
     addCafeBtn: "+ แนะนำร้านใหม่",
     addCafeBtnLocal: "+ จดร้านใหม่",
-    heroKicker: "ดินแดนคาเฟ่วัฒนธรรมปัตตานี",
+    heroKicker: "เสน่ห์คาเฟ่และวัฒนธรรมมลายูตานี",
     heroTitleSub: "คอฟฟี่อินตานี",
     heroSubtitle: "ค้นพบคาเฟ่และร้านกาแฟในเมืองปัตตานี ตามขนาด ถนน และประเภทร้าน",
     searchBtn: "ค้นหา",
@@ -43,8 +42,6 @@ const I18N = {
     chipPower: "มีปลั๊กไฟ",
     chipWifi: "Wi-Fi",
     chipParking: "ที่จอดรถ",
-    routesHeading: "3 เส้นทางเดินเที่ยวคาเฟ่",
-    routesSub: "เลือกย่านที่อยากเดินชิล แล้วดูรายชื่อคาเฟ่ตลอดเส้นทาง",
     openMapBtn: "เปิดแผนที่เมืองปัตตานี",
     spotlightHeading: "คาเฟ่แนะนำอันดับหนึ่ง",
     spotlightSub: "ร้านเด่นประจำเมืองที่มีเอกลักษณ์เฉพาะตัว",
@@ -144,7 +141,6 @@ const I18N = {
     ariaMobileNav: "เมนูมือถือ",
     ariaSwitchLang: "สลับภาษา",
     ariaQuickFilters: "ตัวกรองด่วน",
-    ariaClearRoute: "ล้างเส้นทาง",
     ariaSort: "เรียงลำดับร้าน",
     ariaClose: "ปิด",
     ariaFavAdd: name => `บันทึกร้าน ${name} เป็นร้านที่ถูกใจ`,
@@ -160,7 +156,6 @@ const I18N = {
     skipToMain: "Skip to main content",
     navHome: "Home",
     navCafes: "All Cafes",
-    navRoutes: "Walking Routes",
     navMap: "Map",
     navAbout: "About",
     searchLabel: "Search cafes",
@@ -169,7 +164,7 @@ const I18N = {
     mobileSearchHint: "Tap the search icon above to search by name",
     addCafeBtn: "+ Suggest a Cafe",
     addCafeBtnLocal: "+ Note a Cafe",
-    heroKicker: "Pattani Heritage Cafe Guide",
+    heroKicker: "Pattani Malay Heritage Cafe Guide",
     heroTitleSub: "Pattani Cafe Travel Guide",
     heroSubtitle: "Discover Pattani's cafes and teahouses by street, seating size, and style.",
     searchBtn: "Search",
@@ -185,8 +180,6 @@ const I18N = {
     chipPower: "Power Outlets",
     chipWifi: "Wi-Fi",
     chipParking: "Parking",
-    routesHeading: "3 Curated Cafe Walking Routes",
-    routesSub: "Pick a heritage neighborhood to filter cafes along the walk.",
     openMapBtn: "Open Pattani Map",
     spotlightHeading: "Featured Cafe Spotlight",
     spotlightSub: "Our top editorial highlight in Mueang Pattani.",
@@ -286,7 +279,6 @@ const I18N = {
     ariaMobileNav: "Mobile navigation",
     ariaSwitchLang: "Switch language",
     ariaQuickFilters: "Quick filters",
-    ariaClearRoute: "Clear route",
     ariaSort: "Sort cafes",
     ariaClose: "Close",
     ariaFavAdd: name => `Save ${name} to favorites`,
@@ -322,7 +314,7 @@ const PAGE_SIZE = 12;
 const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 const WEEKDAY_MAP = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
-let DATA = { meta: {}, routes: [], story: {}, cafes: [] };
+let DATA = { meta: {}, story: {}, cafes: [] };
 let dataLoadFailed = false;
 let pushedModalHistory = false;
 
@@ -333,7 +325,6 @@ const state = {
   size: "",
   category: "",
   chips: new Set(),       // เลือกได้หลายชิปพร้อมกันแบบ AND
-  routeId: "",
   favOnly: false,
   openOnly: false,
   sort: "featured",
@@ -538,7 +529,7 @@ async function loadData() {
       DATA = window.COFFEE_IN_TANI_DATA;
     } else {
       dataLoadFailed = true;
-      DATA = { meta: {}, routes: [], story: {}, cafes: [] };
+      DATA = { meta: {}, story: {}, cafes: [] };
     }
   }
 }
@@ -645,32 +636,6 @@ function renderChips() {
   document.getElementById("mobileChips").innerHTML = html;
 }
 
-function renderRoutes() {
-  const grid = document.getElementById("routesGrid");
-  grid.innerHTML = DATA.routes.map(route => {
-    const count = DATA.cafes.filter(c => c.road === route.filterRoad).length;
-    const title = state.lang === "en" ? route.titleEn : route.titleTh;
-    const dur = state.lang === "en" ? route.durationEn : route.durationTh;
-    const sub = state.lang === "en" ? route.subtitleEn : route.subtitleTh;
-    const selected = state.routeId === route.id ? " is-selected" : "";
-    return `<article class="route-card${selected}">
-      <div class="route-media">
-        <img src="${esc(route.image)}" alt="${esc(title)}" loading="lazy" onerror="handleCafeImgError(this)">
-        <span class="route-num">${esc(route.number)}</span>
-      </div>
-      <div class="route-body">
-        <h3 class="route-title">
-          <button class="route-trigger" type="button" data-route="${esc(route.id)}" aria-pressed="${state.routeId === route.id}">
-            ${esc(route.number)} | ${esc(title)}
-          </button>
-        </h3>
-        <p class="route-meta">${esc(dur)} · ${count} ${esc(t("cafeUnit"))}</p>
-        <p class="route-desc">${esc(sub)}</p>
-      </div>
-    </article>`;
-  }).join("");
-}
-
 function getSpotlightCafe() {
   return DATA.cafes.find(c => c.spotlight) || DATA.cafes[0] || null;
 }
@@ -720,7 +685,7 @@ function renderSpotlight() {
 }
 
 function hasActiveFilters() {
-  return Boolean(state.q || state.road || state.size || state.category || state.chips.size > 0 || state.favOnly || state.openOnly || state.routeId);
+  return Boolean(state.q || state.road || state.size || state.category || state.chips.size > 0 || state.favOnly || state.openOnly);
 }
 
 function matchesCafe(c, { ignoreOpen = false, favIds, spotlight, filtering, tokens }) {
@@ -795,17 +760,6 @@ function renderCafeGrid() {
   summaryEl.innerHTML = state.lang === "en"
     ? `Showing <strong>${visible.length}</strong> of <strong>${list.length}</strong> ${t("shopUnit")}`
     : `แสดง <strong>${visible.length}</strong> จาก <strong>${list.length}</strong> ${t("shopUnit")}`;
-
-  const activeRoutePill = document.getElementById("activeRoutePill");
-  if (state.routeId) {
-    const r = DATA.routes.find(x => x.id === state.routeId);
-    if (r) {
-      activeRoutePill.hidden = false;
-      document.getElementById("activeRouteName").textContent = `${r.number} · ${state.lang === "en" ? r.titleEn : r.titleTh}`;
-    }
-  } else {
-    activeRoutePill.hidden = true;
-  }
 
   document.getElementById("resetFiltersBtn").hidden = !hasActiveFilters();
 
@@ -1306,7 +1260,7 @@ function setupScrollSpy() {
   if (window.scrollY < 80) setActiveNav("top");
 
   if (!("IntersectionObserver" in window)) return;
-  const sections = ["hero", "routes", "cafes", "about"]
+  const sections = ["hero", "cafes", "about"]
     .map(id => document.getElementById(id))
     .filter(Boolean);
 
@@ -1346,7 +1300,7 @@ function applyLanguage() {
   });
 
   // ซ่อนส่วนที่ต้องอาศัยข้อมูลร้านหากโหลดข้อมูลล้มเหลว เพื่อไม่ให้เห็นกรอบว่างหรือตัวเลข 0/0/0
-  ["routes", "spotlight", "stories"].forEach(id => {
+  ["spotlight", "stories"].forEach(id => {
     const sec = document.getElementById(id);
     if (sec) sec.hidden = dataLoadFailed;
   });
@@ -1354,7 +1308,6 @@ function applyLanguage() {
   renderFilterOptions();
   renderChips();
   if (!dataLoadFailed) {
-    renderRoutes();
     renderSpotlight();
     renderStoryAndStats();
   }
@@ -1446,27 +1399,6 @@ function bindEvents() {
       drafts.splice(Number(delDraft.dataset.deleteDraft), 1);
       writeStorage(STORAGE_KEYS.drafts, drafts);
       renderDrafts();
-      return;
-    }
-
-    // คลิกการ์ดเส้นทาง 3 เส้นทาง -> กรองและเลื่อนไปที่รายการร้าน
-    const routeBtn = e.target.closest("[data-route]");
-    if (routeBtn) {
-      const route = DATA.routes.find(r => r.id === routeBtn.dataset.route);
-      if (route) {
-        if (state.routeId === route.id) {
-          state.routeId = "";
-          state.road = "";
-        } else {
-          state.routeId = route.id;
-          state.road = route.filterRoad;
-        }
-        state.shown = PAGE_SIZE;
-        document.getElementById("filterRoad").value = state.road;
-        renderRoutes();
-        renderCafeGrid();
-        document.getElementById("cafes").scrollIntoView({ behavior: "smooth" });
-      }
       return;
     }
 
@@ -1586,9 +1518,7 @@ function bindEvents() {
   // Dropdown filters
   document.getElementById("filterRoad").addEventListener("change", e => {
     state.road = e.target.value;
-    state.routeId = "";
     state.shown = PAGE_SIZE;
-    renderRoutes();
     renderCafeGrid();
   });
   document.getElementById("filterSize").addEventListener("change", e => {
@@ -1617,13 +1547,6 @@ function bindEvents() {
     state.openOnly = !state.openOnly;
     state.shown = PAGE_SIZE;
     e.currentTarget.setAttribute("aria-pressed", String(state.openOnly));
-    renderCafeGrid();
-  });
-  document.getElementById("clearRouteBtn").addEventListener("click", () => {
-    state.routeId = "";
-    state.road = "";
-    document.getElementById("filterRoad").value = "";
-    renderRoutes();
     renderCafeGrid();
   });
   document.getElementById("loadMoreBtn").addEventListener("click", () => {
@@ -1717,7 +1640,6 @@ function resetAllFilters() {
   state.size = "";
   state.category = "";
   state.chips.clear();
-  state.routeId = "";
   state.favOnly = false;
   state.openOnly = false;
   state.shown = PAGE_SIZE;
@@ -1732,7 +1654,6 @@ function resetAllFilters() {
   document.getElementById("openNowBtn").setAttribute("aria-pressed", "false");
 
   renderChips();
-  renderRoutes();
   renderCafeGrid();
 }
 
@@ -1746,7 +1667,7 @@ function handleInitialParams() {
   syncRouteWithHash();
 
   // หากเข้าลิงก์พร้อม anchor เช่น index.html#about หรือ index.html#cafes ให้เลื่อนซ้ำหลัง JS เรนเดอร์เสร็จ
-  if (/^#(routes|spotlight|cafes|stories|about)$/.test(location.hash)) {
+  if (/^#(spotlight|cafes|stories|about)$/.test(location.hash)) {
     const scrollToHash = () => {
       const target = document.querySelector(location.hash);
       if (target && !target.hidden) target.scrollIntoView({ behavior: "instant" });
@@ -1760,7 +1681,7 @@ function handleInitialParams() {
 
 /* ---------- 14) Reveal ตอนเลื่อนถึงแต่ละ section ---------- */
 function setupReveal() {
-  const targets = document.querySelectorAll("#routes .wrap, #spotlight .wrap, #cafes .section-head, #stories .wrap, #about .wrap");
+  const targets = document.querySelectorAll("#spotlight .wrap, #cafes .section-head, #stories .wrap, #about .wrap");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let pending = [];
   targets.forEach(el => {

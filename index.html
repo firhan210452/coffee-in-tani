@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coffee in Tani | คอฟฟี่อินตานี — คู่มือเที่ยวคาเฟ่เมืองปัตตานี</title>
-  <meta name="description" content="คู่มือแนะนำคาเฟ่และร้านกาแฟในเมืองปัตตานี ค้นหาและกรองตามถนน ขนาดร้าน ประเภท ฮาลาล พร้อมเส้นทางเดินเที่ยวและแผนที่นำทาง">
+  <meta name="description" content="คู่มือแนะนำคาเฟ่และร้านกาแฟในเมืองปัตตานี ค้นหาและกรองตามถนน ขนาดร้าน ประเภท ฮาลาล พร้อมเวลาเปิด-ปิดและแผนที่นำทาง">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="th_TH">
   <meta property="og:url" content="https://firhan210452.github.io/coffee-in-tani/">
   <meta property="og:title" content="Coffee in Tani | คอฟฟี่อินตานี — คู่มือเที่ยวคาเฟ่เมืองปัตตานี">
-  <meta property="og:description" content="ค้นพบคาเฟ่และร้านกาแฟในเมืองปัตตานี พร้อม 3 เส้นทางเดินเที่ยว เวลาเปิด-ปิด และแผนที่นำทาง">
+  <meta property="og:description" content="ค้นพบคาเฟ่และร้านกาแฟในเมืองปัตตานี คัดสรรตามย่าน เวลาเปิด-ปิด และแผนที่นำทาง">
   <meta property="og:image" content="https://firhan210452.github.io/coffee-in-tani/assets/hero-mosque.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,6 @@
       <nav class="nav-links" aria-label="เมนูหลัก" data-i18n-aria="ariaMainNav">
         <a href="#top" class="is-active" data-nav="top" data-i18n="navHome">หน้าแรก</a>
         <a href="#cafes" data-nav="cafes" data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
-        <a href="#routes" data-nav="routes" data-i18n="navRoutes">เส้นทางแนะนำ</a>
         <a href="#map" id="navMapLink" data-nav="map" data-i18n="navMap">แผนที่</a>
         <a href="#about" data-nav="about" data-i18n="navAbout">เกี่ยวกับเรา</a>
       </nav>
@@ -79,7 +78,6 @@
       <nav class="mobile-drawer-links" aria-label="เมนูมือถือ" data-i18n-aria="ariaMobileNav">
         <a href="#top" class="is-active" data-nav="top" data-close-drawer data-i18n="navHome">หน้าแรก</a>
         <a href="#cafes" data-nav="cafes" data-close-drawer data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
-        <a href="#routes" data-nav="routes" data-close-drawer data-i18n="navRoutes">เส้นทางแนะนำ</a>
         <a href="#map" data-nav="map" data-open-map data-close-drawer data-i18n="navMap">แผนที่</a>
         <a href="#about" data-nav="about" data-close-drawer data-i18n="navAbout">เกี่ยวกับเรา</a>
       </nav>
@@ -100,7 +98,8 @@
         <div class="hero-panel">
           <p class="hero-kicker">
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
-            <span data-i18n="heroKicker">ดินแดนคาเฟ่วัฒนธรรมปัตตานี</span>
+            <span data-i18n="heroKicker">เสน่ห์คาเฟ่และวัฒนธรรมมลายูตานี</span>
+            <span class="hero-jawi" lang="ms-Arab" dir="rtl">کوففي اين تاني</span>
           </p>
           <h1 class="hero-title" id="heroHeading">
             Coffee in Tani
@@ -138,24 +137,10 @@
     <!-- Mobile Horizontal Scrollable Filter Chips -->
     <div class="mobile-chips-rail" id="mobileChips" role="group" aria-label="ตัวกรองด่วน" data-i18n-aria="ariaQuickFilters"></div>
 
-    <!-- ===== 1) 3 เส้นทางเดินเที่ยวคาเฟ่ ===== -->
-    <section class="section" id="routes" aria-labelledby="routesHeading">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2 id="routesHeading" data-i18n="routesHeading">3 เส้นทางเดินเที่ยวคาเฟ่</h2>
-            <p class="section-sub" data-i18n="routesSub">เลือกย่านที่อยากเดินชิล แล้วดูรายชื่อคาเฟ่ตลอดเส้นทาง</p>
-          </div>
-          <button class="btn btn-outline btn-sm" type="button" data-open-map data-i18n="openMapBtn">เปิดแผนที่เมืองปัตตานี</button>
-        </div>
-        <div class="routes-grid" id="routesGrid"></div>
-      </div>
-    </section>
-
-    <!-- ===== 2) คาเฟ่แนะนำอันดับหนึ่ง (Spotlight) ===== -->
+    <!-- ===== 1) คาเฟ่แนะนำอันดับหนึ่ง (Spotlight) ===== -->
     <section class="section section-tinted" id="spotlight" aria-labelledby="spotlightHeading">
       <div class="wrap">
-        <div class="section-divider" aria-hidden="true"></div>
+        <div class="malay-divider" aria-hidden="true"></div>
         <div class="section-head">
           <div>
             <h2 id="spotlightHeading" data-i18n="spotlightHeading">คาเฟ่แนะนำอันดับหนึ่ง</h2>
@@ -166,7 +151,7 @@
       </div>
     </section>
 
-    <!-- ===== 3) คาเฟ่น่าค้นหาในเมืองปัตตานี (Filterable Directory) ===== -->
+    <!-- ===== 2) คาเฟ่น่าค้นหาในเมืองปัตตานี (Filterable Directory) ===== -->
     <section class="section" id="cafes" aria-labelledby="cafesHeading">
       <div class="wrap">
         <div class="section-head">
@@ -174,15 +159,12 @@
             <h2 id="cafesHeading" data-i18n="cafesHeading">คาเฟ่น่าค้นหาในเมืองปัตตานี</h2>
             <p class="section-sub" data-i18n="cafesSub">รวบรวมข้อมูลร้านจริงในอำเภอเมืองปัตตานี กดดูรายละเอียดหรือเปิดนำทางได้ทันที</p>
           </div>
+          <button class="btn btn-outline btn-sm" type="button" data-open-map data-i18n="openMapBtn">เปิดแผนที่เมืองปัตตานี</button>
         </div>
 
         <div class="directory-toolbar">
           <div class="toolbar-left">
             <span id="resultSummary" aria-live="polite"></span>
-            <span class="active-route-pill" id="activeRoutePill" hidden>
-              <span id="activeRouteName"></span>
-              <button type="button" id="clearRouteBtn" aria-label="ล้างเส้นทาง" data-i18n-aria="ariaClearRoute">×</button>
-            </span>
           </div>
           <div class="toolbar-right">
             <button class="chip" type="button" id="favOnlyBtn" aria-pressed="false">
@@ -204,10 +186,10 @@
       </div>
     </section>
 
-    <!-- ===== 4) เรื่องเล่าจากคนปัตตานี & ตัวเลขของเมือง ===== -->
+    <!-- ===== 3) เรื่องเล่าจากคนปัตตานี & ตัวเลขของเมือง ===== -->
     <section class="section section-tinted" id="stories" aria-labelledby="storiesHeading">
       <div class="wrap">
-        <div class="section-divider" aria-hidden="true"></div>
+        <div class="malay-divider" aria-hidden="true"></div>
         <div class="section-head">
           <div>
             <h2 id="storiesHeading" data-i18n="storiesHeading">เรื่องเล่าจากคนปัตตานีและตัวเลขของเมือง</h2>
@@ -254,12 +236,12 @@
         <div class="footer-col">
           <h3 data-i18n="footerCol2">เมนูลัด</h3>
           <ul class="footer-list">
-            <li><a href="#routes" data-i18n="navRoutes">เส้นทางแนะนำ</a></li>
             <li><a href="#cafes" data-i18n="navCafes">คาเฟ่ทั้งหมด</a></li>
             <li><button type="button" data-open-map data-i18n="navMap">แผนที่</button></li>
           </ul>
         </div>
         <div class="footer-col">
+          <p class="footer-jawi" lang="ms-Arab" dir="rtl" aria-hidden="true">کوففي اين تاني</p>
           <h3 id="footerSchool">วิทยาลัยเทคโนโลยีอาซิซสถานพณิชยการ</h3>
           <p id="footerDept" class="footer-dept"></p>
           <p id="footerAuthors" class="footer-authors"></p>

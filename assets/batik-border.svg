@@ -1,26 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="14" viewBox="0 0 80 14">
-  <!-- ลายเรขาคณิตปาเต๊ะและช่องลมตึกแถวชิโน-โปรตุกีส (Pattani Heritage Strip) -->
-  <rect width="80" height="14" fill="#FBF5EC"/>
-  <line x1="0" y1="1.5" x2="80" y2="1.5" stroke="#C8843F" stroke-width="0.9" opacity="0.65"/>
-  <line x1="0" y1="12.5" x2="80" y2="12.5" stroke="#C8843F" stroke-width="0.9" opacity="0.65"/>
-  <!-- ดอกพิกุล / ลายข้าวหลามตัดปาเต๊ะ -->
-  <g fill="none" stroke="#A94F28" stroke-width="1">
-    <path d="M0 7 L10 2.5 L20 7 L10 11.5 Z"/>
-    <path d="M20 7 L30 2.5 L40 7 L30 11.5 Z"/>
-    <path d="M40 7 L50 2.5 L60 7 L50 11.5 Z"/>
-    <path d="M60 7 L70 2.5 L80 7 L70 11.5 Z"/>
-  </g>
-  <g fill="#C8843F">
-    <circle cx="10" cy="7" r="1.7"/>
-    <circle cx="30" cy="7" r="1.7"/>
-    <circle cx="50" cy="7" r="1.7"/>
-    <circle cx="70" cy="7" r="1.7"/>
-  </g>
-  <g fill="#3B2418" opacity="0.65">
-    <circle cx="20" cy="7" r="1.1"/>
-    <circle cx="40" cy="7" r="1.1"/>
-    <circle cx="60" cy="7" r="1.1"/>
-    <circle cx="0" cy="7" r="1.1"/>
-    <circle cx="80" cy="7" r="1.1"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="20" viewBox="0 0 120 20">
+  <!-- Pattani-Malay Songket Pucuk Rebung & Geometric Diamond Floret Border (Seamless 120x20) -->
+  <defs>
+    <!-- Single 40x20 seamless bay motif -->
+    <g id="bay">
+      <!-- Central Malay diamond floret (cx=20, cy=10) -->
+      <polygon points="8,10 20,3.4 32,10 20,16.6" fill="#1B4D3E" stroke="#C8963E" stroke-width="0.85" stroke-linejoin="miter"/>
+      <polygon points="13.2,10 20,6.2 26.8,10 20,13.8" fill="#A94F28" stroke="#C8963E" stroke-width="0.6"/>
+      <!-- 4-point gold bunga cross inside floret -->
+      <polygon points="20,7.2 21.1,9.1 23.2,10 21.1,10.9 20,12.8 18.9,10.9 16.8,10 18.9,9.1" fill="#C8963E"/>
+      <rect x="19.2" y="9.2" width="1.6" height="1.6" transform="rotate(45 20 10)" fill="#2E1B12"/>
+
+      <!-- Micro gold songket beads flanking central diamond -->
+      <polygon points="10.2,5.3 11.4,4.5 12.6,5.3 11.4,6.1" fill="#C8963E"/>
+      <polygon points="27.4,5.3 28.6,4.5 29.8,5.3 28.6,6.1" fill="#C8963E"/>
+      <polygon points="10.2,14.7 11.4,13.9 12.6,14.7 11.4,15.5" fill="#C8963E"/>
+      <polygon points="27.4,14.7 28.6,13.9 29.8,14.7 28.6,15.5" fill="#C8963E"/>
+
+      <!-- Horizontal terracotta Pucuk Rebung side tips pointing toward seam -->
+      <polygon points="7.2,10 4.5,8.4 4.5,11.6" fill="#A94F28"/>
+      <polygon points="32.8,10 35.5,8.4 35.5,11.6" fill="#A94F28"/>
+    </g>
+
+    <!-- Seam-straddling vertical Pucuk Rebung (bamboo shoot triangles) centered at x=0 -->
+    <g id="pucuk-seam">
+      <!-- Top bamboo shoot pointing down -->
+      <polygon points="-7.6,3 7.6,3 0,9.2" fill="#1B4D3E" stroke="#C8963E" stroke-width="0.75" stroke-linejoin="miter"/>
+      <polygon points="-3.8,3 3.8,3 0,6.6" fill="#A94F28"/>
+      <!-- Bottom bamboo shoot pointing up -->
+      <polygon points="-7.6,17 7.6,17 0,10.8" fill="#1B4D3E" stroke="#C8963E" stroke-width="0.75" stroke-linejoin="miter"/>
+      <polygon points="-3.8,17 3.8,17 0,13.4" fill="#A94F28"/>
+      <!-- Gold woven center diamond at seam -->
+      <polygon points="0,8.2 2.4,10 0,11.8 -2.4,10" fill="#C8963E"/>
+    </g>
+  </defs>
+
+  <!-- Deep espresso woven base band -->
+  <rect width="120" height="20" fill="#2E1B12"/>
+
+  <!-- Repeating 3 bays (x=0, 40, 80) -->
+  <use href="#bay" x="0" y="0"/>
+  <use href="#bay" x="40" y="0"/>
+  <use href="#bay" x="80" y="0"/>
+
+  <!-- Seam-straddling Pucuk Rebung at x=0, 40, 80, 120 for seamless horizontal tiling -->
+  <use href="#pucuk-seam" x="0" y="0"/>
+  <use href="#pucuk-seam" x="40" y="0"/>
+  <use href="#pucuk-seam" x="80" y="0"/>
+  <use href="#pucuk-seam" x="120" y="0"/>
+
+  <!-- Antique gold selvedge rails -->
+  <line x1="0" y1="1.1" x2="120" y2="1.1" stroke="#C8963E" stroke-width="1.2"/>
+  <line x1="0" y1="2.8" x2="120" y2="2.8" stroke="#C8963E" stroke-width="0.45" opacity="0.7"/>
+  <line x1="0" y1="17.2" x2="120" y2="17.2" stroke="#C8963E" stroke-width="0.45" opacity="0.7"/>
+  <line x1="0" y1="18.9" x2="120" y2="18.9" stroke="#C8963E" stroke-width="1.2"/>
 </svg>
