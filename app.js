@@ -1460,6 +1460,18 @@ function applyLanguage() {
 /* ---------- 13) ผูก Event ทั้งหมด ---------- */
 function bindEvents() {
   document.addEventListener("click", e => {
+    const topLink = e.target.closest('a[href="#top"]');
+    if (topLink) {
+      e.preventDefault();
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+      if (location.hash) {
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
+      }
+      if (topLink.hasAttribute("data-close-drawer")) toggleMobileDrawer(false);
+      return;
+    }
+
     const langBtn = e.target.closest("[data-lang]");
     if (langBtn) {
       state.lang = langBtn.dataset.lang === "en" ? "en" : "th";

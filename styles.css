@@ -59,7 +59,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 html:has(dialog[open]) { overflow: hidden; }
-section[id], #top { scroll-margin-top: calc(var(--header-h) + 12px); }
+section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+#top { scroll-margin-top: 0; }
 
 body {
   margin: 0;
