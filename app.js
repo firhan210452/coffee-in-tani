@@ -29,6 +29,17 @@ const I18N = {
     heroKicker: "เสน่ห์คาเฟ่และวัฒนธรรมมลายูตานี",
     heroTitleSub: "คอฟฟี่อินตานี",
     heroSubtitle: "ค้นพบคาเฟ่และร้านกาแฟในเมืองปัตตานี ตามขนาด ถนน และประเภทร้าน",
+    livePill: n => `ตอนนี้เปิดอยู่ ${n} ร้าน`,
+    startHereHeading: "เริ่มจากตรงไหนดี",
+    startHereSub: "เลือกสไตล์ที่กำลังมองหา ระบบจะคัดร้านที่ใช่ให้ทันที",
+    startWorkTitle: "นั่งทำงานทั้งวัน",
+    startWorkSub: "มีปลั๊กไฟและ Wi-Fi",
+    startHalalTitle: "ฮาลาลทั้งร้าน",
+    startHalalSub: "ยืนยันจากการสำรวจ",
+    startSlowbarTitle: "สโลว์บาร์",
+    startSlowbarSub: "กาแฟดริปและสเปเชียลตี้",
+    startOpenTitle: "เปิดอยู่ตอนนี้",
+    startOpenSub: "พร้อมแวะได้ทันที",
     searchBtn: "ค้นหา",
     allRoadsOpt: "ถนน/ซอย",
     allSizesOpt: "ขนาดร้าน S/M/L",
@@ -167,6 +178,17 @@ const I18N = {
     heroKicker: "Pattani Malay Heritage Cafe Guide",
     heroTitleSub: "Pattani Cafe Travel Guide",
     heroSubtitle: "Discover Pattani's cafes and teahouses by street, seating size, and style.",
+    livePill: n => `${n} cafes open right now`,
+    startHereHeading: "Where to Start",
+    startHereSub: "Pick the vibe you're after to filter cafes instantly.",
+    startWorkTitle: "Work All Day",
+    startWorkSub: "Power outlets & Wi-Fi",
+    startHalalTitle: "Verified Halal",
+    startHalalSub: "Survey-verified spots",
+    startSlowbarTitle: "Slow Bar",
+    startSlowbarSub: "Pour-over & specialty",
+    startOpenTitle: "Open Now",
+    startOpenSub: "Ready to visit right now",
     searchBtn: "Search",
     allRoadsOpt: "All Streets",
     allSizesOpt: "Size S/M/L",
@@ -768,6 +790,7 @@ function renderCafeGrid() {
   const grid = document.getElementById("cafeGrid");
   const summaryEl = document.getElementById("resultSummary");
   const loadMoreBtn = document.getElementById("loadMoreBtn");
+  grid.setAttribute("aria-busy", "false");
 
   if (dataLoadFailed) {
     summaryEl.textContent = "";
@@ -860,6 +883,7 @@ function renderCafeGrid() {
   loadMoreBtn.hidden = list.length <= state.shown;
 }
 
+let statsCounted = false;
 function renderStoryAndStats() {
   const s = DATA.story || {};
   const totalCafes = DATA.cafes.length;
@@ -879,15 +903,15 @@ function renderStoryAndStats() {
     <div class="story-content">
       <div class="stats-grid">
         <div class="stat-box">
-          <span class="stat-num">${totalCafes}</span>
+          <span class="stat-num" data-count="${totalCafes}">${totalCafes}</span>
           <span class="stat-label">${esc(t("statCafes"))}</span>
         </div>
         <div class="stat-box">
-          <span class="stat-num">${totalRoads}</span>
+          <span class="stat-num" data-count="${totalRoads}">${totalRoads}</span>
           <span class="stat-label">${esc(t("statRoads"))}</span>
         </div>
         <div class="stat-box">
-          <span class="stat-num">${totalHalal}</span>
+          <span class="stat-num" data-count="${totalHalal}">${totalHalal}</span>
           <span class="stat-label">${esc(t("statHalal"))}</span>
         </div>
       </div>
@@ -897,6 +921,74 @@ function renderStoryAndStats() {
       </blockquote>
       <p class="story-note">${esc(note)}</p>
     </div>`;
+}
+
+function setupStatsCountUp() {
+  if (statsCounted || dataLoadFailed) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    statsCounted = true;
+    return;
+  }
+  const section = document.getElementById("stories");
+  if (!section) return;
+
+  function runCountUp() {
+    if (statsCounted) return;
+    statsCounted = true;
+    const els = section.querySelectorAll(".stat-num[data-count]");
+    const duration = 1000;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const ease = 1 - Math.pow(1 - p, 3);
+      els.forEach(el => {
+        const target = Number(el.dataset.count) || 0;
+        el.textContent = String(p >= 1 ? target : Math.round(target * ease));
+      });
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(en => en.isIntersecting)) {
+        io.disconnect();
+        runCountUp();
+      }
+    }, { threshold: 0.25 });
+    io.observe(section);
+  } else {
+    runCountUp();
+  }
+}
+
+function updateLivePill() {
+  const pill = document.getElementById("livePill");
+  const textEl = document.getElementById("livePillText");
+  if (!pill || !textEl) return;
+  if (dataLoadFailed || !DATA.cafes.length) {
+    pill.hidden = true;
+    return;
+  }
+  const openCount = DATA.cafes.filter(c => openStatus(c).open).length;
+  if (openCount <= 0) {
+    pill.hidden = true;
+    return;
+  }
+  textEl.textContent = t("livePill")(openCount);
+  pill.hidden = false;
+}
+
+function syncStartCards() {
+  const active =
+    state.openOnly && state.chips.size === 0 ? "open" :
+    !state.openOnly && state.chips.size === 2 && state.chips.has("power") && state.chips.has("wifi") ? "work" :
+    !state.openOnly && state.chips.size === 1 && state.chips.has("halal") ? "halal" :
+    !state.openOnly && state.chips.size === 1 && state.chips.has("slowbar") ? "slowbar" : "";
+  document.querySelectorAll("[data-start]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.start === active));
+  });
 }
 
 function renderAboutAndFooter() {
@@ -1341,7 +1433,7 @@ function applyLanguage() {
   });
 
   // ซ่อนส่วนที่ต้องอาศัยข้อมูลร้านหากโหลดข้อมูลล้มเหลว เพื่อไม่ให้เห็นกรอบว่างหรือตัวเลข 0/0/0
-  ["spotlight", "stories"].forEach(id => {
+  ["startHere", "spotlight", "stories"].forEach(id => {
     const sec = document.getElementById(id);
     if (sec) sec.hidden = dataLoadFailed;
   });
@@ -1355,6 +1447,8 @@ function applyLanguage() {
   renderCafeGrid();
   renderAboutAndFooter();
   syncSubmitChannelUI();
+  updateLivePill();
+  syncStartCards();
   updateFavCounts();
 
   // หากกำลังเปิด Detail Modal อยู่ อัปเดตภาษาข้างในทันที
@@ -1460,12 +1554,39 @@ function bindEvents() {
       }
       state.shown = PAGE_SIZE;
       renderChips();
+      syncStartCards();
       renderCafeGrid();
       const count = getFilteredCafes().length;
       showToast(t("toastFilterCount")(count), {
         label: t("toastViewCafes")(count),
         onClick: () => document.getElementById("cafes").scrollIntoView({ behavior: "smooth" })
       });
+      return;
+    }
+
+    // ป้าย "ตอนนี้เปิดอยู่ N ร้าน" ใน Hero
+    if (e.target.closest("#livePill")) {
+      if (!state.openOnly) document.getElementById("openNowBtn").click();
+      document.getElementById("cafes").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    // การ์ด "เริ่มจากตรงไหนดี" 4 ใบ: ล้างชิป/openOnly เดิมแล้วตั้งเฉพาะเงื่อนไขของการ์ดนั้น
+    const startBtn = e.target.closest("[data-start]");
+    if (startBtn) {
+      const mode = startBtn.dataset.start;
+      state.chips.clear();
+      state.openOnly = false;
+      if (mode === "work") { state.chips.add("power"); state.chips.add("wifi"); }
+      else if (mode === "halal") { state.chips.add("halal"); }
+      else if (mode === "slowbar") { state.chips.add("slowbar"); }
+      else if (mode === "open") { state.openOnly = true; }
+      state.shown = PAGE_SIZE;
+      document.getElementById("openNowBtn").setAttribute("aria-pressed", String(state.openOnly));
+      renderChips();
+      syncStartCards();
+      renderCafeGrid();
+      document.getElementById("cafes").scrollIntoView({ behavior: "smooth" });
       return;
     }
 
@@ -1592,6 +1713,7 @@ function bindEvents() {
     state.openOnly = !state.openOnly;
     state.shown = PAGE_SIZE;
     e.currentTarget.setAttribute("aria-pressed", String(state.openOnly));
+    syncStartCards();
     renderCafeGrid();
   });
   document.getElementById("loadMoreBtn").addEventListener("click", () => {
@@ -1699,6 +1821,7 @@ function resetAllFilters() {
   document.getElementById("openNowBtn").setAttribute("aria-pressed", "false");
 
   renderChips();
+  syncStartCards();
   renderCafeGrid();
 }
 
@@ -1726,12 +1849,12 @@ function handleInitialParams() {
 
 /* ---------- 14) Reveal ตอนเลื่อนถึงแต่ละ section ---------- */
 function setupReveal() {
-  const targets = document.querySelectorAll("#spotlight .wrap, #cafes .section-head, #stories .wrap, #about .wrap");
+  const targets = document.querySelectorAll("#startHere .wrap, #spotlight .wrap, #cafes .section-head, #stories .wrap, #about .wrap");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let pending = [];
   targets.forEach(el => {
-    // ไม่ซ่อนส่วนที่อยู่ในจออยู่แล้วหรืออยู่เหนือจอ (เช่น เข้าจากลิงก์ #about)
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    // ไม่ซ่อนส่วนที่อยู่ในจอหรือกำลังโผล่ขอบล่าง (เช่น เข้าจากลิงก์ #about หรือ #startHere ใต้ hero)
+    if (el.getBoundingClientRect().top < window.innerHeight + 80) return;
     el.classList.add("reveal");
     pending.push(el);
   });
@@ -1761,18 +1884,23 @@ function setupReveal() {
 }
 
 let eventsBound = false;
+let livePillTimer = null;
 async function init() {
   await loadData();
   if (!eventsBound) {
     bindEvents();
     setupScrollSpy();
+    livePillTimer = setInterval(updateLivePill, 60000);
     eventsBound = true;
   }
   applyLanguage();
   handleInitialParams();
   if (!init.revealDone) {
     init.revealDone = true;
-    requestAnimationFrame(() => requestAnimationFrame(setupReveal));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      setupReveal();
+      setupStatsCountUp();
+    }));
   }
 }
 

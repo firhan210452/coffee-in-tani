@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coffee in Tani | คอฟฟี่อินตานี — คู่มือเที่ยวคาเฟ่เมืองปัตตานี</title>
   <meta name="description" content="คู่มือแนะนำคาเฟ่และร้านกาแฟในเมืองปัตตานี ค้นหาและกรองตามถนน ขนาดร้าน ประเภท ฮาลาล พร้อมเวลาเปิด-ปิดและแผนที่นำทาง">
+  <meta name="theme-color" content="#1B4D3E">
+  <link rel="preload" as="image" href="assets/hero-mosque.jpg" fetchpriority="high">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="th_TH">
   <meta property="og:url" content="https://firhan210452.github.io/coffee-in-tani/">
   <meta property="og:title" content="Coffee in Tani | คอฟฟี่อินตานี — คู่มือเที่ยวคาเฟ่เมืองปัตตานี">
   <meta property="og:description" content="ค้นพบคาเฟ่และร้านกาแฟในเมืองปัตตานี คัดสรรตามย่าน เวลาเปิด-ปิด และแผนที่นำทาง">
-  <meta property="og:image" content="https://firhan210452.github.io/coffee-in-tani/assets/hero-mosque.jpg">
+  <meta property="og:image" content="https://firhan210452.github.io/coffee-in-tani/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Coffee in Tani — คู่มือเที่ยวคาเฟ่เมืองปัตตานีและมัสยิดกลางปัตตานี">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +112,10 @@
             <span class="hero-title-sub" data-i18n="heroTitleSub">คอฟฟี่อินตานี</span>
           </h1>
           <p class="hero-subtitle" data-i18n="heroSubtitle">ค้นพบคาเฟ่และร้านกาแฟในเมืองปัตตานี ตามขนาด ถนน และประเภทร้าน</p>
+          <button class="live-pill" id="livePill" type="button" hidden>
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="livePillText"></span>
+          </button>
 
           <form class="hero-search-form" id="heroFilterForm" role="search">
             <div class="hero-input-wrap">
@@ -136,6 +146,48 @@
 
     <!-- Mobile Horizontal Scrollable Filter Chips -->
     <div class="mobile-chips-rail" id="mobileChips" role="group" aria-label="ตัวกรองด่วน" data-i18n-aria="ariaQuickFilters"></div>
+
+    <!-- ===== เริ่มจากตรงไหนดี (Quick Intent Cards) ===== -->
+    <section class="section start-here-section" id="startHere" aria-labelledby="startHereHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="startHereHeading" data-i18n="startHereHeading">เริ่มจากตรงไหนดี</h2>
+            <p class="section-sub" data-i18n="startHereSub">เลือกสไตล์ที่กำลังมองหา ระบบจะคัดร้านที่ใช่ให้ทันที</p>
+          </div>
+        </div>
+        <div class="start-grid">
+          <button class="start-card" type="button" data-start="work" aria-pressed="false">
+            <span class="start-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="M9 10h6"/></svg>
+            </span>
+            <span class="start-title" data-i18n="startWorkTitle">นั่งทำงานทั้งวัน</span>
+            <span class="start-sub" data-i18n="startWorkSub">มีปลั๊กไฟและ Wi-Fi</span>
+          </button>
+          <button class="start-card" type="button" data-start="halal" aria-pressed="false">
+            <span class="start-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <span class="start-title" data-i18n="startHalalTitle">ฮาลาลทั้งร้าน</span>
+            <span class="start-sub" data-i18n="startHalalSub">ยืนยันจากการสำรวจ</span>
+          </button>
+          <button class="start-card" type="button" data-start="slowbar" aria-pressed="false">
+            <span class="start-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-5z"/><path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 6c0-1 .8-1.5.8-2.5M12 6c0-1 .8-1.5.8-2.5"/></svg>
+            </span>
+            <span class="start-title" data-i18n="startSlowbarTitle">สโลว์บาร์</span>
+            <span class="start-sub" data-i18n="startSlowbarSub">กาแฟดริปและสเปเชียลตี้</span>
+          </button>
+          <button class="start-card" type="button" data-start="open" aria-pressed="false">
+            <span class="start-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            </span>
+            <span class="start-title" data-i18n="startOpenTitle">เปิดอยู่ตอนนี้</span>
+            <span class="start-sub" data-i18n="startOpenSub">พร้อมแวะได้ทันที</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
     <!-- ===== 1) คาเฟ่แนะนำอันดับหนึ่ง (Spotlight) ===== -->
     <section class="section section-tinted" id="spotlight" aria-labelledby="spotlightHeading">
@@ -177,8 +229,13 @@
           </div>
         </div>
 
-        <div class="cafe-grid" id="cafeGrid">
-          <div class="loading-state" data-i18n="loadingText">กำลังโหลดข้อมูลร้านคาเฟ่...</div>
+        <div class="cafe-grid" id="cafeGrid" aria-busy="true">
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-head"></div><div class="sk-line w70"></div><div class="sk-line w50"></div><div class="sk-btns"><span></span><span></span></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-head"></div><div class="sk-line w70"></div><div class="sk-line w50"></div><div class="sk-btns"><span></span><span></span></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-head"></div><div class="sk-line w70"></div><div class="sk-line w50"></div><div class="sk-btns"><span></span><span></span></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-head"></div><div class="sk-line w70"></div><div class="sk-line w50"></div><div class="sk-btns"><span></span><span></span></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-head"></div><div class="sk-line w70"></div><div class="sk-line w50"></div><div class="sk-btns"><span></span><span></span></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="sk-head"></div><div class="sk-line w70"></div><div class="sk-line w50"></div><div class="sk-btns"><span></span><span></span></div></div>
         </div>
         <div class="load-more-wrap">
           <button class="btn btn-outline" type="button" id="loadMoreBtn" hidden data-i18n="loadMore">แสดงร้านเพิ่มเติม</button>
