@@ -798,6 +798,11 @@ dialog.modal::backdrop { background: rgba(18, 36, 29, .66); backdrop-filter: blu
 }
 .detail-thumb.is-active { border-color: var(--emerald); }
 .detail-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-credit {
+  margin-top: .45rem;
+  font-size: .82rem;
+  color: var(--espresso-2);
+}
 
 .detail-quick-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .detail-cols { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.25rem; }

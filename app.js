@@ -636,6 +636,33 @@ function renderChips() {
   document.getElementById("mobileChips").innerHTML = html;
 }
 
+function photoAlt(cafe, index = 0) {
+  const entry = Array.isArray(cafe.photoAlts) ? cafe.photoAlts[index] : null;
+  if (entry && typeof entry === "object") {
+    return entry[state.lang] || entry.th || entry.en || cafe.name;
+  }
+  if (typeof entry === "string" && entry) return entry;
+  return index > 0 ? `${cafe.name} ${index + 1}` : cafe.name;
+}
+
+function photoFocus(cafe, index = 0) {
+  if (Array.isArray(cafe.photoFocus) && cafe.photoFocus[index]) return cafe.photoFocus[index];
+  if (typeof cafe.photoFocus === "string" && cafe.photoFocus && index === 0) return cafe.photoFocus;
+  return "";
+}
+
+function photoFocusAttr(cafe, index = 0) {
+  const pos = photoFocus(cafe, index);
+  return pos ? ` style="object-position:${esc(pos)}"` : "";
+}
+
+function photoCreditText(cafe) {
+  const c = cafe.photoCredit;
+  if (!c) return "";
+  if (typeof c === "string") return c;
+  return c[state.lang] || c.th || c.en || "";
+}
+
 function getSpotlightCafe() {
   return DATA.cafes.find(c => c.spotlight) || DATA.cafes[0] || null;
 }
@@ -654,7 +681,7 @@ function renderSpotlight() {
   mount.innerHTML = `
     <article class="spotlight-card">
       <div class="spotlight-media">
-        ${photo ? `<img src="${esc(photo)}" alt="${esc(cafe.name)}" onerror="handleCafeImgError(this)">` : archPlaceholderHTML()}
+        ${photo ? `<img src="${esc(photo)}" alt="${esc(photoAlt(cafe, 0))}"${photoFocusAttr(cafe, 0)} onerror="handleCafeImgError(this)">` : archPlaceholderHTML()}
       </div>
       <div class="spotlight-body">
         <span class="spotlight-badge">★ ${esc(t("spotlightRank"))} · ${esc(areaBadge)}</span>
@@ -800,7 +827,7 @@ function renderCafeGrid() {
 
     const topBlock = hasPhoto
       ? `<div class="cafe-media">
-           <img src="${esc(c.photos[0])}" alt="${esc(c.name)}" loading="lazy" onerror="handleCafeImgError(this)">
+           <img src="${esc(c.photos[0])}" alt="${esc(photoAlt(c, 0))}"${photoFocusAttr(c, 0)} loading="lazy" onerror="handleCafeImgError(this)">
            <button class="fav-btn${isFav ? " is-fav" : ""}" type="button" data-fav="${esc(c.id)}" aria-pressed="${isFav}" aria-label="${esc(favLabel)}">${heartSVG()}</button>
          </div>`
       : `<div class="cafe-compact-head">
@@ -932,6 +959,18 @@ function renderAboutAndFooter() {
     phoneRow.hidden = true;
   }
 
+  // แสดง/ซ่อนข้อความจาวีจาก meta (ถ้าฟิลด์ว่างหรือไม่มีให้ซ่อนป้าย)
+  const heroJawiEl = document.getElementById("heroJawi");
+  if (heroJawiEl) {
+    heroJawiEl.textContent = m.heroJawi || "";
+    heroJawiEl.hidden = !m.heroJawi;
+  }
+  const footerJawiEl = document.getElementById("footerJawi");
+  if (footerJawiEl) {
+    footerJawiEl.textContent = m.footerJawi || "";
+    footerJawiEl.hidden = !m.footerJawi;
+  }
+
   document.getElementById("footerSchool").textContent = state.lang === "en" ? schoolEn : schoolTh;
   document.getElementById("footerDept").textContent = state.lang === "en" ? deptEn : deptTh;
   document.getElementById("footerAuthors").textContent = state.lang === "en" ? authorsEn : authorsTh;
@@ -978,11 +1017,13 @@ function openDetailModal(id, skipHistory = false) {
   const todayKey = DAY_KEYS[bangkokNow().day];
   const week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
+  const credit = photoCreditText(cafe);
   const galleryHTML = photos.length
-    ? `<div class="detail-gallery-main"><img id="detailMainImg" src="${esc(photos[0])}" alt="${esc(cafe.name)}" onerror="handleCafeImgError(this)"></div>
+    ? `<div class="detail-gallery-main"><img id="detailMainImg" src="${esc(photos[0])}" alt="${esc(photoAlt(cafe, 0))}"${photoFocusAttr(cafe, 0)} onerror="handleCafeImgError(this)"></div>
        ${photos.length > 1 ? `<div class="detail-thumbs">${photos.map((p, i) =>
-         `<button class="detail-thumb${i === 0 ? " is-active" : ""}" type="button" data-swap-img="${esc(p)}"><img src="${esc(p)}" alt="${esc(cafe.name)} ${i + 1}" loading="lazy" onerror="handleCafeImgError(this)"></button>`
-       ).join("")}</div>` : ""}`
+         `<button class="detail-thumb${i === 0 ? " is-active" : ""}" type="button" data-swap-img="${esc(p)}" data-swap-alt="${esc(photoAlt(cafe, i))}" data-swap-focus="${esc(photoFocus(cafe, i))}"><img src="${esc(p)}" alt="${esc(photoAlt(cafe, i))}"${photoFocusAttr(cafe, i)} loading="lazy" onerror="handleCafeImgError(this)"></button>`
+       ).join("")}</div>` : ""}
+       ${credit ? `<p class="gallery-credit">${esc(credit)}</p>` : ""}`
     : "";
 
   let hoursHTML = "";
@@ -1348,7 +1389,11 @@ function bindEvents() {
     const thumbBtn = e.target.closest("[data-swap-img]");
     if (thumbBtn) {
       const mainImg = document.getElementById("detailMainImg");
-      if (mainImg) mainImg.src = thumbBtn.dataset.swapImg;
+      if (mainImg) {
+        mainImg.src = thumbBtn.dataset.swapImg;
+        if (thumbBtn.dataset.swapAlt) mainImg.alt = thumbBtn.dataset.swapAlt;
+        mainImg.style.objectPosition = thumbBtn.dataset.swapFocus || "";
+      }
       document.querySelectorAll(".detail-thumb").forEach(b => b.classList.toggle("is-active", b === thumbBtn));
       return;
     }
