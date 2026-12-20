@@ -26,6 +26,7 @@ const I18N = {
     heroSearchPlaceholder: "ค้นหาชื่อร้าน ถนน เมนู หรือฮาลาล...",
     mobileSearchHint: "ค้นหาด้วยชื่อร้านหรือเมนู แตะไอคอนค้นหาด้านบน",
     addCafeBtn: "+ แนะนำร้านใหม่",
+    addCafeBtnLocal: "+ จดร้านใหม่",
     heroKicker: "ดินแดนคาเฟ่วัฒนธรรมปัตตานี",
     heroTitleSub: "คอฟฟี่อินตานี",
     heroSubtitle: "ค้นพบคาเฟ่และร้านกาแฟในเมืองปัตตานี ตามขนาด ถนน และประเภทร้าน",
@@ -85,12 +86,15 @@ const I18N = {
     footerEmailLabel: "อีเมล:",
     footerPhoneLabel: "โทรศัพท์:",
     footerSuggest: "แนะนำร้านใหม่ให้ทีมงาน",
+    footerSuggestLocal: "จดบันทึกร้านคาเฟ่ใหม่",
     mobileMapCta: "ดูแผนที่คาเฟ่ปัตตานี",
     mapModalTitle: "แผนที่คาเฟ่ในเมืองปัตตานี",
     mapSearchPlaceholder: "ค้นหาชื่อร้านหรือถนน...",
     submitModalTitle: "แนะนำร้านคาเฟ่ใหม่ให้ทีมงาน",
+    submitModalTitleLocal: "จดบันทึกร้านคาเฟ่ใหม่ไว้ในเครื่อง",
     submitModalDesc: "กรอกข้อมูลร้านที่อยากแนะนำ แล้วส่งให้ทีมงานทางอีเมล หรือบันทึกฉบับร่างเก็บไว้ในเครื่องนี้",
-    submitModalDescLocal: "กรอกข้อมูลร้านที่อยากจดเก็บไว้ ข้อมูลนี้จะบันทึกเป็นฉบับร่างไว้ดูในเครื่องของคุณ",
+    submitModalDescForm: "ส่งข้อมูลร้านใหม่ถึงทีมงานผ่านแบบฟอร์มออนไลน์ด้านล่าง หรือจดเป็นฉบับร่างไว้ในเครื่องนี้",
+    submitModalDescLocal: "กรอกข้อมูลร้านที่อยากจดเก็บไว้ ข้อมูลนี้จะบันทึกเป็นฉบับร่างไว้ดูในเครื่องของคุณเท่านั้น",
     openFormBtn: "เปิดแบบฟอร์มส่งข้อมูลร้านใหม่",
     subNameLabel: "ชื่อร้านคาเฟ่ *",
     subNamePh: "เช่น ร้านกาแฟริมน้ำปัตตานี",
@@ -131,8 +135,10 @@ const I18N = {
     toastFavAdd: "บันทึกเข้าร้านที่ถูกใจแล้ว",
     toastFavRemove: "นำออกจากร้านที่ถูกใจแล้ว",
     toastDraftSaved: "บันทึกฉบับร่างไว้ในเครื่องนี้แล้ว",
+    toastMailDraft: "บันทึกฉบับร่างไว้ในเครื่อง และเปิดแอปอีเมลแล้ว",
     toastNoteSaved: "บันทึกโน้ตส่วนตัวในเครื่องนี้แล้ว",
     toastFilterCount: n => `พบ ${n} ร้านที่ตรงกับตัวกรอง`,
+    toastViewCafes: n => `ดู ${n} ร้าน`,
     ariaOpenMenu: "เปิดเมนู",
     ariaMainNav: "เมนูหลัก",
     ariaMobileNav: "เมนูมือถือ",
@@ -162,6 +168,7 @@ const I18N = {
     heroSearchPlaceholder: "Search cafe, street, drink, or halal...",
     mobileSearchHint: "Tap the search icon above to search by name",
     addCafeBtn: "+ Suggest a Cafe",
+    addCafeBtnLocal: "+ Note a Cafe",
     heroKicker: "Pattani Heritage Cafe Guide",
     heroTitleSub: "Pattani Cafe Travel Guide",
     heroSubtitle: "Discover Pattani's cafes and teahouses by street, seating size, and style.",
@@ -221,12 +228,15 @@ const I18N = {
     footerEmailLabel: "Email:",
     footerPhoneLabel: "Phone:",
     footerSuggest: "Suggest a Cafe",
+    footerSuggestLocal: "Note a Cafe Locally",
     mobileMapCta: "Open Pattani Cafe Map",
     mapModalTitle: "Pattani Cafe Map",
     mapSearchPlaceholder: "Filter by cafe or street...",
     submitModalTitle: "Suggest a Cafe to Our Team",
+    submitModalTitleLocal: "Note a Cafe on This Device",
     submitModalDesc: "Fill in cafe details to email our survey team or keep a local draft on this device.",
-    submitModalDescLocal: "Record a cafe you'd like to remember. Drafts are saved locally on this device.",
+    submitModalDescForm: "Send a cafe suggestion to our team via the online form below, or save a local draft on this device.",
+    submitModalDescLocal: "Record a cafe you'd like to remember. Drafts are saved privately on this device only.",
     openFormBtn: "Open Submission Form",
     subNameLabel: "Cafe Name *",
     subNamePh: "e.g., Riverside Slow Bar",
@@ -267,8 +277,10 @@ const I18N = {
     toastFavAdd: "Saved to Favorites",
     toastFavRemove: "Removed from Favorites",
     toastDraftSaved: "Draft saved on this device",
+    toastMailDraft: "Draft saved locally and opened your mail app",
     toastNoteSaved: "Personal note saved on this device",
     toastFilterCount: n => `Showing ${n} matching cafes`,
+    toastViewCafes: n => `View ${n} cafes`,
     ariaOpenMenu: "Open menu",
     ariaMainNav: "Main navigation",
     ariaMobileNav: "Mobile navigation",
@@ -294,7 +306,7 @@ const FEATURE_KEYWORDS = {
   power: "ปลั๊ก ปลั๊กไฟ มีปลั๊กไฟ power outlet นั่งทำงาน",
   parking: "ที่จอดรถ จอดรถ parking",
   aircon: "ห้องแอร์ แอร์ aircon indoor",
-  outdoor: "โซนนอกร้าน นอกร้าน outdoor ริมน้ำ",
+  outdoor: "โซนนอกร้าน นอกร้าน outdoor",
   prayer: "ละหมาด มุมละหมาด ห้องละหมาด prayer"
 };
 
@@ -359,21 +371,44 @@ function writeStorage(key, value) {
 }
 
 let toastTimer;
-function showToast(msg) {
+let activeToastAction = null;
+
+function hideToast() {
   const el = document.getElementById("toast");
-  el.textContent = msg;
+  clearTimeout(toastTimer);
+  activeToastAction = null;
+  if (typeof el.hidePopover === "function") {
+    try { el.hidePopover(); } catch (e) {}
+  }
+  el.hidden = true;
+}
+
+function showToast(msg, action = null) {
+  const el = document.getElementById("toast");
+  const textEl = document.getElementById("toastText");
+  const actionBtn = document.getElementById("toastActionBtn");
+
+  if (textEl) textEl.textContent = msg;
+  else el.textContent = msg;
+
+  if (actionBtn) {
+    if (action && action.label && typeof action.onClick === "function") {
+      activeToastAction = action.onClick;
+      actionBtn.textContent = action.label;
+      actionBtn.hidden = false;
+    } else {
+      activeToastAction = null;
+      actionBtn.hidden = true;
+    }
+  }
+
   el.hidden = false;
   // ใช้ Popover API เพื่อให้ Toast แสดงบน top layer เหนือ <dialog> เสมอ
   if (typeof el.showPopover === "function") {
     try { el.showPopover(); } catch (e) {}
   }
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    if (typeof el.hidePopover === "function") {
-      try { el.hidePopover(); } catch (e) {}
-    }
-    el.hidden = true;
-  }, 2800);
+  toastTimer = setTimeout(hideToast, action ? 4800 : 2800);
 }
 
 /* ---------- 4) เวลาเปิด-ปิดแบบ Safari-safe (Intl.DateTimeFormat) ---------- */
@@ -573,7 +608,7 @@ function renderFilterOptions() {
   const prevSubSize = subSizeSel.value || "M";
   subSizeSel.innerHTML = `
     <option value="S">${esc(t("sizeSOpt"))}</option>
-    <option value="M">${esc(t("sizeMOpt"))}</option>
+    <option value="M" selected>${esc(t("sizeMOpt"))}</option>
     <option value="L">${esc(t("sizeLOpt"))}</option>`;
   subSizeSel.value = prevSubSize;
 
@@ -688,41 +723,43 @@ function hasActiveFilters() {
   return Boolean(state.q || state.road || state.size || state.category || state.chips.size > 0 || state.favOnly || state.openOnly || state.routeId);
 }
 
+function matchesCafe(c, { ignoreOpen = false, favIds, spotlight, filtering, tokens }) {
+  // ซ่อนร้านแนะนำอันดับ 1 จากรายการตั้งต้นเพื่อไม่ให้ซ้ำกับการ์ดใหญ่ด้านบน (แต่ยังเจอเมื่อค้นหา/กรอง)
+  if (!filtering && spotlight && c.id === spotlight.id) return false;
+  if (state.road && c.road !== state.road) return false;
+  if (state.size && c.size !== state.size) return false;
+  if (state.category && c.category !== state.category) return false;
+  if (state.favOnly && !favIds.includes(c.id)) return false;
+  if (!ignoreOpen && state.openOnly && !openStatus(c).open) return false;
+
+  const f = c.features || {};
+  // กรองชิปหลายอันพร้อมกันแบบ AND
+  for (const chip of state.chips) {
+    if (chip === "halal" && !f.halal) return false;
+    if (chip === "slowbar" && !(c.category || "").toLowerCase().includes("สโลว์บาร์") && !(c.name || "").toLowerCase().includes("slow")) return false;
+    if (chip === "power" && !f.power) return false;
+    if (chip === "wifi" && !f.wifi) return false;
+    if (chip === "parking" && !f.parking) return false;
+  }
+
+  if (tokens.length) {
+    const featureText = Object.keys(FEATURE_KEYWORDS).filter(k => f[k]).map(k => FEATURE_KEYWORDS[k]).join(" ");
+    const hay = [
+      c.name, c.road, c.area, c.address, c.category, c.description, featureText,
+      ...(c.signature || []).map(s => s.name)
+    ].join(" ").toLowerCase();
+    if (!tokens.every(tok => hay.includes(tok))) return false;
+  }
+  return true;
+}
+
 function getFilteredCafes() {
-  const q = state.q.trim().toLowerCase();
+  const tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const favIds = getFavorites();
   const spotlight = getSpotlightCafe();
   const filtering = hasActiveFilters();
 
-  let list = DATA.cafes.filter(c => {
-    // ซ่อนร้านแนะนำอันดับ 1 จากรายการตั้งต้นเพื่อไม่ให้ซ้ำกับการ์ดใหญ่ด้านบน (แต่ยังเจอเมื่อค้นหา/กรอง)
-    if (!filtering && spotlight && c.id === spotlight.id) return false;
-    if (state.road && c.road !== state.road) return false;
-    if (state.size && c.size !== state.size) return false;
-    if (state.category && c.category !== state.category) return false;
-    if (state.favOnly && !favIds.includes(c.id)) return false;
-    if (state.openOnly && !openStatus(c).open) return false;
-
-    const f = c.features || {};
-    // กรองชิปหลายอันพร้อมกันแบบ AND
-    for (const chip of state.chips) {
-      if (chip === "halal" && !f.halal) return false;
-      if (chip === "slowbar" && !(c.category || "").toLowerCase().includes("สโลว์บาร์") && !(c.name || "").toLowerCase().includes("slow")) return false;
-      if (chip === "power" && !f.power) return false;
-      if (chip === "wifi" && !f.wifi) return false;
-      if (chip === "parking" && !f.parking) return false;
-    }
-
-    if (q) {
-      const featureText = Object.keys(FEATURE_KEYWORDS).filter(k => f[k]).map(k => FEATURE_KEYWORDS[k]).join(" ");
-      const hay = [
-        c.name, c.road, c.area, c.address, c.category, c.description, featureText,
-        ...(c.signature || []).map(s => s.name)
-      ].join(" ").toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+  let list = DATA.cafes.filter(c => matchesCafe(c, { ignoreOpen: false, favIds, spotlight, filtering, tokens }));
 
   if (state.sort === "name") {
     list.sort((a, b) => a.name.localeCompare(b.name, "th"));
@@ -774,7 +811,13 @@ function renderCafeGrid() {
 
   if (!visible.length) {
     loadMoreBtn.hidden = true;
-    if (state.openOnly) {
+    const tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const spotlight = getSpotlightCafe();
+    const filtering = hasActiveFilters();
+    const closedOnlyReason = state.openOnly && DATA.cafes.some(c =>
+      matchesCafe(c, { ignoreOpen: true, favIds, spotlight, filtering, tokens })
+    );
+    if (closedOnlyReason) {
       grid.innerHTML = `<div class="empty-state">
         <h3>${esc(t("emptyNightTitle"))}</h3>
         <p>${esc(t("emptyNightDesc"))}</p>
@@ -877,14 +920,21 @@ function renderStoryAndStats() {
 
 function renderAboutAndFooter() {
   const m = DATA.meta || {};
+  const schoolTh = m.schoolTh || "วิทยาลัยเทคโนโลยีอาซิซสถานพณิชยการ";
+  const schoolEn = m.schoolEn || "Azizstan Commercial Technological College";
+  const deptTh = m.departmentTh || "สาขาเทคโนโลยีธุรกิจดิจิทัล ปวช.3";
+  const deptEn = m.departmentEn || "Digital Business Technology (Year 3)";
+  const authorsTh = m.authorsTh || "";
+  const authorsEn = m.authorsEn || "";
+
   const prose = document.getElementById("aboutProse");
   const table = document.getElementById("criteriaTable");
 
   if (state.lang === "en") {
     prose.innerHTML = `
-      <p><strong>Coffee in Tani</strong> is an editorial travel guide to cafes, slow bars, and traditional teahouses across Mueang Pattani, created as a Year 3 Vocational Certificate capstone in Digital Business Technology at <strong>${esc(m.schoolEn)}</strong>.</p>
+      <p><strong>Coffee in Tani</strong> is an editorial travel guide to cafes, slow bars, and traditional teahouses across Mueang Pattani, created as a Year 3 Vocational Certificate capstone in Digital Business Technology at <strong>${esc(schoolEn)}</strong>.</p>
       <p>We gathered local shop details from field surveys across Pattani—covering seating sizes, Friday prayer hours, signature drinks, and verified Halal spots—to help residents and visitors choose where to sit with ease.</p>
-      <p><strong>Project Team:</strong> ${esc(m.authorsEn)}</p>`;
+      ${authorsEn ? `<p><strong>Project Team:</strong> ${esc(authorsEn)}</p>` : ""}`;
     table.innerHTML = `
       <thead><tr><th>Criteria</th><th>Definition</th></tr></thead>
       <tbody>
@@ -896,9 +946,9 @@ function renderAboutAndFooter() {
       </tbody>`;
   } else {
     prose.innerHTML = `
-      <p><strong>คอฟฟี่อินตานี</strong> พัฒนาขึ้นเพื่อเป็นคู่มือแนะนำคาเฟ่ สโลว์บาร์ และร้านน้ำชาในอำเภอเมืองปัตตานี จัดทำเป็นโครงงานระดับ ปวช.3 สาขาเทคโนโลยีธุรกิจดิจิทัล <strong>${esc(m.schoolTh)}</strong></p>
+      <p><strong>คอฟฟี่อินตานี</strong> พัฒนาขึ้นเพื่อเป็นคู่มือแนะนำคาเฟ่ สโลว์บาร์ และร้านน้ำชาในอำเภอเมืองปัตตานี จัดทำเป็นโครงงานระดับ ปวช.3 สาขาเทคโนโลยีธุรกิจดิจิทัล <strong>${esc(schoolTh)}</strong></p>
       <p>ทีมงานลงพื้นที่สำรวจและรวบรวมข้อมูลที่ใช้งานได้จริง เช่น เวลาเปิด-ปิดวันศุกร์ ขนาดที่นั่ง ราคาเครื่องดื่มอ้างอิง และสถานะฮาลาลที่ตรวจสอบแล้ว เพื่อให้ทั้งคนในพื้นที่และผู้มาเยือนเลือกร้านนั่งได้ง่ายขึ้น</p>
-      <p><strong>ผู้จัดทำโครงงาน:</strong> ${esc(m.authorsTh)}</p>`;
+      ${authorsTh ? `<p><strong>ผู้จัดทำโครงงาน:</strong> ${esc(authorsTh)}</p>` : ""}`;
     table.innerHTML = `
       <thead><tr><th>เกณฑ์การจัดหมวด</th><th>รายละเอียด</th></tr></thead>
       <tbody>
@@ -928,15 +978,25 @@ function renderAboutAndFooter() {
     phoneRow.hidden = true;
   }
 
-  document.getElementById("footerSchool").textContent = state.lang === "en" ? m.schoolEn : m.schoolTh;
-  document.getElementById("footerDept").textContent = state.lang === "en" ? m.departmentEn : m.departmentTh;
-  document.getElementById("footerAuthors").textContent = state.lang === "en" ? m.authorsEn : m.authorsTh;
+  document.getElementById("footerSchool").textContent = state.lang === "en" ? schoolEn : schoolTh;
+  document.getElementById("footerDept").textContent = state.lang === "en" ? deptEn : deptTh;
+  document.getElementById("footerAuthors").textContent = state.lang === "en" ? authorsEn : authorsTh;
   document.getElementById("footerCopyright").textContent = state.lang === "en"
-    ? `© 2026 Coffee in Tani · ${m.schoolEn}`
-    : `© 2569 Coffee in Tani | คอฟฟี่อินตานี · ${m.schoolTh}`;
-  document.getElementById("footerUpdated").textContent = state.lang === "en"
-    ? `${DATA.cafes.length} cafes listed · Updated ${m.updated}`
-    : `ข้อมูลทั้งหมด ${DATA.cafes.length} ร้าน · อัปเดต ${m.updated}`;
+    ? `© 2026 Coffee in Tani · ${schoolEn}`
+    : `© 2569 Coffee in Tani | คอฟฟี่อินตานี · ${schoolTh}`;
+
+  const updatedEl = document.getElementById("footerUpdated");
+  if (dataLoadFailed) {
+    updatedEl.textContent = "";
+  } else if (m.updated) {
+    updatedEl.textContent = state.lang === "en"
+      ? `${DATA.cafes.length} cafes listed · Updated ${m.updated}`
+      : `ข้อมูลทั้งหมด ${DATA.cafes.length} ร้าน · อัปเดต ${m.updated}`;
+  } else {
+    updatedEl.textContent = state.lang === "en"
+      ? `${DATA.cafes.length} cafes listed`
+      : `ข้อมูลทั้งหมด ${DATA.cafes.length} ร้าน`;
+  }
 }
 
 function updateFavCounts() {
@@ -1069,12 +1129,16 @@ function openDetailModal(id, skipHistory = false) {
 
 /* ---------- 8) โมดอลแผนที่ (วางแผนที่ไว้เหนือรายการบนมือถือ + รองรับ Google My Maps) ---------- */
 function renderMapList() {
-  const q = document.getElementById("mapSearchInput").value.trim().toLowerCase();
+  const tokens = document.getElementById("mapSearchInput").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const road = document.getElementById("mapRoadSelect").value;
-  const items = DATA.cafes.filter(c =>
-    (!road || c.road === road) &&
-    (!q || (c.name + " " + c.road + " " + c.area).toLowerCase().includes(q))
-  );
+  const items = DATA.cafes.filter(c => {
+    if (road && c.road !== road) return false;
+    if (tokens.length) {
+      const hay = (c.name + " " + (c.road || "") + " " + (c.area || "")).toLowerCase();
+      if (!tokens.every(tok => hay.includes(tok))) return false;
+    }
+    return true;
+  });
   const listEl = document.getElementById("mapList");
   listEl.innerHTML = items.map(c => `
     <button class="map-row${c.id === state.activeMapCafeId ? " is-active" : ""}" type="button" data-map-pick="${esc(c.id)}">
@@ -1089,6 +1153,8 @@ function showAllPinsMap() {
   state.activeMapCafeId = null;
   document.getElementById("mapActiveTitle").textContent = t("mapModalTitle");
   document.getElementById("mapActiveSub").textContent = `${DATA.cafes.length} ${t("shopUnit")}`;
+  document.getElementById("mapDirBtn").hidden = true;
+  document.getElementById("mapOpenBtn").hidden = true;
   document.getElementById("mapIframe").src = myMaps;
   renderMapList();
 }
@@ -1099,8 +1165,12 @@ function selectMapCafe(id, scrollMapIntoView = false) {
   state.activeMapCafeId = c.id;
   document.getElementById("mapActiveTitle").textContent = c.name;
   document.getElementById("mapActiveSub").textContent = c.address || c.road || t("defaultDistrict");
-  document.getElementById("mapDirBtn").href = mapsDirUrl(c);
-  document.getElementById("mapOpenBtn").href = mapsOpenUrl(c);
+  const dirBtn = document.getElementById("mapDirBtn");
+  const openBtn = document.getElementById("mapOpenBtn");
+  dirBtn.href = mapsDirUrl(c);
+  openBtn.href = mapsOpenUrl(c);
+  dirBtn.hidden = false;
+  openBtn.hidden = false;
   document.getElementById("mapIframe").src = mapsEmbedUrl(c);
   renderMapList();
   if (scrollMapIntoView && window.matchMedia("(max-width: 1024px)").matches) {
@@ -1145,22 +1215,48 @@ function renderDrafts() {
     </div>`).join("");
 }
 
-function openSubmitModal() {
+function hasSubmissionChannel() {
   const m = DATA.meta || {};
+  return Boolean(m.suggestFormUrl || m.contactEmail);
+}
+
+function syncSubmitChannelUI() {
+  const m = DATA.meta || {};
+  const hasChannel = hasSubmissionChannel();
+
+  // อัปเดตข้อความปุ่ม/หัวข้อให้ตรงกับช่องทางรับข้อมูลที่ตั้งค่าไว้จริง (ไม่หลอกว่าส่งให้ทีมงานถ้ายังไม่ได้ตั้งค่า)
+  document.querySelectorAll('[data-open-submit][data-i18n="addCafeBtn"]').forEach(el => {
+    el.textContent = hasChannel ? t("addCafeBtn") : t("addCafeBtnLocal");
+  });
+  document.querySelectorAll('[data-open-submit][data-i18n="footerSuggest"]').forEach(el => {
+    el.textContent = hasChannel ? t("footerSuggest") : t("footerSuggestLocal");
+  });
+
+  const titleEl = document.getElementById("submitModalTitle");
+  const descEl = document.getElementById("submitModalDesc");
   const extWrap = document.getElementById("externalSuggestWrap");
   const extLink = document.getElementById("externalSuggestLink");
-  const descEl = document.getElementById("submitModalDesc");
   const submitBtn = document.getElementById("submitCafeBtn");
 
+  if (titleEl) titleEl.textContent = hasChannel ? t("submitModalTitle") : t("submitModalTitleLocal");
   if (m.suggestFormUrl) {
     extWrap.hidden = false;
     extLink.href = m.suggestFormUrl;
+    descEl.textContent = t("submitModalDescForm");
+    submitBtn.textContent = m.contactEmail ? t("sendEmailBtn") : t("saveDraftBtn");
+  } else if (m.contactEmail) {
+    extWrap.hidden = true;
+    descEl.textContent = t("submitModalDesc");
+    submitBtn.textContent = t("sendEmailBtn");
   } else {
     extWrap.hidden = true;
+    descEl.textContent = t("submitModalDescLocal");
+    submitBtn.textContent = t("saveDraftBtn");
   }
-  descEl.textContent = m.contactEmail ? t("submitModalDesc") : t("submitModalDescLocal");
-  submitBtn.textContent = m.contactEmail ? t("sendEmailBtn") : t("saveDraftBtn");
+}
 
+function openSubmitModal() {
+  syncSubmitChannelUI();
   renderDrafts();
   const modal = document.getElementById("submitModal");
   if (!modal.open && modal.showModal) modal.showModal();
@@ -1197,22 +1293,30 @@ function syncRouteWithHash() {
 
 /* ---------- 11) ไฮไลต์เมนูตามส่วนที่กำลังอ่านด้วย IntersectionObserver ---------- */
 function setupScrollSpy() {
-  if (!("IntersectionObserver" in window)) return;
-  const sections = ["top", "routes", "cafes", "about"]
-    .map(id => document.getElementById(id))
-    .filter(Boolean);
-
   function setActiveNav(id) {
     document.querySelectorAll("[data-nav]").forEach(link => {
       link.classList.toggle("is-active", link.dataset.nav === id);
     });
   }
 
+  // เลื่อนกลับบนสุดให้ไฮไลต์ "หน้าแรก" เสมอ
+  window.addEventListener("scroll", () => {
+    if (window.scrollY < 80) setActiveNav("top");
+  }, { passive: true });
+
+  if (!("IntersectionObserver" in window)) return;
+  const sections = ["hero", "routes", "cafes", "about"]
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
   const observer = new IntersectionObserver(entries => {
     const visible = entries
       .filter(en => en.isIntersecting)
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-    if (visible.length) setActiveNav(visible[0].target.id);
+    if (visible.length) {
+      const targetId = visible[0].target.id;
+      setActiveNav(targetId === "hero" ? "top" : targetId);
+    }
   }, { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.25, 0.5] });
 
   sections.forEach(sec => observer.observe(sec));
@@ -1239,13 +1343,22 @@ function applyLanguage() {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
   });
 
+  // ซ่อนส่วนที่ต้องอาศัยข้อมูลร้านหากโหลดข้อมูลล้มเหลว เพื่อไม่ให้เห็นกรอบว่างหรือตัวเลข 0/0/0
+  ["routes", "spotlight", "stories"].forEach(id => {
+    const sec = document.getElementById(id);
+    if (sec) sec.hidden = dataLoadFailed;
+  });
+
   renderFilterOptions();
   renderChips();
-  renderRoutes();
-  renderSpotlight();
+  if (!dataLoadFailed) {
+    renderRoutes();
+    renderSpotlight();
+    renderStoryAndStats();
+  }
   renderCafeGrid();
-  renderStoryAndStats();
   renderAboutAndFooter();
+  syncSubmitChannelUI();
   updateFavCounts();
 
   // หากกำลังเปิด Detail Modal อยู่ อัปเดตภาษาข้างในทันที
@@ -1355,7 +1468,7 @@ function bindEvents() {
       return;
     }
 
-    // ชิปด่วน: รองรับเลือกหลายอันพร้อมกัน (AND) + แจ้งผลและเลื่อนไปที่รายการร้าน
+    // ชิปด่วน: รองรับเลือกหลายอันพร้อมกัน (AND) โดยไม่ดึงหน้าหนี และให้ปุ่ม "ดู N ร้าน" ใน Toast
     const chipBtn = e.target.closest("[data-chip]");
     if (chipBtn) {
       const id = chipBtn.dataset.chip;
@@ -1370,8 +1483,17 @@ function bindEvents() {
       renderChips();
       renderCafeGrid();
       const count = getFilteredCafes().length;
-      showToast(t("toastFilterCount")(count));
-      document.getElementById("cafes").scrollIntoView({ behavior: "smooth" });
+      showToast(t("toastFilterCount")(count), {
+        label: t("toastViewCafes")(count),
+        onClick: () => document.getElementById("cafes").scrollIntoView({ behavior: "smooth" })
+      });
+      return;
+    }
+
+    if (e.target.closest("#toastActionBtn")) {
+      const cb = activeToastAction;
+      hideToast();
+      if (typeof cb === "function") cb();
       return;
     }
 
@@ -1534,11 +1656,12 @@ function bindEvents() {
     drafts.unshift(draft);
     writeStorage(STORAGE_KEYS.drafts, drafts);
     form.reset();
+    form.subSize.value = "M";
     renderDrafts();
-    showToast(t("toastDraftSaved"));
 
     const email = DATA.meta && DATA.meta.contactEmail;
     if (email) {
+      showToast(t("toastMailDraft"));
       const subject = `แนะนำร้านคาเฟ่ใหม่: ${draft.name}`;
       const body = [
         `ชื่อร้าน: ${draft.name}`,
@@ -1549,7 +1672,9 @@ function bindEvents() {
         `จุดเด่น: ${Object.keys(draft.features).filter(k => draft.features[k]).join(", ") || "-"}`,
         `รายละเอียด: ${draft.description || "-"}`
       ].join("\n");
-      location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    } else {
+      showToast(t("toastDraftSaved"));
     }
   });
 
@@ -1617,6 +1742,18 @@ function handleInitialParams() {
   if (params.get("cat")) { state.category = params.get("cat"); document.getElementById("filterCategory").value = state.category; }
   if (params.toString()) renderCafeGrid();
   syncRouteWithHash();
+
+  // หากเข้าลิงก์พร้อม anchor เช่น index.html#about หรือ index.html#cafes ให้เลื่อนซ้ำหลัง JS เรนเดอร์เสร็จ
+  if (/^#(routes|spotlight|cafes|stories|about)$/.test(location.hash)) {
+    const scrollToHash = () => {
+      const target = document.querySelector(location.hash);
+      if (target && !target.hidden) target.scrollIntoView({ behavior: "instant" });
+    };
+    requestAnimationFrame(scrollToHash);
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", () => requestAnimationFrame(scrollToHash), { once: true });
+    }
+  }
 }
 
 let eventsBound = false;

@@ -95,7 +95,7 @@
 
   <main id="mainContent">
     <!-- ===== Hero Section ===== -->
-    <section class="hero" aria-labelledby="heroHeading">
+    <section class="hero" id="hero" aria-labelledby="heroHeading">
       <div class="wrap hero-wrap">
         <div class="hero-panel">
           <p class="hero-kicker">
@@ -387,7 +387,10 @@
   </dialog>
 
   <!-- Toast แบบ popover เพื่อให้แสดงอยู่บน top layer เหนือ <dialog> เสมอ -->
-  <div class="toast" id="toast" popover="manual" role="status" aria-live="polite" hidden></div>
+  <div class="toast" id="toast" popover="manual" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button class="toast-action" id="toastActionBtn" type="button" hidden></button>
+  </div>
 
   <!-- Fallback data สำหรับกรณีเปิดไฟล์ตรงแบบ file:// และ app.js หลัก -->
   <script src="data/cafes-fallback.js"></script>

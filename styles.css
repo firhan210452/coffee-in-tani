@@ -850,10 +850,19 @@ dialog.modal::backdrop { background: rgba(34, 20, 13, .65); backdrop-filter: blu
   margin: 0;
   border: 0;
   z-index: 200;
+  display: flex; align-items: center; gap: .75rem;
   background: var(--espresso); color: #FFFFFF;
-  padding: .85rem 1.25rem; border-radius: 14px; box-shadow: var(--shadow-lg);
-  font-size: .94rem; font-weight: 500; max-width: min(380px, calc(100vw - 2rem));
+  padding: .7rem 1.1rem; border-radius: 14px; box-shadow: var(--shadow-lg);
+  font-size: .92rem; font-weight: 500; max-width: min(400px, calc(100vw - 2rem));
 }
+.toast-action {
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--terracotta); color: #FFFFFF;
+  min-height: 36px; padding: .25rem .85rem;
+  font-family: var(--font-head); font-size: .86rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}
+.toast-action:hover { background: var(--caramel); color: var(--espresso-dark); }
 
 /* ---------- 14) Sticky Mobile Bottom Map Bar ---------- */
 .mobile-map-bar {
