@@ -12,7 +12,7 @@
 index.html                  หน้าเว็บหลัก (Navbar, Hero, Spotlight, กริดคาเฟ่, เรื่องเล่า, Footer และ 3 Modals)
 styles.css                  ระบบดีไซน์ธีมมลายูปัตตานี มรกต–ทอง (#1B4D3E / #C8963E / #FAF3E6 / #A94F28)
 app.js                      ระบบสลับภาษา TH/EN, ค้นหา 2 ภาษา, กรองหลายชิป (AND), History API, ScrollSpy และ Modals
-data/cafes.json             ฐานข้อมูลหลัก (73 ร้านคาเฟ่ในปัตตานี, เรื่องเล่า และตั้งค่าโครงการรวมถึงข้อความจาวี)
+data/cafes.json             ฐานข้อมูลหลัก (73 ร้านคาเฟ่ในปัตตานี, เรื่องเล่า และตั้งค่าโครงงานรวมถึงข้อความจาวี)
 data/cafes-fallback.js      ไฟล์สำรองสำหรับเปิดแบบ file:// (สร้างอัตโนมัติจาก data/cafes.json)
 scripts/optimize-images.ps1 สคริปต์แปลงภาพต้นฉบับเป็น WebP (คุณภาพ 80, ด้านยาวสุด ≤ 1600px, ลบ metadata)
 scripts/sync-fallback.ps1   สคริปต์สร้าง data/cafes-fallback.js จาก data/cafes.json ให้ตรงกันเสมอ
