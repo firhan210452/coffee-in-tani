@@ -239,13 +239,22 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a3/front.webp",
+                                     "images/cafes/a3/interior.webp",
+                                     "images/cafes/a3/interior-2.webp",
+                                     "images/cafes/a3/drink.webp",
+                                     "images/cafes/a3/drink-2.webp",
+                                     "images/cafes/a3/drink-3.webp"
                                  ],
                       "recommended":  true,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน สภากาแฟ 36 พรีเมี่ยม",
+                                          "en":  "Photos: สภากาแฟ 36 พรีเมี่ยม"
+                                      }
                   },
                   {
                       "id":  "a4",
@@ -289,13 +298,22 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a4/front.webp",
+                                     "images/cafes/a4/interior.webp",
+                                     "images/cafes/a4/interior-2.webp",
+                                     "images/cafes/a4/photo.webp",
+                                     "images/cafes/a4/photo-2.webp",
+                                     "images/cafes/a4/photo-3.webp"
                                  ],
                       "recommended":  false,
                       "popular":  true,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน อ่าวไทย คาเฟ่ Ao Thai Cafe",
+                                          "en":  "Photos: อ่าวไทย คาเฟ่ Ao Thai Cafe"
+                                      }
                   },
                   {
                       "id":  "a5",
@@ -335,13 +353,22 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a5/front.webp",
+                                     "images/cafes/a5/front-2.webp",
+                                     "images/cafes/a5/interior.webp",
+                                     "images/cafes/a5/drink.webp",
+                                     "images/cafes/a5/drink-2.webp",
+                                     "images/cafes/a5/photo.webp"
                                  ],
                       "recommended":  false,
                       "popular":  true,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน BARTOAST speciality matcha Tea bar",
+                                          "en":  "Photos: BARTOAST speciality matcha Tea bar"
+                                      }
                   },
                   {
                       "id":  "a6",
@@ -381,13 +408,21 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a6/front.webp",
+                                     "images/cafes/a6/front-2.webp",
+                                     "images/cafes/a6/drink.webp",
+                                     "images/cafes/a6/drink-2.webp",
+                                     "images/cafes/a6/photo.webp"
                                  ],
                       "recommended":  false,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน Homeless Gallery",
+                                          "en":  "Photos: Homeless Gallery"
+                                      }
                   },
                   {
                       "id":  "a7",
@@ -431,13 +466,21 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a7/front.webp",
+                                     "images/cafes/a7/interior.webp",
+                                     "images/cafes/a7/interior-2.webp",
+                                     "images/cafes/a7/drink.webp",
+                                     "images/cafes/a7/photo.webp"
                                  ],
                       "recommended":  false,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน Namkiao Café",
+                                          "en":  "Photos: Namkiao Café"
+                                      }
                   },
                   {
                       "id":  "a8",
@@ -481,13 +524,20 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a8/front.webp",
+                                     "images/cafes/a8/interior.webp",
+                                     "images/cafes/a8/interior-2.webp",
+                                     "images/cafes/a8/drink.webp"
                                  ],
                       "recommended":  false,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน Rapt Café",
+                                          "en":  "Photos: Rapt Café"
+                                      }
                   },
                   {
                       "id":  "a9",
@@ -527,13 +577,20 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a9/front.webp",
+                                     "images/cafes/a9/front-2.webp",
+                                     "images/cafes/a9/interior.webp",
+                                     "images/cafes/a9/drink.webp"
                                  ],
                       "recommended":  false,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน Good Slow Bar",
+                                          "en":  "Photos: Good Slow Bar"
+                                      }
                   },
                   {
                       "id":  "a10",
@@ -577,13 +634,20 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a10/front.webp",
+                                     "images/cafes/a10/interior.webp",
+                                     "images/cafes/a10/interior-2.webp",
+                                     "images/cafes/a10/drink.webp"
                                  ],
                       "recommended":  false,
                       "popular":  true,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน SNAP Coffee space",
+                                          "en":  "Photos: SNAP Coffee space"
+                                      }
                   },
                   {
                       "id":  "a11",
@@ -629,13 +693,19 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a11/front.webp",
+                                     "images/cafes/a11/interior.webp",
+                                     "images/cafes/a11/photo.webp"
                                  ],
                       "recommended":  false,
                       "popular":  true,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน นมฤาดี",
+                                          "en":  "Photos: นมฤาดี"
+                                      }
                   },
                   {
                       "id":  "a12",
@@ -675,13 +745,20 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a12/front.webp",
+                                     "images/cafes/a12/photo.webp",
+                                     "images/cafes/a12/photo-2.webp",
+                                     "images/cafes/a12/photo-3.webp"
                                  ],
                       "recommended":  false,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน Chocofac\u0027 s specialty chocolata",
+                                          "en":  "Photos: Chocofac\u0027 s specialty chocolata"
+                                      }
                   },
                   {
                       "id":  "a13",
@@ -723,13 +800,20 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a13/front.webp",
+                                     "images/cafes/a13/drink.webp",
+                                     "images/cafes/a13/photo.webp",
+                                     "images/cafes/a13/photo-2.webp"
                                  ],
                       "recommended":  false,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน Onyx",
+                                          "en":  "Photos: Onyx"
+                                      }
                   },
                   {
                       "id":  "a14",
@@ -770,13 +854,17 @@
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a14/photo.webp"
                                  ],
                       "recommended":  false,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "",
-                      "spotlight":  false
+                      "updated":  "2026-12-27",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน 96 Ruedi",
+                                          "en":  "Photos: 96 Ruedi"
+                                      }
                   },
                   {
                       "id":  "a15",
