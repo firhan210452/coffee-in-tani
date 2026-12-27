@@ -154,6 +154,7 @@ const I18N = {
     ariaQuickFilters: "ตัวกรองด่วน",
     ariaSort: "เรียงลำดับร้าน",
     ariaClose: "ปิด",
+    ariaBackToTop: "กลับขึ้นด้านบน",
     ariaFavAdd: name => `บันทึกร้าน ${name} เป็นร้านที่ถูกใจ`,
     ariaFavRemove: name => `นำร้าน ${name} ออกจากร้านที่ถูกใจ`,
     sizeNames: { S: "ร้านเล็ก", M: "ร้านกลาง", L: "ร้านใหญ่" },
@@ -303,6 +304,7 @@ const I18N = {
     ariaQuickFilters: "Quick filters",
     ariaSort: "Sort cafes",
     ariaClose: "Close",
+    ariaBackToTop: "Back to top",
     ariaFavAdd: name => `Save ${name} to favorites`,
     ariaFavRemove: name => `Remove ${name} from favorites`,
     sizeNames: { S: "Cozy", M: "Medium", L: "Spacious" },
@@ -685,6 +687,12 @@ function photoCreditText(cafe) {
   return c[state.lang] || c.th || c.en || "";
 }
 
+function photoCountBadgeHTML(cafe) {
+  const n = (cafe.photos || []).length;
+  if (n <= 1) return "";
+  return `<span class="photo-count-badge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><circle cx="7.5" cy="9" r="1.3"/><path d="M3.5 14l4-3.5 3 2.5 2.5-2 3.5 3"/></svg>${n}</span>`;
+}
+
 function getSpotlightCafe() {
   return DATA.cafes.find(c => c.spotlight) || DATA.cafes[0] || null;
 }
@@ -703,7 +711,7 @@ function renderSpotlight() {
   mount.innerHTML = `
     <article class="spotlight-card">
       <div class="spotlight-media">
-        ${photo ? `<img src="${esc(photo)}" alt="${esc(photoAlt(cafe, 0))}"${photoFocusAttr(cafe, 0)} onerror="handleCafeImgError(this)">` : archPlaceholderHTML()}
+        ${photo ? `<img src="${esc(photo)}" alt="${esc(photoAlt(cafe, 0))}"${photoFocusAttr(cafe, 0)} onerror="handleCafeImgError(this)">${photoCountBadgeHTML(cafe)}` : archPlaceholderHTML()}
       </div>
       <div class="spotlight-body">
         <span class="spotlight-badge">★ ${esc(t("spotlightRank"))} · ${esc(areaBadge)}</span>
@@ -851,6 +859,7 @@ function renderCafeGrid() {
     const topBlock = hasPhoto
       ? `<div class="cafe-media">
            <img src="${esc(c.photos[0])}" alt="${esc(photoAlt(c, 0))}"${photoFocusAttr(c, 0)} loading="lazy" onerror="handleCafeImgError(this)">
+           ${photoCountBadgeHTML(c)}
            <button class="fav-btn${isFav ? " is-fav" : ""}" type="button" data-fav="${esc(c.id)}" aria-pressed="${isFav}" aria-label="${esc(favLabel)}">${heartSVG()}</button>
          </div>`
       : `<div class="cafe-compact-head">
@@ -1386,11 +1395,14 @@ function setupScrollSpy() {
     });
   }
 
-  // เลื่อนกลับบนสุดให้ไฮไลต์ "หน้าแรก" เสมอ (รวมถึงตอนเพิ่งโหลดหน้า)
-  window.addEventListener("scroll", () => {
+  // เลื่อนกลับบนสุดให้ไฮไลต์ "หน้าแรก" เสมอ + แสดง/ซ่อนปุ่มกลับขึ้นด้านบน
+  const btt = document.getElementById("backToTop");
+  function syncScrollTopUI() {
     if (window.scrollY < 80) setActiveNav("top");
-  }, { passive: true });
-  if (window.scrollY < 80) setActiveNav("top");
+    if (btt) btt.hidden = window.scrollY <= 520;
+  }
+  window.addEventListener("scroll", syncScrollTopUI, { passive: true });
+  syncScrollTopUI();
 
   if (!("IntersectionObserver" in window)) return;
   const sections = ["hero", "cafes", "about"]
@@ -1460,6 +1472,12 @@ function applyLanguage() {
 /* ---------- 13) ผูก Event ทั้งหมด ---------- */
 function bindEvents() {
   document.addEventListener("click", e => {
+    if (e.target.closest("#backToTop")) {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+      return;
+    }
+
     const topLink = e.target.closest('a[href="#top"]');
     if (topLink) {
       e.preventDefault();
