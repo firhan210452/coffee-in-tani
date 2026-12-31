@@ -372,7 +372,7 @@
                   },
                   {
                       "id":  "a6",
-                      "name":  "Homeless Gallery",
+                      "name":  "maisondehomeless",
                       "road":  "ถ.ปัตตานีภิรมย์",
                       "area":  "ตำบลอาเนาะรู",
                       "address":  "3/49 ถนนปัตตานีภิรมย์ ตำบลอาเนาะรู อำเภอเมืองปัตตานี ปัตตานี 94000",
@@ -417,11 +417,11 @@
                       "recommended":  false,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "2026-12-27",
+                      "updated":  "2026-12-31",
                       "spotlight":  false,
                       "photoCredit":  {
-                                          "th":  "ภาพ: ร้าน Homeless Gallery",
-                                          "en":  "Photos: Homeless Gallery"
+                                          "th":  "ภาพ: ร้าน maisondehomeless",
+                                          "en":  "Photos: maisondehomeless"
                                       }
                   },
                   {
@@ -634,7 +634,6 @@
 
                                   },
                       "photos":  [
-                                     "images/cafes/a10/front.webp",
                                      "images/cafes/a10/interior.webp",
                                      "images/cafes/a10/interior-2.webp",
                                      "images/cafes/a10/drink.webp"
@@ -642,7 +641,7 @@
                       "recommended":  false,
                       "popular":  true,
                       "opened":  "",
-                      "updated":  "2026-12-27",
+                      "updated":  "2026-12-31",
                       "spotlight":  false,
                       "photoCredit":  {
                                           "th":  "ภาพ: ร้าน SNAP Coffee space",
@@ -705,59 +704,6 @@
                       "photoCredit":  {
                                           "th":  "ภาพ: ร้าน นมฤาดี",
                                           "en":  "Photos: นมฤาดี"
-                                      }
-                  },
-                  {
-                      "id":  "a12",
-                      "name":  "Chocofac\u0027 s specialty chocolata",
-                      "road":  "ถ.ฤาดี",
-                      "area":  "ตำบลอาเนาะรู",
-                      "address":  "74 ถนนฤาดี ตำบลอาเนาะรู อำเภอเมืองปัตตานี ปัตตานี 94000",
-                      "mapsQuery":  "6.8681054, 101.2559824",
-                      "mapsUrl":  "https://maps.app.goo.gl/iZuoM4uXvaf9GWak8",
-                      "hours":  {
-                                    "default":  "10:00-16:00"
-                                },
-                      "hoursText":  "10.00-16.00 น.",
-                      "statusNote":  "",
-                      "size":  "",
-                      "category":  "คาเฟ่คราฟต์ช็อกโกแลต (ฮาลาล)",
-                      "priceRef":  null,
-                      "signature":  [
-                                        {
-                                            "name":  "คราฟต์ช็อกโกแลตจากโกโก้ไทย 3 แหล่ง (นครศรีธรรมราช จันทบุรี เชียงราย)",
-                                            "price":  ""
-                                        },
-                                        {
-                                            "name":  "วาฟเฟิล",
-                                            "price":  ""
-                                        },
-                                        {
-                                            "name":  "ข้าวเนื้อย่างจิ้มแจ่ว",
-                                            "price":  ""
-                                        }
-                                    ],
-                      "description":  "โรงงานช็อกโกแลตและคาเฟ่คราฟต์ช็อกโกแลตฮาลาลแห่งแรกในปัตตานี (เชื่อมโยงในชื่อ Choco\u0026co ด้วย) โดดเด่นเรื่องโกโก้แท้จากเกษตรกรไทย มีมุมถ่ายรูปและโซนน้องแมว",
-                      "features":  {
-                                       "halal":  true
-                                   },
-                      "contact":  {
-
-                                  },
-                      "photos":  [
-                                     "images/cafes/a12/front.webp",
-                                     "images/cafes/a12/photo.webp",
-                                     "images/cafes/a12/photo-2.webp",
-                                     "images/cafes/a12/photo-3.webp"
-                                 ],
-                      "recommended":  false,
-                      "popular":  false,
-                      "opened":  "",
-                      "updated":  "2026-12-27",
-                      "spotlight":  false,
-                      "photoCredit":  {
-                                          "th":  "ภาพ: ร้าน Chocofac\u0027 s specialty chocolata",
-                                          "en":  "Photos: Chocofac\u0027 s specialty chocolata"
                                       }
                   },
                   {
@@ -1064,8 +1010,8 @@
                       "road":  "ถ.เจริญประดิษฐ์",
                       "area":  "ตำบลสะบารัง",
                       "address":  "2/9 ถนนเจริญประดิษฐ์ ย่านสาย ม.อ. ตำบลสะบารัง/รูสะมิแล อำเภอเมืองปัตตานี",
-                      "mapsQuery":  "",
-                      "mapsUrl":  "",
+                      "mapsQuery":  "6.870624294824536, 101.23811193068737",
+                      "mapsUrl":  "https://maps.app.goo.gl/vSVwvpq24P9HCHrB7",
                       "hours":  {
                                     "default":  "08:00-00:00"
                                 },
@@ -1090,7 +1036,7 @@
                       "recommended":  false,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "2026-12-13",
+                      "updated":  "2026-12-31",
                       "spotlight":  false
                   },
                   {
@@ -1424,41 +1370,6 @@
                       "spotlight":  false
                   },
                   {
-                      "id":  "a30",
-                      "name":  "โกดัง โกปี V2",
-                      "road":  "ถ.ปัตตานีภิรมย์",
-                      "area":  "ตำบลอาเนาะรู",
-                      "address":  "241 ถนนปัตตานีภิรมย์ ตำบลอาเนาะรู อำเภอเมืองปัตตานี ปัตตานี 94000",
-                      "mapsQuery":  "",
-                      "mapsUrl":  "",
-                      "hours":  {
-
-                                },
-                      "hoursText":  "17:00 น. เป็นต้นไป",
-                      "statusNote":  "",
-                      "size":  "",
-                      "category":  "กาแฟ / ร้านน้ำ",
-                      "priceRef":  null,
-                      "signature":  [
-
-                                    ],
-                      "description":  "ร้านกาแฟและเครื่องดื่มฮาลาลบนถนนปัตตานีภิรมย์",
-                      "features":  {
-                                       "halal":  true
-                                   },
-                      "contact":  {
-
-                                  },
-                      "photos":  [
-
-                                 ],
-                      "recommended":  false,
-                      "popular":  false,
-                      "opened":  "",
-                      "updated":  "2026-12-13",
-                      "spotlight":  false
-                  },
-                  {
                       "id":  "a31",
                       "name":  "ว่าง Cafe\u0027 \u0026 Bistro",
                       "road":  "ถ.ยะรัง",
@@ -1724,76 +1635,6 @@
 
                                     ],
                       "description":  "",
-                      "features":  {
-
-                                   },
-                      "contact":  {
-
-                                  },
-                      "photos":  [
-
-                                 ],
-                      "recommended":  false,
-                      "popular":  false,
-                      "opened":  "",
-                      "updated":  "2026-12-13",
-                      "spotlight":  false
-                  },
-                  {
-                      "id":  "a39",
-                      "name":  "ต้มตุ๋น เนื้อต้ม\u0026คาเฟ่",
-                      "road":  "ถ.รามโกมุท",
-                      "area":  "ตำบลอาเนาะรู",
-                      "address":  "2/30 ถนนรามโกมุท ตำบลอาเนาะรู อำเภอเมืองปัตตานี",
-                      "mapsQuery":  "",
-                      "mapsUrl":  "",
-                      "hours":  {
-
-                                },
-                      "hoursText":  "",
-                      "statusNote":  "",
-                      "size":  "",
-                      "category":  "คาเฟ่",
-                      "priceRef":  null,
-                      "signature":  [
-
-                                    ],
-                      "description":  "ร้านอาหารฮาลาลและคาเฟ่บนถนนรามโกมุท",
-                      "features":  {
-                                       "halal":  true
-                                   },
-                      "contact":  {
-
-                                  },
-                      "photos":  [
-
-                                 ],
-                      "recommended":  false,
-                      "popular":  false,
-                      "opened":  "",
-                      "updated":  "2026-12-13",
-                      "spotlight":  false
-                  },
-                  {
-                      "id":  "a40",
-                      "name":  "Mixue สาขาหน้าไดอาน่าปัตตานี",
-                      "road":  "ถ.นาเกลือ",
-                      "area":  "ตำบลอาเนาะรู",
-                      "address":  "ถนนนาเกลือ ตำบลอาเนาะรู อำเภอเมืองปัตตานี",
-                      "mapsQuery":  "",
-                      "mapsUrl":  "",
-                      "hours":  {
-                                    "default":  "10:00-21:00"
-                                },
-                      "hoursText":  "10:00 - 21:00 น.",
-                      "statusNote":  "",
-                      "size":  "",
-                      "category":  "ชานม / ร้านน้ำ",
-                      "priceRef":  null,
-                      "signature":  [
-
-                                    ],
-                      "description":  "ร้านไอศกรีมและชานมแบรนด์ Mixue สาขาหน้าไดอาน่าปัตตานี",
                       "features":  {
 
                                    },
@@ -2207,45 +2048,6 @@
                       "spotlight":  false
                   },
                   {
-                      "id":  "a52",
-                      "name":  "Proof Studio Cafe",
-                      "road":  "ถ.มิตรภาพ",
-                      "area":  "ตำบลสะบารัง",
-                      "address":  "ย่านวงเวียนหอนาฬิกา / ถนนมิตรภาพ ตำบลสะบารัง อำเภอเมืองปัตตานี ปัตตานี 94000",
-                      "mapsQuery":  "",
-                      "mapsUrl":  "",
-                      "hours":  {
-                                    "default":  "10:30-23:30",
-                                    "tue":  ""
-                                },
-                      "hoursText":  "10:30 - 23:30 น. (ปิดวันอังคาร)",
-                      "statusNote":  "",
-                      "size":  "",
-                      "category":  "คาเฟ่",
-                      "priceRef":  null,
-                      "signature":  [
-                                        {
-                                            "name":  "Flat croissant",
-                                            "price":  ""
-                                        }
-                                    ],
-                      "description":  "คาเฟ่สไตล์เรโทรร่วมสมัยในย่านสะบารัง มีโซนที่นั่งหลากหลาย มุมถ่ายรูปเยอะ เครื่องดื่มเข้มข้น และเบเกอรีโฮมเมด",
-                      "features":  {
-
-                                   },
-                      "contact":  {
-
-                                  },
-                      "photos":  [
-
-                                 ],
-                      "recommended":  false,
-                      "popular":  false,
-                      "opened":  "",
-                      "updated":  "2026-12-13",
-                      "spotlight":  false
-                  },
-                  {
                       "id":  "a53",
                       "name":  "มหานม (Mahanom) สาขาโรงเหล้าสาย ข",
                       "road":  "ถ.สามัคคีสาย ข",
@@ -2349,111 +2151,6 @@
 
                                     ],
                       "description":  "ร้านมัทฉะและเครื่องดื่มตรงข้ามปาปาตากู ถนนสามัคคีสาย ข",
-                      "features":  {
-
-                                   },
-                      "contact":  {
-
-                                  },
-                      "photos":  [
-
-                                 ],
-                      "recommended":  false,
-                      "popular":  false,
-                      "opened":  "",
-                      "updated":  "2026-12-13",
-                      "spotlight":  false
-                  },
-                  {
-                      "id":  "a56",
-                      "name":  "AKITA CHA ชานมไข่มุก ปัตตานี",
-                      "road":  "ถ.ปากน้ำ",
-                      "area":  "ตำบลสะบารัง",
-                      "address":  "18 ถนนปากน้ำ ตำบลสะบารัง อำเภอเมืองปัตตานี (หน้ามินิบิ๊กซีปากน้ำ)",
-                      "mapsQuery":  "",
-                      "mapsUrl":  "",
-                      "hours":  {
-
-                                },
-                      "hoursText":  "08:30 น. เป็นต้นไป",
-                      "statusNote":  "",
-                      "size":  "",
-                      "category":  "ชานม",
-                      "priceRef":  null,
-                      "signature":  [
-
-                                    ],
-                      "description":  "ร้านชานมไข่มุกหน้ามินิบิ๊กซีปากน้ำ",
-                      "features":  {
-
-                                   },
-                      "contact":  {
-
-                                  },
-                      "photos":  [
-
-                                 ],
-                      "recommended":  false,
-                      "popular":  false,
-                      "opened":  "",
-                      "updated":  "2026-12-13",
-                      "spotlight":  false
-                  },
-                  {
-                      "id":  "a57",
-                      "name":  "นีชาไข่มุก (Nicha Bubble Tea)",
-                      "road":  "",
-                      "area":  "ตำบลสะบารัง",
-                      "address":  "ตำบลสะบารัง อำเภอเมืองปัตตานี (ตรงข้ามแบเฮงราชาไก่ทอด สายมอ)",
-                      "mapsQuery":  "",
-                      "mapsUrl":  "",
-                      "hours":  {
-
-                                },
-                      "hoursText":  "09:00 น. เป็นต้นไป",
-                      "statusNote":  "",
-                      "size":  "",
-                      "category":  "ชานม",
-                      "priceRef":  null,
-                      "signature":  [
-
-                                    ],
-                      "description":  "ร้านชานมไข่มุกย่านสาย ม.อ. ตำบลสะบารัง",
-                      "features":  {
-
-                                   },
-                      "contact":  {
-
-                                  },
-                      "photos":  [
-
-                                 ],
-                      "recommended":  false,
-                      "popular":  false,
-                      "opened":  "",
-                      "updated":  "2026-12-13",
-                      "spotlight":  false
-                  },
-                  {
-                      "id":  "a58",
-                      "name":  "น้ำปั่น ผลไม้สด (หน้าสงเคราะห์)",
-                      "road":  "",
-                      "area":  "ตำบลสะบารัง",
-                      "address":  "249/26 หน้าสงเคราะห์ ตำบลสะบารัง อำเภอเมืองปัตตานี",
-                      "mapsQuery":  "",
-                      "mapsUrl":  "",
-                      "hours":  {
-
-                                },
-                      "hoursText":  "เปิดถึง 23:30 น.",
-                      "statusNote":  "",
-                      "size":  "",
-                      "category":  "ร้านน้ำ",
-                      "priceRef":  null,
-                      "signature":  [
-
-                                    ],
-                      "description":  "ร้านน้ำผลไม้สดปั่นใกล้สนามฟุตบอลหญ้าเทียม หน้าสงเคราะห์",
                       "features":  {
 
                                    },
@@ -2750,41 +2447,6 @@
                       "spotlight":  false
                   },
                   {
-                      "id":  "a67",
-                      "name":  "CHINCHA ชานมไข่มุก ปัตตานี",
-                      "road":  "ถ.ปากน้ำ",
-                      "area":  "ตำบลบานา",
-                      "address":  "266/47 ปากน้ำ ตำบลบานา อำเภอเมืองปัตตานี (บ้านพักตำรวจ ข้าง สวท.)",
-                      "mapsQuery":  "",
-                      "mapsUrl":  "",
-                      "hours":  {
-
-                                },
-                      "hoursText":  "10:00 น. เป็นต้นไป",
-                      "statusNote":  "",
-                      "size":  "",
-                      "category":  "ชานม",
-                      "priceRef":  null,
-                      "signature":  [
-
-                                    ],
-                      "description":  "ร้านชานมไข่มุกย่านปากน้ำ ตำบลบานา",
-                      "features":  {
-
-                                   },
-                      "contact":  {
-
-                                  },
-                      "photos":  [
-
-                                 ],
-                      "recommended":  false,
-                      "popular":  false,
-                      "opened":  "",
-                      "updated":  "2026-12-13",
-                      "spotlight":  false
-                  },
-                  {
                       "id":  "a68",
                       "name":  "NO NAME CHA (โนเนมชา) ถนนนาเกลือ",
                       "road":  "ถ.นาเกลือ",
@@ -2992,6 +2654,45 @@
                       "popular":  false,
                       "opened":  "",
                       "updated":  "2026-12-13",
+                      "spotlight":  false
+                  },
+                  {
+                      "id":  "a74",
+                      "name":  "Fineday CAFÉ",
+                      "road":  "ถ.ปัตตานีภิรมย์",
+                      "area":  "ตำบลอาเนาะรู",
+                      "address":  "56 ถนนปัตตานีภิรมย์ ตำบลอาเนาะรู อำเภอเมืองปัตตานี ปัตตานี 94000",
+                      "mapsQuery":  "Fineday CAFÉ 56 ถนนปัตตานีภิรมย์ ปัตตานี",
+                      "mapsUrl":  "",
+                      "hours":  {
+
+                                },
+                      "hoursText":  "",
+                      "statusNote":  "",
+                      "size":  "",
+                      "category":  "คาเฟ่",
+                      "priceRef":  0,
+                      "signature":  [
+
+                                    ],
+                      "description":  "คาเฟ่บรรยากาศอบอุ่นย่านเมืองเก่าถนนปัตตานีภิรมย์",
+                      "features":  {
+
+                                   },
+                      "contact":  {
+
+                                  },
+                      "photos":  [
+                                     "images/cafes/a74/front.webp"
+                                 ],
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน Fineday CAFÉ",
+                                          "en":  "Photos: Fineday CAFÉ"
+                                      },
+                      "recommended":  false,
+                      "popular":  false,
+                      "opened":  "",
+                      "updated":  "2026-12-31",
                       "spotlight":  false
                   }
               ]
