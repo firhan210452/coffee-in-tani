@@ -802,7 +802,7 @@ function renderSpotlight() {
           ${cardTags(cafe).map(tag => `<span class="tag">${esc(tag)}</span>`).join("")}
         </div>
         <div class="card-actions">
-          <button class="btn" type="button" data-open-detail="${esc(cafe.id)}">${esc(t("detailBtn"))}</button>
+          <a class="btn" href="detail.html?id=${encodeURIComponent(cafe.id)}">${esc(t("detailBtn"))}</a>
           <a class="btn btn-outline" href="${esc(mapsDirUrl(cafe))}" target="_blank" rel="noopener">${esc(t("navigateBtn"))}</a>
         </div>
       </div>
@@ -952,7 +952,7 @@ function renderCafeGrid() {
         </div>
         ${tags.length ? `<div class="cafe-tags">${tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join("")}</div>` : ""}
         <div class="cafe-footer-actions">
-          <button class="btn btn-sm" type="button" data-open-detail="${esc(c.id)}">${esc(t("detailBtn"))}</button>
+          <a class="btn btn-sm" href="detail.html?id=${encodeURIComponent(c.id)}">${esc(t("detailBtn"))}</a>
           <a class="btn btn-outline btn-sm" href="${esc(mapsDirUrl(c))}" target="_blank" rel="noopener">${esc(t("navigateBtn"))}</a>
         </div>
       </div>
@@ -1777,6 +1777,17 @@ function bindEvents() {
       document.querySelectorAll("[data-page-thumb]").forEach(b => b.classList.toggle("is-active", b === pageThumb));
       return;
     }
+    const nextPhotoBtn = e.target.closest("[data-next-photo]");
+    if (nextPhotoBtn) {
+      const thumbs = [...document.querySelectorAll("[data-page-thumb]")];
+      if (thumbs.length) {
+        const curIdx = thumbs.findIndex(b => b.classList.contains("is-active"));
+        const nextBtn = thumbs[(curIdx + 1) % thumbs.length];
+        if (nextBtn) nextBtn.click();
+      }
+      return;
+    }
+
     if (e.target.closest("[data-copy-link]")) {
       const url = location.href;
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2184,6 +2195,19 @@ function renderDirectoryPage() {
   if (pagEl) pagEl.innerHTML = renderPaginationHTML(dirState.page, totalPages, "data-dir-page");
 }
 
+function amenityIconSVG(key) {
+  const map = {
+    wifi: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8a10 10 0 0 1 14 0M6 11a6 6 0 0 1 8 0M9 14.5a1.5 1.5 0 0 1 2 0"/><circle cx="10" cy="15.5" r=".8" fill="currentColor"/></svg>`,
+    power: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L5 11h5l-1 7 6-9h-5l1-7z"/></svg>`,
+    parking: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M8 14V6h3a2.5 2.5 0 0 1 0 5H8"/></svg>`,
+    aircon: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="4" width="15" height="7" rx="2"/><path d="M6 14.5c0 1 .8 1.5.8 2.5M10 14.5c0 1 .8 1.5.8 2.5M14 14.5c0 1 .8 1.5.8 2.5"/></svg>`,
+    outdoor: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 17V9M4 9c0-3.3 2.7-6 6-6s6 2.7 6 6H4z"/><path d="M5 17h10"/></svg>`,
+    prayer: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 3.5a6.5 6.5 0 1 0 3.5 11.5A5.2 5.2 0 1 1 13 3.5z"/></svg>`,
+    halal: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6 3v4.5c0 3.8-2.5 6.6-6 7.5-3.5-.9-6-3.7-6-7.5V5.5l6-3z"/><path d="M7.5 10l1.8 1.8 3.4-3.6"/></svg>`
+  };
+  return map[key] || map.wifi;
+}
+
 function renderDetailPage() {
   const banner = document.getElementById("detailBannerMount");
   const mount = document.getElementById("detailPageMount");
@@ -2215,7 +2239,7 @@ function renderDetailPage() {
         <h1 class="page-banner-title" style="margin:0;">${esc(cafe.name)}</h1>
       </div>
       <div class="meta-row" style="margin-bottom:.65rem;">
-        <span class="meta-item">${esc(cafe.road || cafe.area || t("defaultDistrict"))}</span>
+        <span class="meta-item"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>${esc(cafe.road || cafe.area || t("defaultDistrict"))}</span>
         <span class="status-dot ${st.open ? "is-open" : ""}">${esc(st.label)}</span>
         ${price ? `<span class="badge-price">${esc(price)}</span>` : ""}
         ${f.halal ? `<span class="badge-halal">✓ ${esc(t("halalBadge"))}</span>` : ""}
@@ -2230,10 +2254,13 @@ function renderDetailPage() {
             <img id="detailPageMainImg" src="${esc(photos[0])}" alt="${esc(photoAlt(cafe, 0))}"${photoFocusAttr(cafe, 0)} onerror="handleCafeImgError(this)">
             <span class="detail-photo-counter" id="detailPhotoCounter">1 / ${photos.length}</span>
           </div>
-          ${photos.length > 1 ? `<div class="detail-thumb-col">${photos.map((p, i) => `
-            <button class="detail-thumb${i === 0 ? " is-active" : ""}" type="button" data-page-thumb="${i}" data-src="${esc(p)}" data-alt="${esc(photoAlt(cafe, i))}" data-focus="${esc(photoFocus(cafe, i))}" data-total="${photos.length}">
-              <img src="${esc(p)}" alt="${esc(photoAlt(cafe, i))}"${photoFocusAttr(cafe, i)} loading="lazy" onerror="handleCafeImgError(this)">
-            </button>`).join("")}</div>` : ""}
+          ${photos.length > 1 ? `<div class="detail-thumb-col-wrap">
+            <div class="detail-thumb-col">${photos.map((p, i) => `
+              <button class="detail-thumb${i === 0 ? " is-active" : ""}" type="button" data-page-thumb="${i}" data-src="${esc(p)}" data-alt="${esc(photoAlt(cafe, i))}" data-focus="${esc(photoFocus(cafe, i))}" data-total="${photos.length}">
+                <img src="${esc(p)}" alt="${esc(photoAlt(cafe, i))}"${photoFocusAttr(cafe, i)} loading="lazy" onerror="handleCafeImgError(this)">
+              </button>`).join("")}</div>
+            <button class="detail-next-btn" type="button" data-next-photo aria-label="Next photo">›</button>
+          </div>` : ""}
         </div>
         ${credit ? `<p class="gallery-credit">${esc(credit)}</p>` : ""}
       </div>`
@@ -2276,8 +2303,8 @@ function renderDetailPage() {
     tabPanelHTML = `
       <div class="detail-cols">
         <div>
-          <h3 style="margin-bottom:.6rem;">${esc(t("tabDetails"))}</h3>
-          <p style="color:var(--espresso-2);line-height:1.75;">${esc(cafe.description || cafe.address || cafe.name)}</p>
+          <h3 class="detail-about-title"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 4c-5 0-9 3-10 8-1 3 1 5 4 4 5-1 8-5 8-10 0-1-1-2-2-2z"/><path d="M4 16l5-5"/></svg>${esc(state.lang === "en" ? "About this Cafe" : "เกี่ยวกับร้าน")}</h3>
+          <p style="color:var(--espresso-2);line-height:1.78;">${esc(cafe.description || cafe.address || cafe.name)}</p>
         </div>
         <div>
           <h3 style="margin-bottom:.6rem;">${esc(t("hoursHeading"))}</h3>
@@ -2291,41 +2318,51 @@ function renderDetailPage() {
     <div class="detail-top-grid">
       ${galleryHTML}
       <div class="detail-card">
-        <div class="detail-card-head"><span>${esc(t("infoHeading"))}</span></div>
-        <p style="font-size:.92rem;color:var(--espresso-2);"><strong>${esc(t("addressLabel"))}:</strong> ${esc(cafe.address || cafe.road || t("defaultDistrict"))}</p>
-        <p style="font-size:.92rem;color:var(--espresso-2);"><strong>${esc(t("hoursHeading"))}:</strong> ${esc(cafe.hoursText || st.label)}</p>
-        ${cafe.size ? `<p style="font-size:.92rem;color:var(--espresso-2);"><strong>${esc(t("sizeLabel"))}:</strong> ${esc(t("sizeNames")[cafe.size])} (${esc(t("sizeNotes")[cafe.size])})</p>` : ""}
-        ${activeFeatures.length ? `<div class="amenity-grid">${activeFeatures.map(k => `<div class="amenity-tile${k === "halal" ? " is-halal" : ""}">${esc(t("features")[k])}</div>`).join("")}</div>` : ""}
+        <div class="detail-card-head">
+          <span class="detail-head-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h10v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M14 9h1.5a2 2 0 0 1 0 4H14"/></svg>${esc(t("infoHeading"))}</span>
+        </div>
+        <div class="detail-info-list">
+          <div class="detail-info-row"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg><span>${esc(cafe.address || cafe.road || t("defaultDistrict"))}</span></div>
+          <div class="detail-info-row"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2" stroke-linecap="round"/></svg><span><strong class="${st.open ? "is-open-text" : ""}">${esc(st.open ? t("statusOpenShort") : t("statusClosedShort"))}</strong> · ${esc(cafe.hoursText || st.label)}</span></div>
+          ${cafe.size ? `<div class="detail-info-row"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 9h14"/></svg><span>${esc(t("sizeNames")[cafe.size])} (${esc(t("sizeNotes")[cafe.size])})</span></div>` : ""}
+        </div>
+        ${activeFeatures.length ? `<div class="amenity-grid">${activeFeatures.map(k => `<div class="amenity-tile${k === "halal" ? " is-halal" : ""}"><span class="amenity-icon-circle">${amenityIconSVG(k)}</span><span>${esc(t("features")[k])}</span></div>`).join("")}</div>` : ""}
       </div>
       <div class="detail-card">
         <div class="detail-card-head">
-          <span>${esc(t("navMap"))}</span>
+          <span class="detail-head-icon"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>${esc(state.lang === "en" ? "Location" : "พิกัดร้าน")}</span>
           <a class="btn btn-outline btn-sm" style="min-height:36px;padding:.25rem .75rem;font-size:.82rem;" href="${esc(mapsOpenUrl(cafe))}" target="_blank" rel="noopener">${esc(t("viewOnMapBtn"))}</a>
         </div>
-        <iframe class="detail-map-iframe" style="margin-top:0;height:180px;" src="${esc(mapsEmbedUrl(cafe))}" title="${esc(cafe.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <div class="detail-side-actions">
-          <a class="btn btn-sm" href="${esc(mapsDirUrl(cafe))}" target="_blank" rel="noopener">${esc(t("navigateBtn"))}</a>
-          <button class="btn btn-outline btn-sm" type="button" data-fav="${esc(cafe.id)}" aria-pressed="${isFav}">${esc(isFav ? t("inFavBtn") : t("addToFavBtn"))}</button>
-          <div class="share-bar">
-            <span>${esc(t("shareLabel"))}</span>
-            <div class="share-btns">
-              <button class="share-icon-btn" type="button" data-copy-link aria-label="Copy link">🔗</button>
-              <a class="share-icon-btn" href="https://social-plugins.line.me/lineit/share?url=${shareUrl}" target="_blank" rel="noopener" aria-label="Share on LINE">L</a>
-              <a class="share-icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener" aria-label="Share on Facebook">f</a>
-            </div>
-          </div>
-        </div>
+        <iframe class="detail-map-iframe" style="margin-top:0;height:210px;" src="${esc(mapsEmbedUrl(cafe))}" title="${esc(cafe.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="btn btn-sm" href="${esc(mapsDirUrl(cafe))}" target="_blank" rel="noopener">${esc(t("navigateBtn"))}</a>
       </div>
     </div>
 
-    <div class="detail-tabs-wrap">
-      <div class="detail-tabs" role="tablist">
-        <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="details" aria-selected="${detailTabState === "details"}">${esc(t("tabDetails"))}</button>
-        <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="menu" aria-selected="${detailTabState === "menu"}">${esc(t("tabMenu"))}</button>
-        <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="notes" aria-selected="${detailTabState === "notes"}">${esc(t("tabNotes"))}</button>
-        <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="photos" aria-selected="${detailTabState === "photos"}">${esc(t("tabPhotos"))}</button>
+    <div class="detail-bottom-grid">
+      <div class="detail-tabs-wrap" style="margin-top:0;">
+        <div class="detail-tabs" role="tablist">
+          <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="details" aria-selected="${detailTabState === "details"}">${esc(t("tabDetails"))}</button>
+          <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="menu" aria-selected="${detailTabState === "menu"}">${esc(t("tabMenu"))}</button>
+          <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="notes" aria-selected="${detailTabState === "notes"}">${esc(t("tabNotes"))}</button>
+          <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="photos" aria-selected="${detailTabState === "photos"}">${esc(t("tabPhotos"))}</button>
+        </div>
+        <div class="detail-tab-panel">${tabPanelHTML}</div>
       </div>
-      <div class="detail-tab-panel">${tabPanelHTML}</div>
+
+      <aside class="detail-side-actions">
+        <button class="detail-fav-card${isFav ? " is-fav" : ""}" type="button" data-fav="${esc(cafe.id)}" aria-pressed="${isFav}">
+          ${heartSVG()}
+          <span>${esc(isFav ? t("inFavBtn") : t("addToFavBtn"))}</span>
+        </button>
+        <div class="share-bar">
+          <span>${esc(t("shareLabel"))}</span>
+          <div class="share-btns">
+            <button class="share-icon-btn" type="button" data-copy-link aria-label="Copy link">🔗</button>
+            <a class="share-icon-btn" href="https://social-plugins.line.me/lineit/share?url=${shareUrl}" target="_blank" rel="noopener" aria-label="Share on LINE">L</a>
+            <a class="share-icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener" aria-label="Share on Facebook">f</a>
+          </div>
+        </div>
+      </aside>
     </div>`;
 }
 
