@@ -155,6 +155,35 @@ const I18N = {
     ariaSort: "เรียงลำดับร้าน",
     ariaClose: "ปิด",
     ariaBackToTop: "กลับขึ้นด้านบน",
+    cafesPageHeading: "คาเฟ่ทั้งหมดในเมืองปัตตานี",
+    sidebarTitle: "ตัวกรองการค้นหา",
+    halalOnlyOpt: "ร้านฮาลาลเท่านั้น",
+    mapPageSub: "ค้นหาร้านกาแฟตามย่านที่ต้องการ เลือกร้านเพื่อดูพิกัดและเปิดนำทางได้ทันที",
+    mapModeRoad: "แผนที่",
+    mapModeSat: "ดาวเทียม",
+    aboutQuoteLead: "“คาเฟ่เล็กๆ ในเมืองใหญ่ ที่เชื่อมโยงผู้คนหลากหลายวัฒนธรรมให้มาพบกัน ผ่านกาแฟแก้วหนึ่ง”",
+    aboutBannerSub: "Coffee in Tani คือเว็บไซต์รวบรวมข้อมูลร้านคาเฟ่ในเมืองปัตตานี เพื่อให้ทุกคนค้นหาร้านที่ใช่ได้ง่ายขึ้น ไม่ว่าจะเป็นคนท้องถิ่น นักเดินทาง หรือผู้ที่หลงใหลในกาแฟและบรรยากาศอันอบอุ่นของเมืองพหุวัฒนธรรมแห่งนี้",
+    aboutExploreBtn: "สำรวจคาเฟ่ในปัตตานี ›",
+    missionHeading: "สิ่งที่เรามุ่งมั่น",
+    mission1Title: "ค้นหาร้านคาเฟ่ได้ง่ายขึ้น",
+    mission1Desc: "รวบรวมข้อมูลร้านคาเฟ่ในปัตตานีพร้อมแผนที่ เวลาเปิด-ปิด และรายละเอียดที่ครบถ้วน",
+    mission2Title: "สนับสนุนร้านท้องถิ่น",
+    mission2Desc: "ช่วยให้ร้านคาเฟ่และร้านน้ำชาในเมืองปัตตานีเป็นที่รู้จักในวงกว้างมากยิ่งขึ้น",
+    mission3Title: "เชื่อมโยงผู้คนหลากหลาย",
+    mission3Desc: "ผ่านกาแฟและเรื่องเล่า สร้างมิตรภาพในเมืองที่มีความหลากหลายทางวัฒนธรรม",
+    statusOpenShort: "เปิดอยู่",
+    statusClosedShort: "ปิดอยู่",
+    recBadge: "คาเฟ่แนะนำ",
+    tabDetails: "รายละเอียด",
+    tabMenu: "เมนูแนะนำ",
+    tabNotes: "บันทึกส่วนตัว",
+    tabPhotos: "รูปภาพเพิ่มเติม",
+    viewOnMapBtn: "ดูบนแผนที่",
+    addToFavBtn: "เพิ่มในรายการโปรด",
+    inFavBtn: "อยู่ในรายการโปรดแล้ว",
+    shareLabel: "แชร์ร้านนี้",
+    toastLinkCopied: "คัดลอกลิงก์ร้านแล้ว",
+    foundTotal: n => `พบทั้งหมด ${n} ร้าน`,
     ariaFavAdd: name => `บันทึกร้าน ${name} เป็นร้านที่ถูกใจ`,
     ariaFavRemove: name => `นำร้าน ${name} ออกจากร้านที่ถูกใจ`,
     sizeNames: { S: "ร้านเล็ก", M: "ร้านกลาง", L: "ร้านใหญ่" },
@@ -305,6 +334,35 @@ const I18N = {
     ariaSort: "Sort cafes",
     ariaClose: "Close",
     ariaBackToTop: "Back to top",
+    cafesPageHeading: "All Cafes in Mueang Pattani",
+    sidebarTitle: "Search Filters",
+    halalOnlyOpt: "Verified Halal only",
+    mapPageSub: "Browse cafes across Pattani neighborhoods and open turn-by-turn directions instantly.",
+    mapModeRoad: "Map",
+    mapModeSat: "Satellite",
+    aboutQuoteLead: "“Small cafes in a heritage city—bringing diverse cultures together over a warm cup of coffee.”",
+    aboutBannerSub: "Coffee in Tani is a curated local guide to cafes and teahouses in Mueang Pattani, helping residents and visitors discover their next favorite seat with ease.",
+    aboutExploreBtn: "Explore Pattani Cafes ›",
+    missionHeading: "Our Mission",
+    mission1Title: "Easier Cafe Discovery",
+    mission1Desc: "Verified cafe details across Pattani with hours, menus, and direct map navigation.",
+    mission2Title: "Support Local Shops",
+    mission2Desc: "Helping independent Pattani cafes and traditional teahouses reach a wider audience.",
+    mission3Title: "Connect Communities",
+    mission3Desc: "Celebrating Pattani's multicultural warmth through coffee and local stories.",
+    statusOpenShort: "Open",
+    statusClosedShort: "Closed",
+    recBadge: "Featured Cafe",
+    tabDetails: "Details",
+    tabMenu: "Signature Menu",
+    tabNotes: "Personal Notes",
+    tabPhotos: "More Photos",
+    viewOnMapBtn: "View on Map",
+    addToFavBtn: "Save to Favorites",
+    inFavBtn: "Saved in Favorites",
+    shareLabel: "Share Cafe",
+    toastLinkCopied: "Cafe link copied",
+    foundTotal: n => `${n} cafes found`,
     ariaFavAdd: name => `Save ${name} to favorites`,
     ariaFavRemove: name => `Remove ${name} from favorites`,
     sizeNames: { S: "Cozy", M: "Medium", L: "Spacious" },
@@ -609,38 +667,45 @@ function renderFilterOptions() {
   const roads = allRoads();
   const cats = allCategories();
 
-  roadSel.innerHTML = `<option value="">${esc(t("allRoadsOpt"))}</option>` +
-    roads.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
-  roadSel.value = state.road;
-
-  sizeSel.innerHTML = `
-    <option value="">${esc(t("allSizesOpt"))}</option>
-    <option value="S">${esc(t("sizeSOpt"))}</option>
-    <option value="M">${esc(t("sizeMOpt"))}</option>
-    <option value="L">${esc(t("sizeLOpt"))}</option>`;
-  sizeSel.value = state.size;
-
-  const prevSubSize = subSizeSel.value || "M";
-  subSizeSel.innerHTML = `
-    <option value="S">${esc(t("sizeSOpt"))}</option>
-    <option value="M" selected>${esc(t("sizeMOpt"))}</option>
-    <option value="L">${esc(t("sizeLOpt"))}</option>`;
-  subSizeSel.value = prevSubSize;
-
-  catSel.innerHTML = `<option value="">${esc(t("allCatsOpt"))}</option>` +
-    cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-  catSel.value = state.category;
-
-  sortSel.innerHTML = `
-    <option value="featured">${esc(t("sortFeatured"))}</option>
-    <option value="name">${esc(t("sortName"))}</option>
-    <option value="price">${esc(t("sortPrice"))}</option>`;
-  sortSel.value = state.sort;
-
-  const prevMapRoad = mapRoadSel.value;
-  mapRoadSel.innerHTML = `<option value="">${esc(t("allRoadsOpt"))}</option>` +
-    roads.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
-  mapRoadSel.value = prevMapRoad;
+  if (roadSel) {
+    roadSel.innerHTML = `<option value="">${esc(t("allRoadsOpt"))}</option>` +
+      roads.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+    roadSel.value = state.road;
+  }
+  if (sizeSel) {
+    sizeSel.innerHTML = `
+      <option value="">${esc(t("allSizesOpt"))}</option>
+      <option value="S">${esc(t("sizeSOpt"))}</option>
+      <option value="M">${esc(t("sizeMOpt"))}</option>
+      <option value="L">${esc(t("sizeLOpt"))}</option>`;
+    sizeSel.value = state.size;
+  }
+  if (subSizeSel) {
+    const prevSubSize = subSizeSel.value || "M";
+    subSizeSel.innerHTML = `
+      <option value="S">${esc(t("sizeSOpt"))}</option>
+      <option value="M" selected>${esc(t("sizeMOpt"))}</option>
+      <option value="L">${esc(t("sizeLOpt"))}</option>`;
+    subSizeSel.value = prevSubSize;
+  }
+  if (catSel) {
+    catSel.innerHTML = `<option value="">${esc(t("allCatsOpt"))}</option>` +
+      cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    catSel.value = state.category;
+  }
+  if (sortSel) {
+    sortSel.innerHTML = `
+      <option value="featured">${esc(t("sortFeatured"))}</option>
+      <option value="name">${esc(t("sortName"))}</option>
+      <option value="price">${esc(t("sortPrice"))}</option>`;
+    sortSel.value = state.sort;
+  }
+  if (mapRoadSel) {
+    const prevMapRoad = mapRoadSel.value;
+    mapRoadSel.innerHTML = `<option value="">${esc(t("allRoadsOpt"))}</option>` +
+      roads.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+    mapRoadSel.value = prevMapRoad;
+  }
 }
 
 function renderChips() {
@@ -656,8 +721,10 @@ function renderChips() {
     const active = ch.id === "all" ? state.chips.size === 0 : state.chips.has(ch.id);
     return `<button class="chip" type="button" data-chip="${ch.id}" aria-pressed="${active}">${esc(ch.label)}</button>`;
   }).join("");
-  document.getElementById("desktopChips").innerHTML = html;
-  document.getElementById("mobileChips").innerHTML = html;
+  const d = document.getElementById("desktopChips");
+  const m = document.getElementById("mobileChips");
+  if (d) d.innerHTML = html;
+  if (m) m.innerHTML = html;
 }
 
 function photoAlt(cafe, index = 0) {
@@ -699,6 +766,7 @@ function getSpotlightCafe() {
 
 function renderSpotlight() {
   const mount = document.getElementById("spotlightMount");
+  if (!mount) return;
   const cafe = getSpotlightCafe();
   if (!cafe) { mount.innerHTML = ""; return; }
   const st = openStatus(cafe);
@@ -796,6 +864,7 @@ function getFilteredCafes() {
 
 function renderCafeGrid() {
   const grid = document.getElementById("cafeGrid");
+  if (!grid) return;
   const summaryEl = document.getElementById("resultSummary");
   const loadMoreBtn = document.getElementById("loadMoreBtn");
   grid.setAttribute("aria-busy", "false");
@@ -859,6 +928,7 @@ function renderCafeGrid() {
     const topBlock = hasPhoto
       ? `<div class="cafe-media">
            <img src="${esc(c.photos[0])}" alt="${esc(photoAlt(c, 0))}"${photoFocusAttr(c, 0)} loading="lazy" onerror="handleCafeImgError(this)">
+           <span class="card-status-pill${st.open ? " is-open" : ""}">${esc(st.open ? t("statusOpenShort") : t("statusClosedShort"))}</span>
            ${photoCountBadgeHTML(c)}
            <button class="fav-btn${isFav ? " is-fav" : ""}" type="button" data-fav="${esc(c.id)}" aria-pressed="${isFav}" aria-label="${esc(favLabel)}">${heartSVG()}</button>
          </div>`
@@ -894,6 +964,8 @@ function renderCafeGrid() {
 
 let statsCounted = false;
 function renderStoryAndStats() {
+  const mount = document.getElementById("storyMount");
+  if (!mount) return;
   const s = DATA.story || {};
   const totalCafes = DATA.cafes.length;
   const totalRoads = allRoads().length;
@@ -1012,6 +1084,7 @@ function renderAboutAndFooter() {
   const prose = document.getElementById("aboutProse");
   const table = document.getElementById("criteriaTable");
 
+  if (prose && table) {
   if (state.lang === "en") {
     prose.innerHTML = `
       <p><strong>Coffee in Tani</strong> is an editorial travel guide to cafes, slow bars, and traditional teahouses across Mueang Pattani, created as a Year 3 Vocational Certificate capstone in Digital Business Technology at <strong>${esc(schoolEn)}</strong>.</p>
@@ -1040,6 +1113,7 @@ function renderAboutAndFooter() {
         <tr><td>ราคาอ้างอิง</td><td>แสดงราคาเครื่องดื่มมาตรฐานเป็นบาท เพื่อให้เทียบระหว่างร้านได้ง่าย</td></tr>
         <tr><td>ป้ายฮาลาล</td><td>แสดงเฉพาะร้านที่ยืนยันข้อมูลจากการสำรวจจริง</td></tr>
       </tbody>`;
+  }
   }
 
   // ซ่อนแถวอีเมล/โทรศัพท์เมื่อยังไม่มีข้อมูลติดต่อจริง (ไม่แสดงค่าตัวอย่าง example.com / XXX)
@@ -1094,8 +1168,10 @@ function renderAboutAndFooter() {
 }
 
 function updateFavCounts() {
+  const el = document.getElementById("favCountBadge");
+  if (!el) return;
   const n = getFavorites().length;
-  document.getElementById("favCountBadge").textContent = n ? ` (${n})` : "";
+  el.textContent = n ? ` (${n})` : "";
 }
 
 /* ---------- 7) โมดอลรายละเอียดร้าน & บันทึกส่วนตัว ---------- */
@@ -1374,16 +1450,17 @@ function syncRouteWithHash() {
   const hash = location.hash;
   const detailModal = document.getElementById("detailModal");
   const mapModal = document.getElementById("mapModal");
+  if (!detailModal && !mapModal) return;
 
-  if (hash.startsWith("#cafe=")) {
-    if (mapModal.open) mapModal.close();
+  if (hash.startsWith("#cafe=") && detailModal) {
+    if (mapModal && mapModal.open) mapModal.close();
     openDetailModal(decodeURIComponent(hash.slice(6)), true);
-  } else if (hash === "#map") {
-    if (detailModal.open) detailModal.close();
+  } else if (hash === "#map" && mapModal) {
+    if (detailModal && detailModal.open) detailModal.close();
     openMapModal(null, true);
   } else {
-    if (detailModal.open) detailModal.close();
-    if (mapModal.open) mapModal.close();
+    if (detailModal && detailModal.open) detailModal.close();
+    if (mapModal && mapModal.open) mapModal.close();
   }
 }
 
@@ -1397,14 +1474,15 @@ function setupScrollSpy() {
 
   // เลื่อนกลับบนสุดให้ไฮไลต์ "หน้าแรก" เสมอ + แสดง/ซ่อนปุ่มกลับขึ้นด้านบน
   const btt = document.getElementById("backToTop");
+  const isHome = (document.body.dataset.page || "home") === "home";
   function syncScrollTopUI() {
-    if (window.scrollY < 80) setActiveNav("top");
+    if (isHome && window.scrollY < 80) setActiveNav("top");
     if (btt) btt.hidden = window.scrollY <= 520;
   }
   window.addEventListener("scroll", syncScrollTopUI, { passive: true });
   syncScrollTopUI();
 
-  if (!("IntersectionObserver" in window)) return;
+  if (!isHome || !("IntersectionObserver" in window)) return;
   const sections = ["hero", "cafes", "about"]
     .map(id => document.getElementById(id))
     .filter(Boolean);
@@ -1463,8 +1541,14 @@ function applyLanguage() {
   syncStartCards();
   updateFavCounts();
 
+  const page = document.body.dataset.page || "home";
+  if (page === "cafes") renderDirectoryPage();
+  else if (page === "detail") renderDetailPage();
+  else if (page === "map") renderMapPage();
+
   // หากกำลังเปิด Detail Modal อยู่ อัปเดตภาษาข้างในทันที
-  if (document.getElementById("detailModal").open && state.openDetailId) {
+  const dm = document.getElementById("detailModal");
+  if (dm && dm.open && state.openDetailId) {
     openDetailModal(state.openDetailId, true);
   }
 }
@@ -1644,6 +1728,65 @@ function bindEvents() {
       return;
     }
 
+    // Pagination (cafes.html & map.html)
+    const dirPageBtn = e.target.closest("[data-dir-page]");
+    if (dirPageBtn) {
+      dirState.page = Number(dirPageBtn.dataset.dirPage) || 1;
+      renderDirectoryPage();
+      window.scrollTo({ top: 180, behavior: "smooth" });
+      return;
+    }
+    const mapPageBtn = e.target.closest("[data-map-page]");
+    if (mapPageBtn) {
+      mapPageState.page = Number(mapPageBtn.dataset.mapPage) || 1;
+      renderMapPage();
+      return;
+    }
+    const mapChipBtn = e.target.closest("[data-map-chip]");
+    if (mapChipBtn) {
+      mapPageState.chip = mapChipBtn.dataset.mapChip;
+      mapPageState.page = 1;
+      renderMapPage();
+      return;
+    }
+    const mapCardBtn = e.target.closest("[data-map-card]");
+    if (mapCardBtn) {
+      mapPageState.activeId = mapCardBtn.dataset.mapCard;
+      renderMapPage();
+      return;
+    }
+
+    // detail.html tabs, gallery thumb swap & copy link
+    const tabBtn = e.target.closest("[data-detail-tab]");
+    if (tabBtn) {
+      detailTabState = tabBtn.dataset.detailTab;
+      renderDetailPage();
+      return;
+    }
+    const pageThumb = e.target.closest("[data-page-thumb]");
+    if (pageThumb) {
+      const idx = Number(pageThumb.dataset.pageThumb) || 0;
+      const img = document.getElementById("detailPageMainImg");
+      const counter = document.getElementById("detailPhotoCounter");
+      if (img) {
+        img.src = pageThumb.dataset.src;
+        if (pageThumb.dataset.alt) img.alt = pageThumb.dataset.alt;
+        img.style.objectPosition = pageThumb.dataset.focus || "";
+      }
+      if (counter) counter.textContent = `${idx + 1} / ${pageThumb.dataset.total}`;
+      document.querySelectorAll("[data-page-thumb]").forEach(b => b.classList.toggle("is-active", b === pageThumb));
+      return;
+    }
+    if (e.target.closest("[data-copy-link]")) {
+      const url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast(t("toastLinkCopied"))).catch(() => showToast(url));
+      } else {
+        showToast(url);
+      }
+      return;
+    }
+
     if (e.target.closest("[data-close-drawer]")) {
       toggleMobileDrawer(false);
     }
@@ -1651,9 +1794,8 @@ function bindEvents() {
 
   // รองรับกด Esc เพื่อปิด Modal และล้าง Hash
   ["detailModal", "mapModal"].forEach(id => {
-    document.getElementById(id).addEventListener("cancel", () => {
-      setTimeout(cleanupModalHash, 0);
-    });
+    const dlg = document.getElementById(id);
+    if (dlg) dlg.addEventListener("cancel", () => setTimeout(cleanupModalHash, 0));
   });
 
   // ปุ่ม Back / แชร์ลิงก์ผ่าน hash
@@ -1664,7 +1806,8 @@ function bindEvents() {
   window.addEventListener("hashchange", syncRouteWithHash);
 
   // Mobile Menu & Search toggles + คำใบ้ค้นหาบน Hero มือถือ
-  document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  if (mobileMenuBtn) mobileMenuBtn.addEventListener("click", () => {
     const open = !document.getElementById("mobileDrawer").classList.contains("is-open");
     toggleMobileDrawer(open);
     if (open) toggleMobileSearch(false);
@@ -1674,89 +1817,152 @@ function bindEvents() {
     toggleMobileDrawer(false);
     document.getElementById("mobileSearchInput").focus();
   }
-  document.getElementById("mobileSearchBtn").addEventListener("click", () => {
+  const mobileSearchBtn = document.getElementById("mobileSearchBtn");
+  if (mobileSearchBtn) mobileSearchBtn.addEventListener("click", () => {
     const open = !document.getElementById("mobileSearchBar").classList.contains("is-open");
     if (open) openMobileSearchPanel();
     else toggleMobileSearch(false);
   });
-  document.getElementById("mobileSearchHintBtn").addEventListener("click", openMobileSearchPanel);
+  const mobileSearchHintBtn = document.getElementById("mobileSearchHintBtn");
+  if (mobileSearchHintBtn) mobileSearchHintBtn.addEventListener("click", openMobileSearchPanel);
 
-  // Sync search inputs
+  // Sync search inputs (on non-home/non-cafes pages, navigate to cafes.html?q=...)
   function applySearch(val, scrollToCafes = false) {
+    const page = document.body.dataset.page || "home";
+    if (page !== "home" && page !== "cafes") {
+      location.href = "cafes.html?q=" + encodeURIComponent(val.trim());
+      return;
+    }
     state.q = val;
     state.shown = PAGE_SIZE;
-    document.getElementById("filterQ").value = val;
-    document.getElementById("navSearchInput").value = val;
-    document.getElementById("mobileSearchInput").value = val;
-    renderCafeGrid();
-    if (scrollToCafes) document.getElementById("cafes").scrollIntoView({ behavior: "smooth" });
+    dirState.page = 1;
+    ["filterQ", "sideQ", "navSearchInput", "mobileSearchInput"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    });
+    if (page === "cafes") renderDirectoryPage();
+    else {
+      renderCafeGrid();
+      if (scrollToCafes) {
+        const c = document.getElementById("cafes");
+        if (c) c.scrollIntoView({ behavior: "smooth" });
+      }
+    }
   }
 
   let debounce;
-  document.getElementById("filterQ").addEventListener("input", e => {
+  const filterQEl = document.getElementById("filterQ");
+  if (filterQEl) filterQEl.addEventListener("input", e => {
     clearTimeout(debounce);
     debounce = setTimeout(() => applySearch(e.target.value, false), 180);
   });
-  document.getElementById("heroFilterForm").addEventListener("submit", e => {
+  const sideQEl = document.getElementById("sideQ");
+  if (sideQEl) sideQEl.addEventListener("input", e => {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => applySearch(e.target.value, false), 180);
+  });
+  const heroForm = document.getElementById("heroFilterForm");
+  if (heroForm) heroForm.addEventListener("submit", e => {
     e.preventDefault();
     applySearch(document.getElementById("filterQ").value, true);
   });
-  document.getElementById("navSearchForm").addEventListener("submit", e => {
+  const navSearchForm = document.getElementById("navSearchForm");
+  if (navSearchForm) navSearchForm.addEventListener("submit", e => {
     e.preventDefault();
     applySearch(document.getElementById("navSearchInput").value, true);
   });
-  document.getElementById("mobileSearchForm").addEventListener("submit", e => {
+  const mobileSearchForm = document.getElementById("mobileSearchForm");
+  if (mobileSearchForm) mobileSearchForm.addEventListener("submit", e => {
     e.preventDefault();
     applySearch(document.getElementById("mobileSearchInput").value, true);
     toggleMobileSearch(false);
   });
 
-  // Dropdown filters
-  document.getElementById("filterRoad").addEventListener("change", e => {
-    state.road = e.target.value;
+  // Dropdown filters (works on both home and cafes.html)
+  const onDirOrHomeFilter = () => {
     state.shown = PAGE_SIZE;
-    renderCafeGrid();
-  });
-  document.getElementById("filterSize").addEventListener("change", e => {
-    state.size = e.target.value;
-    state.shown = PAGE_SIZE;
-    renderCafeGrid();
-  });
-  document.getElementById("filterCategory").addEventListener("change", e => {
-    state.category = e.target.value;
-    state.shown = PAGE_SIZE;
-    renderCafeGrid();
-  });
-  document.getElementById("sortSelect").addEventListener("change", e => {
-    state.sort = e.target.value;
-    renderCafeGrid();
-  });
+    dirState.page = 1;
+    if ((document.body.dataset.page || "home") === "cafes") renderDirectoryPage();
+    else renderCafeGrid();
+  };
+  const fRoad = document.getElementById("filterRoad");
+  if (fRoad) fRoad.addEventListener("change", e => { state.road = e.target.value; onDirOrHomeFilter(); });
+  const fSize = document.getElementById("filterSize");
+  if (fSize) fSize.addEventListener("change", e => { state.size = e.target.value; onDirOrHomeFilter(); });
+  const fCat = document.getElementById("filterCategory");
+  if (fCat) fCat.addEventListener("change", e => { state.category = e.target.value; onDirOrHomeFilter(); });
+  const sortSel = document.getElementById("sortSelect");
+  if (sortSel) sortSel.addEventListener("change", e => { state.sort = e.target.value; onDirOrHomeFilter(); });
 
-  // Toolbar toggles
-  document.getElementById("favOnlyBtn").addEventListener("click", e => {
+  // Toolbar toggles (home)
+  const favBtn = document.getElementById("favOnlyBtn");
+  if (favBtn) favBtn.addEventListener("click", e => {
     state.favOnly = !state.favOnly;
     state.shown = PAGE_SIZE;
     e.currentTarget.setAttribute("aria-pressed", String(state.favOnly));
     renderCafeGrid();
   });
-  document.getElementById("openNowBtn").addEventListener("click", e => {
+  const openBtn = document.getElementById("openNowBtn");
+  if (openBtn) openBtn.addEventListener("click", e => {
     state.openOnly = !state.openOnly;
     state.shown = PAGE_SIZE;
     e.currentTarget.setAttribute("aria-pressed", String(state.openOnly));
     syncStartCards();
     renderCafeGrid();
   });
-  document.getElementById("loadMoreBtn").addEventListener("click", () => {
+  const loadMoreBtn = document.getElementById("loadMoreBtn");
+  if (loadMoreBtn) loadMoreBtn.addEventListener("click", () => {
     state.shown += PAGE_SIZE;
     renderCafeGrid();
   });
 
   // Map modal filters
-  document.getElementById("mapSearchInput").addEventListener("input", renderMapList);
-  document.getElementById("mapRoadSelect").addEventListener("change", renderMapList);
+  const mapSearchInput = document.getElementById("mapSearchInput");
+  if (mapSearchInput) mapSearchInput.addEventListener("input", renderMapList);
+  const mapRoadSelect = document.getElementById("mapRoadSelect");
+  if (mapRoadSelect) mapRoadSelect.addEventListener("change", renderMapList);
+
+  // cafes.html sidebar checkboxes & view toggle
+  const bindSideCheck = (id, fn) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("change", () => { fn(el.checked); onDirOrHomeFilter(); });
+  };
+  bindSideCheck("sideHalal", v => v ? state.chips.add("halal") : state.chips.delete("halal"));
+  bindSideCheck("sideWifi", v => v ? state.chips.add("wifi") : state.chips.delete("wifi"));
+  bindSideCheck("sidePower", v => v ? state.chips.add("power") : state.chips.delete("power"));
+  bindSideCheck("sideParking", v => v ? state.chips.add("parking") : state.chips.delete("parking"));
+  bindSideCheck("sideOpenNow", v => { state.openOnly = v; });
+  bindSideCheck("sideFavOnly", v => { state.favOnly = v; });
+  const sideResetBtn = document.getElementById("sideResetBtn");
+  if (sideResetBtn) sideResetBtn.addEventListener("click", () => {
+    resetAllFilters();
+    ["sideQ"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+    ["sideHalal","sideWifi","sidePower","sideParking","sideOpenNow","sideFavOnly"].forEach(id => {
+      const el = document.getElementById(id); if (el) el.checked = false;
+    });
+    dirState.page = 1;
+    renderDirectoryPage();
+  });
+  const vg = document.getElementById("viewGridBtn");
+  const vl = document.getElementById("viewListBtn");
+  if (vg && vl) {
+    vg.addEventListener("click", () => { dirState.view = "grid"; vg.setAttribute("aria-pressed", "true"); vl.setAttribute("aria-pressed", "false"); renderDirectoryPage(); });
+    vl.addEventListener("click", () => { dirState.view = "list"; vl.setAttribute("aria-pressed", "true"); vg.setAttribute("aria-pressed", "false"); renderDirectoryPage(); });
+  }
+
+  // map.html controls
+  const mapPageSearch = document.getElementById("mapPageSearch");
+  if (mapPageSearch) mapPageSearch.addEventListener("input", e => { mapPageState.q = e.target.value; mapPageState.page = 1; renderMapPage(); });
+  const mtRoad = document.getElementById("mapTypeRoad");
+  const mtSat = document.getElementById("mapTypeSat");
+  if (mtRoad && mtSat) {
+    mtRoad.addEventListener("click", () => { mapPageState.mode = "m"; mtRoad.setAttribute("aria-pressed", "true"); mtSat.setAttribute("aria-pressed", "false"); updateMapPageStage(); });
+    mtSat.addEventListener("click", () => { mapPageState.mode = "k"; mtSat.setAttribute("aria-pressed", "true"); mtRoad.setAttribute("aria-pressed", "false"); updateMapPageStage(); });
+  }
 
   // ฟอร์มแนะนำร้านใหม่: บันทึกฉบับร่าง + เปิด mailto: อัตโนมัติหากตั้งค่า contactEmail ไว้
-  document.getElementById("submitCafeForm").addEventListener("submit", e => {
+  const submitForm = document.getElementById("submitCafeForm");
+  if (submitForm) submitForm.addEventListener("submit", e => {
     e.preventDefault();
     const form = e.currentTarget;
     const draft = {
@@ -1800,8 +2006,8 @@ function bindEvents() {
     }
   });
 
-  // บันทึกโน้ตส่วนตัวภายใน Detail Modal
-  document.getElementById("detailModalBody").addEventListener("submit", e => {
+  // บันทึกโน้ตส่วนตัว (รองรับทั้ง Detail Modal และ detail.html)
+  document.addEventListener("submit", e => {
     const form = e.target.closest("#noteForm");
     if (!form) return;
     e.preventDefault();
@@ -1817,7 +2023,8 @@ function bindEvents() {
     map[cafeId] = list;
     writeStorage(STORAGE_KEYS.notes, map);
     showToast(t("toastNoteSaved"));
-    openDetailModal(cafeId, true);
+    if ((document.body.dataset.page || "home") === "detail") renderDetailPage();
+    else openDetailModal(cafeId, true);
   });
 }
 
@@ -1841,14 +2048,14 @@ function resetAllFilters() {
   state.openOnly = false;
   state.shown = PAGE_SIZE;
 
-  document.getElementById("filterQ").value = "";
-  document.getElementById("navSearchInput").value = "";
-  document.getElementById("mobileSearchInput").value = "";
-  document.getElementById("filterRoad").value = "";
-  document.getElementById("filterSize").value = "";
-  document.getElementById("filterCategory").value = "";
-  document.getElementById("favOnlyBtn").setAttribute("aria-pressed", "false");
-  document.getElementById("openNowBtn").setAttribute("aria-pressed", "false");
+  ["filterQ", "sideQ", "navSearchInput", "mobileSearchInput", "filterRoad", "filterSize", "filterCategory"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  ["favOnlyBtn", "openNowBtn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute("aria-pressed", "false");
+  });
 
   renderChips();
   syncStartCards();
@@ -1857,11 +2064,16 @@ function resetAllFilters() {
 
 function handleInitialParams() {
   const params = new URLSearchParams(location.search);
-  if (params.get("q")) { state.q = params.get("q"); document.getElementById("filterQ").value = state.q; }
-  if (params.get("road")) { state.road = params.get("road"); document.getElementById("filterRoad").value = state.road; }
-  if (params.get("size")) { state.size = params.get("size"); document.getElementById("filterSize").value = state.size; }
-  if (params.get("cat")) { state.category = params.get("cat"); document.getElementById("filterCategory").value = state.category; }
-  if (params.toString()) renderCafeGrid();
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  if (params.get("q")) { state.q = params.get("q"); setVal("filterQ", state.q); setVal("sideQ", state.q); setVal("navSearchInput", state.q); }
+  if (params.get("road")) { state.road = params.get("road"); setVal("filterRoad", state.road); }
+  if (params.get("size")) { state.size = params.get("size"); setVal("filterSize", state.size); }
+  if (params.get("cat")) { state.category = params.get("cat"); setVal("filterCategory", state.category); }
+  if (params.toString()) {
+    const page = document.body.dataset.page || "home";
+    if (page === "cafes") renderDirectoryPage();
+    else renderCafeGrid();
+  }
   syncRouteWithHash();
 
   // หากเข้าลิงก์พร้อม anchor เช่น index.html#about หรือ index.html#cafes ให้เลื่อนซ้ำหลัง JS เรนเดอร์เสร็จ
@@ -1875,6 +2087,339 @@ function handleInitialParams() {
       window.addEventListener("load", () => requestAnimationFrame(scrollToHash), { once: true });
     }
   }
+}
+
+/* ---------- 15) Dedicated Subpages: cafes.html / detail.html / map.html ---------- */
+const dirState = { page: 1, perPage: 9, view: "grid" };
+let detailTabState = "details";
+const mapPageState = { q: "", chip: "all", page: 1, perPage: 6, activeId: null, mode: "m" };
+
+function renderPaginationHTML(cur, totalPages, attrName) {
+  if (totalPages <= 1) return "";
+  const btns = [];
+  btns.push(`<button class="page-btn" type="button" ${attrName}="${cur - 1}" ${cur <= 1 ? "disabled" : ""} aria-label="Previous">←</button>`);
+  const start = Math.max(1, cur - 2);
+  const end = Math.min(totalPages, start + 4);
+  for (let i = start; i <= end; i++) {
+    btns.push(`<button class="page-btn${i === cur ? " is-active" : ""}" type="button" ${attrName}="${i}" aria-current="${i === cur ? "page" : "false"}">${i}</button>`);
+  }
+  btns.push(`<button class="page-btn" type="button" ${attrName}="${cur + 1}" ${cur >= totalPages ? "disabled" : ""} aria-label="Next">→</button>`);
+  return btns.join("");
+}
+
+function renderDirectoryPage() {
+  const grid = document.getElementById("dirCafeGrid");
+  const countEl = document.getElementById("dirResultCount");
+  const pagEl = document.getElementById("dirPagination");
+  if (!grid) return;
+  grid.setAttribute("aria-busy", "false");
+  grid.classList.toggle("is-list", dirState.view === "list");
+
+  const tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const favIds = getFavorites();
+  let list = DATA.cafes.filter(c => matchesCafe(c, { ignoreOpen: false, favIds, spotlight: null, filtering: true, tokens }));
+  if (state.sort === "name") list.sort((a, b) => a.name.localeCompare(b.name, "th"));
+  else if (state.sort === "price") list.sort((a, b) => (a.priceRef || 9999) - (b.priceRef || 9999));
+  else {
+    const score = c => (c.photos && c.photos.length ? 4 : 0) + (c.recommended ? 2 : 0) + (c.popular ? 1 : 0);
+    list.sort((a, b) => score(b) - score(a));
+  }
+
+  if (countEl) countEl.textContent = t("foundTotal")(list.length);
+  const totalPages = Math.max(1, Math.ceil(list.length / dirState.perPage));
+  if (dirState.page > totalPages) dirState.page = totalPages;
+  const slice = list.slice((dirState.page - 1) * dirState.perPage, dirState.page * dirState.perPage);
+
+  if (!slice.length) {
+    grid.innerHTML = `<div class="empty-state"><h3>${esc(t("emptyTitle"))}</h3><p>${esc(t("emptyDesc"))}</p></div>`;
+    if (pagEl) pagEl.innerHTML = "";
+    return;
+  }
+
+  grid.innerHTML = slice.map((c, idx) => {
+    const isFav = favIds.includes(c.id);
+    const favLabel = isFav ? t("ariaFavRemove")(c.name) : t("ariaFavAdd")(c.name);
+    const st = openStatus(c);
+    const price = priceHint(c);
+    const tags = cardTags(c);
+    const f = c.features || {};
+    const hasPhoto = Boolean(c.photos && c.photos.length);
+    const toneClass = idx % 3 === 1 ? " tone-2" : (idx % 3 === 2 ? " tone-3" : "");
+    const detailHref = "detail.html?id=" + encodeURIComponent(c.id);
+
+    const topBlock = hasPhoto
+      ? `<div class="cafe-media">
+           <img src="${esc(c.photos[0])}" alt="${esc(photoAlt(c, 0))}"${photoFocusAttr(c, 0)} loading="lazy" onerror="handleCafeImgError(this)">
+           <span class="card-status-pill${st.open ? " is-open" : ""}">${esc(st.open ? t("statusOpenShort") : t("statusClosedShort"))}</span>
+           ${photoCountBadgeHTML(c)}
+           <button class="fav-btn${isFav ? " is-fav" : ""}" type="button" data-fav="${esc(c.id)}" aria-pressed="${isFav}" aria-label="${esc(favLabel)}">${heartSVG()}</button>
+         </div>`
+      : `<div class="cafe-compact-head">
+           <div class="cafe-monogram${toneClass}" aria-hidden="true">${esc(monogramText(c.name))}</div>
+           <button class="fav-btn is-inline${isFav ? " is-fav" : ""}" type="button" data-fav="${esc(c.id)}" aria-pressed="${isFav}" aria-label="${esc(favLabel)}">${heartSVG()}</button>
+         </div>`;
+
+    return `<article class="cafe-card${hasPhoto ? "" : " is-compact"}">
+      ${topBlock}
+      <div class="cafe-body">
+        <h3 class="cafe-title"><a href="${esc(detailHref)}" style="text-decoration:none;">${esc(c.name)}</a></h3>
+        <div class="cafe-meta">
+          <span>${esc(c.road || c.area || t("defaultDistrict"))}</span>
+          ${price ? `<span>${esc(price)}</span>` : ""}
+        </div>
+        <div class="cafe-badges">
+          ${!hasPhoto ? `<span class="status-dot ${st.open ? "is-open" : ""}">${esc(st.label)}</span>` : ""}
+          ${f.halal ? `<span class="badge-halal">✓ ${esc(t("halalBadge"))}</span>` : ""}
+        </div>
+        <div class="card-bottom-row">
+          <div class="cafe-tags">${tags.map(tag => `<span class="tag">${esc(tag)}</span>`).join("")}</div>
+          <a class="card-arrow-btn" href="${esc(detailHref)}" aria-label="${esc(t("detailBtn"))} ${esc(c.name)}">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h10M11 6l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  if (pagEl) pagEl.innerHTML = renderPaginationHTML(dirState.page, totalPages, "data-dir-page");
+}
+
+function renderDetailPage() {
+  const banner = document.getElementById("detailBannerMount");
+  const mount = document.getElementById("detailPageMount");
+  if (!mount || !DATA.cafes.length) return;
+  const params = new URLSearchParams(location.search);
+  const id = params.get("id") || (DATA.cafes[0] && DATA.cafes[0].id);
+  const cafe = DATA.cafes.find(c => c.id === id) || DATA.cafes[0];
+  if (!cafe) return;
+
+  document.title = `${cafe.name} — Coffee in Tani`;
+  const st = openStatus(cafe);
+  const price = priceHint(cafe);
+  const f = cafe.features || {};
+  const photos = cafe.photos || [];
+  const credit = photoCreditText(cafe);
+  const isFav = getFavorites().includes(cafe.id);
+  const todayKey = DAY_KEYS[bangkokNow().day];
+  const week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+
+  if (banner) {
+    banner.innerHTML = `
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">${esc(t("navHome"))}</a><span aria-hidden="true">›</span>
+        <a href="cafes.html">${esc(t("navCafes"))}</a><span aria-hidden="true">›</span>
+        <span>${esc(cafe.name)}</span>
+      </nav>
+      <div class="detail-hero-head">
+        ${cafe.recommended || cafe.spotlight ? `<span class="detail-rec-badge">★ ${esc(t("recBadge"))}</span>` : ""}
+        <h1 class="page-banner-title" style="margin:0;">${esc(cafe.name)}</h1>
+      </div>
+      <div class="meta-row" style="margin-bottom:.65rem;">
+        <span class="meta-item">${esc(cafe.road || cafe.area || t("defaultDistrict"))}</span>
+        <span class="status-dot ${st.open ? "is-open" : ""}">${esc(st.label)}</span>
+        ${price ? `<span class="badge-price">${esc(price)}</span>` : ""}
+        ${f.halal ? `<span class="badge-halal">✓ ${esc(t("halalBadge"))}</span>` : ""}
+      </div>
+      <div class="cafe-tags">${cardTags(cafe).map(tag => `<span class="tag">${esc(tag)}</span>`).join("")}</div>`;
+  }
+
+  const galleryHTML = photos.length
+    ? `<div>
+        <div class="detail-gallery-split${photos.length === 1 ? " single-photo" : ""}">
+          <div class="detail-main-stage">
+            <img id="detailPageMainImg" src="${esc(photos[0])}" alt="${esc(photoAlt(cafe, 0))}"${photoFocusAttr(cafe, 0)} onerror="handleCafeImgError(this)">
+            <span class="detail-photo-counter" id="detailPhotoCounter">1 / ${photos.length}</span>
+          </div>
+          ${photos.length > 1 ? `<div class="detail-thumb-col">${photos.map((p, i) => `
+            <button class="detail-thumb${i === 0 ? " is-active" : ""}" type="button" data-page-thumb="${i}" data-src="${esc(p)}" data-alt="${esc(photoAlt(cafe, i))}" data-focus="${esc(photoFocus(cafe, i))}" data-total="${photos.length}">
+              <img src="${esc(p)}" alt="${esc(photoAlt(cafe, i))}"${photoFocusAttr(cafe, i)} loading="lazy" onerror="handleCafeImgError(this)">
+            </button>`).join("")}</div>` : ""}
+        </div>
+        ${credit ? `<p class="gallery-credit">${esc(credit)}</p>` : ""}
+      </div>`
+    : `<div class="detail-main-stage">${archPlaceholderHTML()}</div>`;
+
+  const activeFeatures = Object.keys(t("features")).filter(k => f[k]);
+  const hoursTbl = cafe.statusNote
+    ? `<p style="color:#B83A2D;font-weight:600;">${esc(cafe.statusNote)}</p>`
+    : hasHoursData(cafe)
+      ? `<table class="hours-tbl"><tbody>${week.map(k => {
+          const h = hoursOf(cafe, k);
+          return `<tr class="${k === todayKey ? "is-today" : ""}"><td>${esc(t("days")[k])}</td><td>${h ? esc(h.replace(/-/g, "–")) : esc(t("closedDay"))}</td></tr>`;
+        }).join("")}</tbody></table>`
+      : `<p style="color:var(--espresso-2);">${esc(cafe.hoursText || t("noHours"))}</p>`;
+
+  const notes = getNotesMap()[cafe.id] || [];
+  const notesHTML = notes.length
+    ? notes.map(r => `<div class="review-item"><div class="review-item-head"><strong>${esc(r.name)}</strong><span>${"★".repeat(r.rating)}</span></div><p>${esc(r.text)}</p></div>`).join("")
+    : `<p style="color:var(--espresso-2);margin-bottom:.75rem;">${esc(t("noteEmpty"))}</p>`;
+
+  let tabPanelHTML = "";
+  if (detailTabState === "menu") {
+    tabPanelHTML = (cafe.signature || []).length
+      ? `<ul class="menu-rows">${cafe.signature.map(m => `<li><span>${esc(m.name)}</span><strong>${m.price ? `฿${esc(m.price)}` : ""}</strong></li>`).join("")}</ul>`
+      : `<p style="color:var(--espresso-2);">${esc(price || t("noHours"))}</p>`;
+  } else if (detailTabState === "notes") {
+    tabPanelHTML = `
+      <div class="review-list">${notesHTML}</div>
+      <form id="noteForm" data-cafe-id="${esc(cafe.id)}" class="form-grid">
+        <div class="form-field"><input name="name" required type="text" placeholder="${esc(t("noteNamePh"))}"></div>
+        <div class="form-field"><select name="rating" aria-label="Rating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option></select></div>
+        <div class="form-field full"><textarea name="text" required placeholder="${esc(t("noteTextPh"))}"></textarea></div>
+        <div class="form-field full"><button class="btn btn-sm" type="submit">${esc(t("noteSubmit"))}</button><p class="local-note-hint">${esc(t("noteHint"))}</p></div>
+      </form>`;
+  } else if (detailTabState === "photos") {
+    tabPanelHTML = photos.length
+      ? `<div class="detail-photos-grid">${photos.map((p, i) => `<img src="${esc(p)}" alt="${esc(photoAlt(cafe, i))}"${photoFocusAttr(cafe, i)} loading="lazy" onerror="handleCafeImgError(this)">`).join("")}</div>${credit ? `<p class="gallery-credit">${esc(credit)}</p>` : ""}`
+      : `<p style="color:var(--espresso-2);">${esc(t("emptyTitle"))}</p>`;
+  } else {
+    tabPanelHTML = `
+      <div class="detail-cols">
+        <div>
+          <h3 style="margin-bottom:.6rem;">${esc(t("tabDetails"))}</h3>
+          <p style="color:var(--espresso-2);line-height:1.75;">${esc(cafe.description || cafe.address || cafe.name)}</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:.6rem;">${esc(t("hoursHeading"))}</h3>
+          ${hoursTbl}
+        </div>
+      </div>`;
+  }
+
+  const shareUrl = encodeURIComponent(location.href);
+  mount.innerHTML = `
+    <div class="detail-top-grid">
+      ${galleryHTML}
+      <div class="detail-card">
+        <div class="detail-card-head"><span>${esc(t("infoHeading"))}</span></div>
+        <p style="font-size:.92rem;color:var(--espresso-2);"><strong>${esc(t("addressLabel"))}:</strong> ${esc(cafe.address || cafe.road || t("defaultDistrict"))}</p>
+        <p style="font-size:.92rem;color:var(--espresso-2);"><strong>${esc(t("hoursHeading"))}:</strong> ${esc(cafe.hoursText || st.label)}</p>
+        ${cafe.size ? `<p style="font-size:.92rem;color:var(--espresso-2);"><strong>${esc(t("sizeLabel"))}:</strong> ${esc(t("sizeNames")[cafe.size])} (${esc(t("sizeNotes")[cafe.size])})</p>` : ""}
+        ${activeFeatures.length ? `<div class="amenity-grid">${activeFeatures.map(k => `<div class="amenity-tile${k === "halal" ? " is-halal" : ""}">${esc(t("features")[k])}</div>`).join("")}</div>` : ""}
+      </div>
+      <div class="detail-card">
+        <div class="detail-card-head">
+          <span>${esc(t("navMap"))}</span>
+          <a class="btn btn-outline btn-sm" style="min-height:36px;padding:.25rem .75rem;font-size:.82rem;" href="${esc(mapsOpenUrl(cafe))}" target="_blank" rel="noopener">${esc(t("viewOnMapBtn"))}</a>
+        </div>
+        <iframe class="detail-map-iframe" style="margin-top:0;height:180px;" src="${esc(mapsEmbedUrl(cafe))}" title="${esc(cafe.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="detail-side-actions">
+          <a class="btn btn-sm" href="${esc(mapsDirUrl(cafe))}" target="_blank" rel="noopener">${esc(t("navigateBtn"))}</a>
+          <button class="btn btn-outline btn-sm" type="button" data-fav="${esc(cafe.id)}" aria-pressed="${isFav}">${esc(isFav ? t("inFavBtn") : t("addToFavBtn"))}</button>
+          <div class="share-bar">
+            <span>${esc(t("shareLabel"))}</span>
+            <div class="share-btns">
+              <button class="share-icon-btn" type="button" data-copy-link aria-label="Copy link">🔗</button>
+              <a class="share-icon-btn" href="https://social-plugins.line.me/lineit/share?url=${shareUrl}" target="_blank" rel="noopener" aria-label="Share on LINE">L</a>
+              <a class="share-icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener" aria-label="Share on Facebook">f</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-tabs-wrap">
+      <div class="detail-tabs" role="tablist">
+        <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="details" aria-selected="${detailTabState === "details"}">${esc(t("tabDetails"))}</button>
+        <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="menu" aria-selected="${detailTabState === "menu"}">${esc(t("tabMenu"))}</button>
+        <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="notes" aria-selected="${detailTabState === "notes"}">${esc(t("tabNotes"))}</button>
+        <button class="detail-tab-btn" type="button" role="tab" data-detail-tab="photos" aria-selected="${detailTabState === "photos"}">${esc(t("tabPhotos"))}</button>
+      </div>
+      <div class="detail-tab-panel">${tabPanelHTML}</div>
+    </div>`;
+}
+
+function updateMapPageStage() {
+  const iframe = document.getElementById("mapPageIframe");
+  const floatCard = document.getElementById("mapFloatCard");
+  if (!iframe) return;
+  const c = DATA.cafes.find(x => x.id === mapPageState.activeId) || DATA.cafes[0];
+  if (!c) return;
+  mapPageState.activeId = c.id;
+  const q = encodeURIComponent(mapsQuery(c));
+  const tParam = mapPageState.mode === "k" ? "&t=k" : "";
+  iframe.src = `https://www.google.com/maps?q=${q}&z=17${tParam}&output=embed`;
+
+  if (floatCard) {
+    const hasPhoto = Boolean(c.photos && c.photos.length);
+    const st = openStatus(c);
+    floatCard.hidden = false;
+    floatCard.innerHTML = `
+      <div class="map-float-thumb">${hasPhoto ? `<img src="${esc(c.photos[0])}" alt="${esc(c.name)}">` : esc(monogramText(c.name))}</div>
+      <div style="min-width:0;">
+        <strong style="display:block;font-size:.98rem;">${esc(c.name)}</strong>
+        <div style="font-size:.82rem;color:var(--espresso-2);">${esc(c.road || c.area || t("defaultDistrict"))} · ${esc(st.open ? t("statusOpenShort") : t("statusClosedShort"))}</div>
+        <div class="map-float-actions">
+          <a class="btn btn-emerald" href="detail.html?id=${encodeURIComponent(c.id)}">${esc(t("detailBtn"))} →</a>
+          <a class="btn btn-outline" href="${esc(mapsDirUrl(c))}" target="_blank" rel="noopener">${esc(t("navigateBtn"))}</a>
+        </div>
+      </div>`;
+  }
+}
+
+function renderMapPage() {
+  const chipsEl = document.getElementById("mapPageChips");
+  const listEl = document.getElementById("mapPageList");
+  const pagEl = document.getElementById("mapPagePagination");
+  if (!listEl) return;
+
+  if (chipsEl) {
+    const mChips = [
+      { id: "all", label: t("chipAll") },
+      { id: "halal", label: t("chipHalal") },
+      { id: "slowbar", label: t("chipSlowbar") },
+      { id: "power", label: t("chipPower") },
+      { id: "wifi", label: t("chipWifi") },
+      { id: "open", label: t("openNowLabel") }
+    ];
+    chipsEl.innerHTML = mChips.map(ch =>
+      `<button class="chip" type="button" data-map-chip="${ch.id}" aria-pressed="${mapPageState.chip === ch.id}">${esc(ch.label)}</button>`
+    ).join("");
+  }
+
+  const tokens = mapPageState.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const items = DATA.cafes.filter(c => {
+    const f = c.features || {};
+    if (mapPageState.chip === "halal" && !f.halal) return false;
+    if (mapPageState.chip === "slowbar" && !(c.category || "").toLowerCase().includes("สโลว์บาร์")) return false;
+    if (mapPageState.chip === "power" && !f.power) return false;
+    if (mapPageState.chip === "wifi" && !f.wifi) return false;
+    if (mapPageState.chip === "open" && !openStatus(c).open) return false;
+    if (tokens.length) {
+      const hay = `${c.name} ${c.road || ""} ${c.area || ""} ${c.category || ""}`.toLowerCase();
+      if (!tokens.every(tok => hay.includes(tok))) return false;
+    }
+    return true;
+  });
+
+  if (!mapPageState.activeId || !items.some(x => x.id === mapPageState.activeId)) {
+    mapPageState.activeId = items[0] ? items[0].id : null;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(items.length / mapPageState.perPage));
+  if (mapPageState.page > totalPages) mapPageState.page = totalPages;
+  const slice = items.slice((mapPageState.page - 1) * mapPageState.perPage, mapPageState.page * mapPageState.perPage);
+
+  listEl.innerHTML = slice.length
+    ? slice.map(c => {
+        const st = openStatus(c);
+        const hasPhoto = Boolean(c.photos && c.photos.length);
+        return `<button class="map-cafe-card${c.id === mapPageState.activeId ? " is-active" : ""}" type="button" data-map-card="${esc(c.id)}">
+          <div class="map-cafe-thumb">${hasPhoto ? `<img src="${esc(c.photos[0])}" alt="${esc(c.name)}" loading="lazy">` : esc(monogramText(c.name))}</div>
+          <div class="map-cafe-info">
+            <div class="map-cafe-head">
+              <strong>${esc(c.name)}</strong>
+              <span class="map-status-mini${st.open ? " is-open" : ""}">${esc(st.open ? t("statusOpenShort") : t("statusClosedShort"))}</span>
+            </div>
+            <span style="font-size:.82rem;color:var(--espresso-2);">${esc(c.road || c.area || t("defaultDistrict"))}</span>
+            <div class="cafe-tags">${cardTags(c).slice(0, 2).map(tag => `<span class="tag" style="font-size:.76rem;padding:.12rem .5rem;">${esc(tag)}</span>`).join("")}</div>
+          </div>
+        </button>`;
+      }).join("")
+    : `<div class="empty-state" style="padding:1.5rem;"><p>${esc(t("emptyTitle"))}</p></div>`;
+
+  if (pagEl) pagEl.innerHTML = renderPaginationHTML(mapPageState.page, totalPages, "data-map-page");
+  updateMapPageStage();
 }
 
 /* ---------- 14) Reveal ตอนเลื่อนถึงแต่ละ section ---------- */

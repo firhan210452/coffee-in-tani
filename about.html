@@ -2,9 +2,228 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <title>เกี่ยวกับเรา — Coffee in Tani</title>
-  <script>location.replace("index.html#about");</script>
-  <meta http-equiv="refresh" content="0;url=index.html#about">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เกี่ยวกับเรา — Coffee in Tani | คอฟฟี่อินตานี</title>
+  <meta name="description" content="เรื่องราวและเป้าหมายของโครงงาน Coffee in Tani คู่มือแนะนำคาเฟ่ในอำเภอเมืองปัตตานี">
+  <meta name="theme-color" content="#1B4D3E">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body><p>กำลังเปิดหน้าเกี่ยวกับเรา... <a href="index.html#about">คลิกที่นี่</a></p></body>
+<body data-page="about">
+  <a class="skip-link" href="#mainContent" data-i18n="skipToMain">ข้ามไปยังเนื้อหาหลัก</a>
+  <div class="heritage-strip" id="top" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <button class="icon-btn" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="เปิดเมนู" data-i18n-aria="ariaOpenMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/logo-emblem.svg" alt="" width="46" height="46">
+        <span class="brand-text">Coffee in Tani<span class="brand-sep">|</span><span class="brand-th-inline">คอฟฟี่อินตานี</span></span>
+      </a>
+      <nav class="nav-links" aria-label="เมนูหลัก" data-i18n-aria="ariaMainNav">
+        <a href="index.html" data-i18n="navHome">หน้าแรก</a>
+        <a href="cafes.html" data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
+        <a href="map.html" data-i18n="navMap">แผนที่</a>
+        <a href="about.html" class="is-active" data-i18n="navAbout">เกี่ยวกับเรา</a>
+      </nav>
+      <div class="nav-tools">
+        <form class="nav-search" id="navSearchForm" role="search">
+          <label class="sr-only" for="navSearchInput" data-i18n="searchLabel">ค้นหาร้านกาแฟ</label>
+          <input id="navSearchInput" type="search" placeholder="ค้นหาร้านกาแฟ..." data-i18n-placeholder="navSearchPlaceholder" autocomplete="off">
+          <button type="submit" aria-label="ค้นหา" data-i18n-aria="searchBtn">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+        <div class="lang-toggle" role="group" aria-label="สลับภาษา" data-i18n-aria="ariaSwitchLang">
+          <button type="button" data-lang="th" aria-pressed="true">TH</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="btn nav-cta" type="button" data-open-submit data-i18n="addCafeBtn">+ จดร้านใหม่</button>
+      </div>
+      <button class="icon-btn" id="mobileSearchBtn" type="button" aria-expanded="false" aria-controls="mobileSearchBar" aria-label="ค้นหา" data-i18n-aria="searchBtn">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="mobile-search-bar" id="mobileSearchBar">
+      <form id="mobileSearchForm" role="search">
+        <label class="sr-only" for="mobileSearchInput" data-i18n="searchLabel">ค้นหาร้านกาแฟ</label>
+        <input id="mobileSearchInput" type="search" placeholder="ค้นหาชื่อร้าน ถนน หรือเมนู..." data-i18n-placeholder="heroSearchPlaceholder" autocomplete="off">
+        <button class="btn btn-sm" type="submit" data-i18n="searchBtn">ค้นหา</button>
+      </form>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav class="mobile-drawer-links" aria-label="เมนูมือถือ" data-i18n-aria="ariaMobileNav">
+        <a href="index.html" data-close-drawer data-i18n="navHome">หน้าแรก</a>
+        <a href="cafes.html" data-close-drawer data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
+        <a href="map.html" data-close-drawer data-i18n="navMap">แผนที่</a>
+        <a href="about.html" class="is-active" data-close-drawer data-i18n="navAbout">เกี่ยวกับเรา</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <div class="lang-toggle" role="group" aria-label="สลับภาษา" data-i18n-aria="ariaSwitchLang">
+          <button type="button" data-lang="th" aria-pressed="true">TH</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="btn btn-sm" type="button" data-open-submit data-close-drawer data-i18n="addCafeBtn">+ จดร้านใหม่</button>
+      </div>
+    </div>
+  </header>
+  <div class="header-batik" aria-hidden="true"></div>
+
+  <main id="mainContent">
+    <section class="page-banner">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="navHome">หน้าแรก</a>
+          <span aria-hidden="true">›</span>
+          <span data-i18n="navAbout">เกี่ยวกับเรา</span>
+        </nav>
+        <h1 class="page-banner-title" data-i18n="navAbout">เกี่ยวกับเรา</h1>
+        <p class="about-quote-lead" data-i18n="aboutQuoteLead">“คาเฟ่เล็กๆ ในเมืองใหญ่ ที่เชื่อมโยงผู้คนหลากหลายวัฒนธรรมให้มาพบกัน ผ่านกาแฟแก้วหนึ่ง”</p>
+        <p class="page-banner-sub" data-i18n="aboutBannerSub">Coffee in Tani คือเว็บไซต์รวบรวมข้อมูลร้านคาเฟ่ในเมืองปัตตานี เพื่อให้ทุกคนค้นหาร้านที่ใช่ได้ง่ายขึ้น ไม่ว่าจะเป็นคนท้องถิ่น นักเดินทาง หรือผู้ที่หลงใหลในกาแฟและบรรยากาศอันอบอุ่นของเมืองพหุวัฒนธรรมแห่งนี้</p>
+        <div style="margin-top:1rem;">
+          <a class="btn btn-outline btn-sm" href="cafes.html" data-i18n="aboutExploreBtn">สำรวจคาเฟ่ในปัตตานี ›</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="mission-heading-wrap">
+          <h2 data-i18n="missionHeading">สิ่งที่เรามุ่งมั่น</h2>
+        </div>
+        <div class="mission-grid">
+          <article class="mission-card">
+            <div class="mission-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="mission1Title">ค้นหาร้านคาเฟ่ได้ง่ายขึ้น</h3>
+              <p data-i18n="mission1Desc">รวบรวมข้อมูลร้านคาเฟ่ในปัตตานีพร้อมแผนที่ เวลาเปิด-ปิด และรายละเอียดที่ครบถ้วน</p>
+            </div>
+          </article>
+          <article class="mission-card">
+            <div class="mission-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.4-9-8.5C1.5 9.2 3.2 5.5 6.8 5.2c2-.2 3.7.8 5.2 2.6 1.5-1.8 3.2-2.8 5.2-2.6 3.6.3 5.3 4 3.8 7.3-2 4.1-9 8.5-9 8.5z"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="mission2Title">สนับสนุนร้านท้องถิ่น</h3>
+              <p data-i18n="mission2Desc">ช่วยให้ร้านคาเฟ่และร้านน้ำชาในเมืองปัตตานีเป็นที่รู้จักในวงกว้างมากยิ่งขึ้น</p>
+            </div>
+          </article>
+          <article class="mission-card">
+            <div class="mission-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M15 14.3c2.4.4 4.5 2 4.5 4.7"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="mission3Title">เชื่อมโยงผู้คนหลากหลาย</h3>
+              <p data-i18n="mission3Desc">ผ่านกาแฟและเรื่องเล่า สร้างมิตรภาพในเมืองที่มีความหลากหลายทางวัฒนธรรม</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="stories" aria-labelledby="storiesHeading">
+      <div class="wrap">
+        <div class="malay-divider" aria-hidden="true"></div>
+        <div class="section-head">
+          <div>
+            <h2 id="storiesHeading" data-i18n="storiesHeading">เรื่องเล่าจากคนปัตตานีและตัวเลขของเมือง</h2>
+            <p class="section-sub" data-i18n="storiesSub">เสน่ห์ของการนั่งร้านน้ำชาและคาเฟ่ที่เป็นจุดนัดพบของทุกวัย</p>
+          </div>
+        </div>
+        <div class="story-panel" id="storyMount"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="aboutHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="aboutHeading" data-i18n="aboutHeading">เกี่ยวกับโครงงานคอฟฟี่อินตานี</h2>
+            <p class="section-sub" data-i18n="aboutSub">โครงงานระดับประกาศนียบัตรวิชาชีพชั้นปีที่ 3 สาขาเทคโนโลยีธุรกิจดิจิทัล</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="about-prose" id="aboutProse"></div>
+          <div class="criteria-box">
+            <table class="criteria-table" id="criteriaTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="heritage-strip" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3 data-i18n="footerCol1">เกี่ยวกับและติดต่อ</h3>
+          <ul class="footer-list">
+            <li id="footerEmailRow" hidden><span data-i18n="footerEmailLabel">อีเมล:</span> <a id="footerEmail" href="#"></a></li>
+            <li id="footerPhoneRow" hidden><span data-i18n="footerPhoneLabel">โทรศัพท์:</span> <span id="footerPhone"></span></li>
+            <li><button type="button" data-open-submit data-i18n="footerSuggest">จดบันทึกร้านคาเฟ่ใหม่</button></li>
+            <li><a href="about.html" data-i18n="navAbout">เกี่ยวกับเรา</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footerCol2">เมนูลัด</h3>
+          <ul class="footer-list">
+            <li><a href="index.html" data-i18n="navHome">หน้าแรก</a></li>
+            <li><a href="cafes.html" data-i18n="navCafes">คาเฟ่ทั้งหมด</a></li>
+            <li><a href="map.html" data-i18n="navMap">แผนที่</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-jawi" id="footerJawi" lang="ms-Arab" dir="rtl" aria-hidden="true" hidden></p>
+          <h3 id="footerSchool">วิทยาลัยเทคโนโลยีอาซิซสถานพณิชยการ</h3>
+          <p id="footerDept" class="footer-dept"></p>
+          <p id="footerAuthors" class="footer-authors"></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerCopyright"></span>
+        <span id="footerUpdated"></span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="modal modal-narrow" id="submitModal" aria-labelledby="submitModalTitle">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <h2 id="submitModalTitle" data-i18n="submitModalTitle">จดบันทึกร้านคาเฟ่ใหม่ไว้ในเครื่อง</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="ปิด" data-i18n-aria="ariaClose">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="submit-desc" id="submitModalDesc"></p>
+        <div id="externalSuggestWrap" hidden><a class="btn" id="externalSuggestLink" href="#" target="_blank" rel="noopener" data-i18n="openFormBtn">เปิดแบบฟอร์มส่งข้อมูลร้านใหม่</a></div>
+        <form id="submitCafeForm" class="form-grid">
+          <div class="form-field full"><label for="subName" data-i18n="subNameLabel">ชื่อร้านคาเฟ่ *</label><input id="subName" required type="text"></div>
+          <div class="form-field"><label for="subRoad" data-i18n="subRoadLabel">ถนนหรือย่าน *</label><input id="subRoad" required type="text"></div>
+          <div class="form-field"><label for="subSize" data-i18n="subSizeLabel">ขนาดร้าน</label><select id="subSize"></select></div>
+          <div class="form-field"><label for="subCategory" data-i18n="subCategoryLabel">ประเภทร้าน</label><input id="subCategory" type="text"></div>
+          <div class="form-field"><label for="subHours" data-i18n="subHoursLabel">เวลาเปิด-ปิด</label><input id="subHours" type="text"></div>
+          <div class="form-field full"><span class="field-group-label" data-i18n="subAmenitiesLabel">จุดเด่นของร้าน</span><div class="check-grid"><label><input type="checkbox" name="halal"> <span data-i18n="chipHalal">ฮาลาล</span></label><label><input type="checkbox" name="wifi"> <span data-i18n="chipWifi">Wi-Fi</span></label><label><input type="checkbox" name="power"> <span data-i18n="chipPower">มีปลั๊กไฟ</span></label><label><input type="checkbox" name="parking"> <span data-i18n="chipParking">ที่จอดรถ</span></label></div></div>
+          <div class="form-field full"><label for="subDesc" data-i18n="subDescLabel">บรรยากาศหรือเมนูแนะนำ</label><textarea id="subDesc"></textarea></div>
+          <div class="form-field full form-actions"><button class="btn btn-outline" type="button" data-close-modal data-i18n="cancelBtn">ยกเลิก</button><button class="btn" type="submit" id="submitCafeBtn" data-i18n="saveDraftBtn">บันทึกฉบับร่างไว้ในเครื่อง</button></div>
+        </form>
+        <div class="drafts-box" id="draftsBox" hidden><div class="drafts-head"><strong data-i18n="savedDraftsHeading">ฉบับร่างร้านที่บันทึกไว้ในเครื่องนี้</strong></div><div id="draftsList"></div></div>
+      </div>
+    </div>
+  </dialog>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="กลับขึ้นด้านบน" data-i18n-aria="ariaBackToTop" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+  <div class="toast" id="toast" popover="manual" role="status" aria-live="polite" hidden><span id="toastText"></span><button class="toast-action" id="toastActionBtn" type="button" hidden></button></div>
+
+  <script src="data/cafes-fallback.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>

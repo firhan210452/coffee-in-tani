@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#mainContent" data-i18n="skipToMain">ข้ามไปยังเนื้อหาหลัก</a>
 
   <!-- แถบลายปาเต๊ะและชิโน-โปรตุกีสด้านบนสุด -->
@@ -36,16 +36,16 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
 
-      <a class="brand" href="#top">
-        <img class="brand-icon" src="assets/favicon.svg" alt="" width="36" height="36">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/logo-emblem.svg" alt="" width="46" height="46">
         <span class="brand-text">Coffee in Tani<span class="brand-sep">|</span><span class="brand-th-inline">คอฟฟี่อินตานี</span></span>
       </a>
 
       <nav class="nav-links" aria-label="เมนูหลัก" data-i18n-aria="ariaMainNav">
-        <a href="#top" class="is-active" data-nav="top" data-i18n="navHome">หน้าแรก</a>
-        <a href="#cafes" data-nav="cafes" data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
-        <a href="#map" id="navMapLink" data-nav="map" data-i18n="navMap">แผนที่</a>
-        <a href="#about" data-nav="about" data-i18n="navAbout">เกี่ยวกับเรา</a>
+        <a href="index.html" class="is-active" data-nav="top" data-i18n="navHome">หน้าแรก</a>
+        <a href="cafes.html" data-nav="cafes" data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
+        <a href="map.html" data-nav="map" data-i18n="navMap">แผนที่</a>
+        <a href="about.html" data-nav="about" data-i18n="navAbout">เกี่ยวกับเรา</a>
       </nav>
 
       <div class="nav-tools">
@@ -82,10 +82,10 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer">
       <nav class="mobile-drawer-links" aria-label="เมนูมือถือ" data-i18n-aria="ariaMobileNav">
-        <a href="#top" class="is-active" data-nav="top" data-close-drawer data-i18n="navHome">หน้าแรก</a>
-        <a href="#cafes" data-nav="cafes" data-close-drawer data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
-        <a href="#map" data-nav="map" data-open-map data-close-drawer data-i18n="navMap">แผนที่</a>
-        <a href="#about" data-nav="about" data-close-drawer data-i18n="navAbout">เกี่ยวกับเรา</a>
+        <a href="index.html" class="is-active" data-nav="top" data-close-drawer data-i18n="navHome">หน้าแรก</a>
+        <a href="cafes.html" data-nav="cafes" data-close-drawer data-i18n="navCafes">คาเฟ่ทั้งหมด</a>
+        <a href="map.html" data-nav="map" data-close-drawer data-i18n="navMap">แผนที่</a>
+        <a href="about.html" data-nav="about" data-close-drawer data-i18n="navAbout">เกี่ยวกับเรา</a>
       </nav>
       <div class="mobile-drawer-actions">
         <div class="lang-toggle" role="group" aria-label="สลับภาษา" data-i18n-aria="ariaSwitchLang">
@@ -96,10 +96,13 @@
       </div>
     </div>
   </header>
+  <div class="header-batik" aria-hidden="true"></div>
 
   <main id="mainContent">
     <!-- ===== Hero Section ===== -->
     <section class="hero" id="hero" aria-labelledby="heroHeading">
+      <img class="hero-corner is-left" src="assets/malay-corner.svg" alt="" aria-hidden="true">
+      <img class="hero-corner is-right" src="assets/malay-corner.svg" alt="" aria-hidden="true">
       <div class="wrap hero-wrap">
         <div class="hero-panel">
           <p class="hero-kicker">

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" width="260" height="150" fill="none">
+  <!-- Dark Emerald Organic Malay Wave Base -->
+  <path d="M0 150 V18 C36 24 68 48 96 82 C126 118 178 134 260 144 V150 Z" fill="#163B2E" opacity=".92"/>
+  <path d="M0 150 V34 C32 42 62 64 88 94 C118 126 168 140 246 150 Z" fill="#1B4D3E"/>
+  <!-- Antique Gold Malay Floral Petals (Bunga Raya / Awan Larat) -->
+  <g stroke="#E2B660" stroke-width="1.6" stroke-linejoin="round" fill="#1B4D3E">
+    <path d="M18 148 C10 112 24 72 52 50 C62 84 48 122 18 148 Z"/>
+    <path d="M24 148 C38 112 68 86 104 76 C94 110 64 138 24 148 Z"/>
+    <path d="M6 144 C-4 106 4 64 26 38 C40 72 32 114 6 144 Z"/>
+    <path d="M36 148 C62 124 98 110 138 112 C116 136 78 148 36 148 Z"/>
+  </g>
+  <!-- Inner Gold Filigree Veins & Dots -->
+  <g stroke="#F5D68E" stroke-width="1.1" stroke-linecap="round" opacity=".88">
+    <path d="M22 138 C28 110 38 82 50 58"/>
+    <path d="M30 140 C50 116 74 96 98 82"/>
+    <path d="M46 144 C74 130 102 122 128 118"/>
+    <circle cx="52" cy="50" r="2.2" fill="#F5D68E"/>
+    <circle cx="104" cy="76" r="2" fill="#F5D68E"/>
+    <circle cx="138" cy="112" r="1.8" fill="#F5D68E"/>
+  </g>
+  <!-- Top Gold Hairline Curve -->
+  <path d="M0 18 C36 24 68 48 96 82 C126 118 178 134 260 144" stroke="#C8963E" stroke-width="1.6" opacity=".75"/>
+</svg>

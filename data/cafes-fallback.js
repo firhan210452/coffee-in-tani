@@ -1155,13 +1155,21 @@ window.COFFEE_IN_TANI_DATA = {
 
                                   },
                       "photos":  [
-
+                                     "images/cafes/a22/front.webp",
+                                     "images/cafes/a22/photo-2.webp",
+                                     "images/cafes/a22/photo-3.webp",
+                                     "images/cafes/a22/photo-4.webp",
+                                     "images/cafes/a22/photo-5.webp"
                                  ],
                       "recommended":  false,
                       "popular":  false,
                       "opened":  "",
-                      "updated":  "2026-12-13",
-                      "spotlight":  false
+                      "updated":  "2026-12-31",
+                      "spotlight":  false,
+                      "photoCredit":  {
+                                          "th":  "ภาพ: ร้าน ชิคชิลล์ คาเฟ่ (Chic Chill Cafe\u0027)",
+                                          "en":  "Photos: ชิคชิลล์ คาเฟ่ (Chic Chill Cafe\u0027)"
+                                      }
                   },
                   {
                       "id":  "a23",
